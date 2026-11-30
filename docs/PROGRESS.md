@@ -22,8 +22,11 @@ First contraction ratios (component-max / vector L1) are 0.50875 / 0.50561 for
 development and 0.42649 / 0.51071 for validation, below the unchanged 0.75 bound.
 Both completed mesh transitions in both cases show actual strict refinement;
 [receipt](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7286012449).
-L3 standard runs are underway. Final mesh/finest tight checks, fixed Jacobian
-states, full A verification/reload and B reproduction remain required. Next:
+Development L3 standard completes 10 ms/per-run PASS; its four-level mesh checks
+pass (final component-max 7.4649e-8, vector L1 3.4928e-7);
+[development mesh receipt](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7287344731). Validation L3 standard
+is active. Finest tight separation, validation mesh checks, fixed Jacobian states,
+full A verification/reload and B reproduction remain required. Next:
 monitor the existing job; no new approval is needed inside D-041. An unmet
 requirement prevents D-042 closeout.
 
