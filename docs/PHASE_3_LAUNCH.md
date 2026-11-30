@@ -1,13 +1,19 @@
 # Phase 3 — Bounded reconstruction and reduced-dynamics increments
 
-**Proposed sequence, 2026-11-30; planning issue [#52](https://github.com/jaharris87/crucible-astro/issues/52).**
+**Accepted planning sequence, 2026-11-30; planning issue [#52](https://github.com/jaharris87/crucible-astro/issues/52).**
+[PR #53](https://github.com/jaharris87/crucible-astro/pull/53) merged at
+`853a0075ba6070844711bf4784401403ad736ead`; the [planning closeout](https://github.com/jaharris87/crucible-astro/issues/52#issuecomment-7289487307)
+records acceptance and merged verification. Current 3A preparation is [#54](https://github.com/jaharris87/crucible-astro/issues/54),
+with its [concrete protocol](../experiments/pca_reconstruction/PROTOCOL.md) with
+[independent protocol review/repairs passed](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7289787816).
+Experiment/data-use/dependency decision D-044 awaits explicit acceptance before fitting.
 The maintainer requested this breakdown, following [D-043](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7289196492):
 pause 2D incomplete and prepare PCA/AE reconstruction next. This document divides
 existing [Phase 3](ROADMAP.md#phase-3--initial-reduced-dynamics-and-trajectory-validation)
 / S05; it grants no fitting, producer execution, final-test access or merge
 authority. It does not replace the [Phase 2 sequence](PHASE_2_LAUNCH.md).
 
-The proposed sequence is **3A PCA diagnostic → 3B AE reconstruction → 3C reduced
+The accepted planning sequence is **3A PCA diagnostic → 3B AE reconstruction → 3C reduced
 RHS → 3D development rollouts → 3E frozen assessment**. PCA is a representation
 diagnostic for the initial nonlinear method, not a second reduced-dynamics method
 or a Phase 4 tournament. Dimensions, transforms and model configurations remain
@@ -196,9 +202,9 @@ human Phase 3 decision and approved integration, and stop before Phase 4.”
 
 ## Next bounded action
 
-Review and accept this subdivision as a planning structure. Then prepare the
-concrete 3A experiment, including permission for its snapshot-only dependency
-exception and purpose-specific data use. Ground its transform/loss choices in
+The subdivision is accepted/integrated through PR #53. Under #54, review the
+concrete 3A experiment and obtain explicit acceptance of its snapshot-only
+dependency exception and purpose-specific data use before fitting. Ground its transform/loss choices in
 the actual Qiosk implementation, relevant original Zhang papers from the distinct
 author groups, and the native abundance conventions via the ignored reference
 locator and [evidence guidance](science/EVIDENCE.md#optional-local-reference-discovery).

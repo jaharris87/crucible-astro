@@ -23,12 +23,17 @@ and original scoring/protected-artifact checks. No demonstrated repair blocker
 remains. The accepted negative 2B result, original source bindings and final-test
 seal remain unchanged. Close #43/native 2C goal; milestone #3 stays open.
 
-**Current task:** [#52](https://github.com/jaharris87/crucible-astro/issues/52), a
-[proposed 3A–3E subdivision](PHASE_3_LAUNCH.md) for bounded persistent goals.
-Planning only; no fitting or phase execution. Under [D-043](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7289196492), 2D is paused
+**Current task:** [3A #54](https://github.com/jaharris87/crucible-astro/issues/54),
+concrete PCA protocol preparation and review. The [3A–3E planning structure](PHASE_3_LAUNCH.md)
+is accepted/integrated through PR #53 at `853a0075ba6070844711bf4784401403ad736ead`
+([closeout](https://github.com/jaharris87/crucible-astro/issues/52#issuecomment-7289487307)).
+One 3A-only goal is active. The [protocol](../experiments/pca_reconstruction/PROTOCOL.md)
+passed independent Sol High review with both findings fixed ([receipt](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7289787816));
+combined experiment/data-use/dependency decision D-044 awaits the human.
+No fit, spectrum or reconstruction outcome exists. Under [D-043](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7289196492), 2D is paused
 incomplete, its job is terminal CANCELLED and its conditional closeout gates are
 unmet. Evidence remains in draft PR #51 at checkpoint `2a0d709`. Next: reviewed
-subdivision, then a concrete 3A snapshot protocol/dependency decision.
+3A protocol and explicit snapshot-use/dependency decision before fitting.
 
 ## Phase status
 
@@ -38,7 +43,7 @@ subdivision, then a concrete 3A snapshot protocol/dependency decision.
 | 0B — Bootstrap | Adopted workflow/publication authority | Complete through audit `01f06d8`; [final receipt](https://github.com/jaharris87/crucible-astro/issues/4#issuecomment-6960154582), [milestone #1](https://github.com/jaharris87/crucible-astro/milestone/1) |
 | 1 — Qualification/benchmark | 0B; S01–S03 authority | D-025 accepted; actual [exit evidence](phase1/PHASE1_CLOSEOUT.md), [qualified data card](data-cards/genesis_datacard_ccsn_native_pointwise_qualified_v0_1.md), final closure in the live receipt |
 | 2 — Full-state baseline | D-029; qualified benchmark | 2A/2B integrated; negative 2B pointwise result preserved; 2C implementation, audits, repairs and merged checks accepted; 2D paused incomplete under D-043; [incremental sequence](PHASE_2_LAUNCH.md), milestone #3 |
-| 3 — Reduction | Accepted subphase scope/dependencies | [3A–3E subdivision](PHASE_3_LAUNCH.md) proposed in #52; no execution started |
+| 3 — Reduction | Accepted subphase scope/dependencies | [3A–3E subdivision](PHASE_3_LAUNCH.md) accepted through PR #53; #54 prepares/reviews concrete 3A protocol; fitting awaits decision |
 | 4–5 — Comparison/prototype | Later accepted baselines/science/scope | Not started; no architecture or model selected |
 
 ## Active Phase 2 sequence
@@ -55,7 +60,7 @@ D-027 migration #39 is closed at `804fb75`; its linked final receipt controls cl
 Later issues remain short dependency/deliverable summaries. No next sub-phase
 starts before scope acceptance and preceding integration. The completed 2C audit,
 repair and acceptance records remain in #43 and its PRs; original reports and
-dispositions are preserved. The current requested deliverable is the Phase 3 subdivision; execution remains gated.
+dispositions are preserved. The subdivision is accepted; #54 prepares the bounded 3A protocol. Its concrete experiment and snapshot dependency exception remain gated.
 
 ## Phase 1 issue dependencies and integrations
 

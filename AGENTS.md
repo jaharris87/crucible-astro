@@ -22,10 +22,14 @@ after passing merged checks. [Handoff](docs/HANDOFF.md) and
 Current 2026-11-30 [D-043 direction](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7289196492)
 pauses 2D incomplete and authorizes a bounded reconstruction proposal. Its
 validation contraction failed; job62300558 is terminal CANCELLED. Draft PR #51
-preserves unmerged implementation/evidence at `2a0d709`; this planning branch does
+preserves unmerged implementation/evidence at `2a0d709`; this 3A branch does
 not import that code or qualify references. The 2D native goal is paused.
-The maintainer requested a [Phase 3 subdivision](docs/PHASE_3_LAUNCH.md) under
-[#52](https://github.com/jaharris87/crucible-astro/issues/52), planning only. No
+The maintainer accepted the [Phase 3 subdivision](docs/PHASE_3_LAUNCH.md) through
+PR #53 at `853a0075ba6070844711bf4784401403ad736ead`
+([planning closeout](https://github.com/jaharris87/crucible-astro/issues/52#issuecomment-7289487307)).
+[3A #54](https://github.com/jaharris87/crucible-astro/issues/54) authorizes concrete
+protocol preparation/review; fitting awaits one explicit experiment, state-use and
+snapshot-only dependency-exception decision. No
 fitting, reduced-RHS/rollout, final-test release or new producer execution. Do not
 create/resume a broad Phase 3 goal; invoke one accepted bounded subphase at a time.
 D-034's bounded 2C delegation grants no 2D or Phase 3 merge authority.
@@ -34,7 +38,7 @@ D-034's bounded 2C delegation grants no 2D or Phase 3 merge authority.
 Each next sub-phase needs accepted scope and preceding integration. Native goals
 cover the active sub-phase only. 2D needs scientific/producer authority; 2E needs
 frozen-protocol final-test release. The completed integrated audit remains preserved in #43.
-No reduced methods, model-family comparison or Phase 3 is authorized.
+No Phase 3 fitting, reduced-RHS work or model-family comparison is authorized before its concrete accepted scope.
 
 Accepted destination: public `jaharris87/crucible-astro`, BSD-3-Clause. Do not re-ask owner, visibility or license direction. The maintainer confirmed `Copyright (c) 2026 UT-Battelle, LLC.`, no additional institutional/government-rights notice, and release readiness for the portable seed and original bootstrap code on 2026-11-17. See D-001 and [licensing evidence](docs/TRANSITION.md#licensing-evidence).
 

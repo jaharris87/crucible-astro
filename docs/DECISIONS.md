@@ -706,6 +706,39 @@ in [#52](https://github.com/jaharris87/crucible-astro/issues/52).
 specific structure, dependency exceptions and concrete execution remains pending.
 D-006 remains open. No broad Phase 3 goal or execution delegation is created.
 
+### Phase 3 planning acceptance and 3A invocation — 2026-11-30
+
+The maintainer merged PR #53 at `853a0075ba6070844711bf4784401403ad736ead`.
+The [planning closeout](https://github.com/jaharris87/crucible-astro/issues/52#issuecomment-7289487307)
+accepts/integrates the five-part structure; pre-merge “proposed” wording above
+remains historical. The maintainer subsequently invoked 3A preparation, tracked
+in [#54](https://github.com/jaharris87/crucible-astro/issues/54), including
+repository edits, local dependencies, synthetic checks, commits/pushes and PR
+creation. No experiment acceptance is inferred: the [concrete protocol](../experiments/pca_reconstruction/PROTOCOL.md),
+purpose-specific snapshot use and representation-only dependency exception need
+one explicit decision after independent scientific/protocol review. D-006 is
+not a blanket method selection; 2D stays paused/incomplete under D-043.
+
+### Decision D-044: Reviewed 3A PCA experiment and snapshot-only exception
+
+**Pending; no fitting acceptance inferred.** Governing [#54](https://github.com/jaharris87/crucible-astro/issues/54).
+Recommend accepting BOTH the exact [v2 protocol](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7289767283)
+(SHA256 `49a7f78fa7416a4ab94f8f4a71e58cfc029a1034fd86ddbb17dd753bc111b3a1`,
+protocol candidate `f0fdc64cf6873fc918a657c5baafc23c554a9c76`) and its
+purpose-specific state-training train/validation use plus representation-only
+dependency exception ahead of incomplete 2D/2E. Independent fresh-context
+read-only Sol High [review and focused repairs passed](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7289787816);
+[original findings](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7289759211)
+are preserved. Alternatives: revise a specified protocol choice before fitting,
+or defer 3A with its prepared evidence. The human's actual answer remains pending.
+
+The proposed campaign uses one centered, unscaled native-Y PCA basis and ranks
+0/2/4/8/16/32/64/160, three planned fit roles plus at most one replacement
+(four invocations counting failures), declared reconstruction/check/timing scope
+and no validation selection or test-role outcome. It grants no AE, reduced RHS,
+producer, rollout, release or merge authority. D-043 remains binding; interpretation
+acceptance and a concrete human merge decision are separate later gates.
+
 ## Scientific decisions and current evidence gates
 
 The paragraph below preserves the initial ingestion decision; D-025 above is the

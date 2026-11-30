@@ -23,9 +23,11 @@ verify the numerical path separately from predictive fidelity. See current
 audit repairs and the reserved closeout decision under
 [issue #43](https://github.com/jaharris87/crucible-astro/issues/43).
 The maintainer has [paused 2D incomplete](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7289196492)
-and requested a [Phase 3 subdivision](docs/PHASE_3_LAUNCH.md): PCA diagnostic, AE
-reconstruction, reduced RHS, development rollouts and frozen assessment. This is
-planning only; no fitting or new producer execution is authorized.
+and accepted the [Phase 3 subdivision](docs/PHASE_3_LAUNCH.md) through PR #53:
+PCA diagnostic, AE reconstruction, reduced RHS, development rollouts and frozen
+assessment. [3A #54](https://github.com/jaharris87/crucible-astro/issues/54) now
+prepares its concrete PCA protocol; fitting awaits explicit experiment/data-use/
+dependency acceptance. No new producer execution is authorized.
 Physical application, energy, rollout accuracy and speedup remain
 **not evaluated**.
 Use [Progress](docs/PROGRESS.md) and [Handoff](docs/HANDOFF.md) for current work and
