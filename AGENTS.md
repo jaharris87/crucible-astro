@@ -28,9 +28,9 @@ The maintainer accepted the [Phase 3 subdivision](docs/PHASE_3_LAUNCH.md) throug
 PR #53 at `853a0075ba6070844711bf4784401403ad736ead`
 ([planning closeout](https://github.com/jaharris87/crucible-astro/issues/52#issuecomment-7289487307)).
 [3A #54](https://github.com/jaharris87/crucible-astro/issues/54) authorizes concrete
-protocol preparation/review; fitting awaits one explicit experiment, state-use and
-snapshot-only dependency-exception decision. No
-fitting, reduced-RHS/rollout, final-test release or new producer execution. Do not
+protocol implementation and the bounded reviewed experiment under accepted
+[D-044](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7289825196), including state use and the snapshot-only
+dependency exception. No reduced-RHS/rollout, final-test release or new producer execution. Do not
 create/resume a broad Phase 3 goal; invoke one accepted bounded subphase at a time.
 D-034's bounded 2C delegation grants no 2D or Phase 3 merge authority.
 [Milestone #3](https://github.com/jaharris87/crucible-astro/milestone/3) and

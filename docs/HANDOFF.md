@@ -4,25 +4,26 @@ Updated **2026-11-30**. Phase 1, the documentation migration and **2A–2C are
 complete**. The maintainer explicitly [accepted final 2C closeout](https://github.com/jaharris87/crucible-astro/issues/43#issuecomment-7047751430)
 after all audit repairs and merged-result checks. [Milestone #3](https://github.com/jaharris87/crucible-astro/milestone/3)
 remains open; [the single Phase 2 sequence](PHASE_2_LAUNCH.md) owns dependencies.
-**Current work: Phase 3A protocol preparation**, [#54](https://github.com/jaharris87/crucible-astro/issues/54).
+**Current work: accepted Phase 3A implementation and diagnostics**, [#54](https://github.com/jaharris87/crucible-astro/issues/54).
 The [five-increment planning structure](PHASE_3_LAUNCH.md) is accepted/integrated
 through PR #53 at `853a0075ba6070844711bf4784401403ad736ead`
 ([planning closeout](https://github.com/jaharris87/crucible-astro/issues/52#issuecomment-7289487307)).
 The maintainer invoked 3A preparation on 2026-11-30. One 3A-only native goal is active;
 branch `codex/phase3a-pca-reconstruction` starts from that merged main. The
-[concrete protocol](../experiments/pca_reconstruction/PROTOCOL.md) is proposed;
-experiment, purpose-specific snapshot use and dependency exception are not accepted.
+[concrete protocol](../experiments/pca_reconstruction/PROTOCOL.md) is accepted
+under [D-044](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7289825196), including purpose-specific snapshot use and the
+representation-only exception ahead of incomplete 2D/2E.
 Fresh-context read-only Sol High [protocol review/repair verification passed](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7289787816).
 The reviewed v2 protocol SHA256 is
 `49a7f78fa7416a4ab94f8f4a71e58cfc029a1034fd86ddbb17dd753bc111b3a1`,
 at protocol candidate `f0fdc64cf6873fc918a657c5baafc23c554a9c76`.
-D-044 awaits one combined human experiment/state-use/dependency decision. No preprocessing/PCA fit, singular spectrum or reconstruction has run.
+The maintainer accepted both parts of D-044; bounded execution may proceed. No preprocessing/PCA fit, singular spectrum or reconstruction has run.
 2D is **paused incomplete** under [D-043](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7289196492); validation missed the unchanged
 contraction gate. Job62300558 is terminal CANCELLED. The retained checkpoint is
 `2a0d709` in draft PR #51; no 2D implementation is imported into this 3A branch.
 No reference qualification, fitting, final-test release or producer execution is
-inferred. Next: obtain pending D-044, the combined reviewed 3A experiment/
-data-use/dependency decision. Both initial P2 findings are fixed and independently
+inferred. Next: implement/test the accepted diagnostic, then execute only its
+declared campaign and reproduction checks. Both initial P2 findings are fixed and independently
 verified; actual implementation checks/review and merge approval remain future gates. Do not resume the paused 2D goal.
 
 The checked named-version/use/split loader verified `state_training` train and

@@ -716,12 +716,16 @@ in [#54](https://github.com/jaharris87/crucible-astro/issues/54), including
 repository edits, local dependencies, synthetic checks, commits/pushes and PR
 creation. No experiment acceptance is inferred: the [concrete protocol](../experiments/pca_reconstruction/PROTOCOL.md),
 purpose-specific snapshot use and representation-only dependency exception need
-one explicit decision after independent scientific/protocol review. D-006 is
+one explicit decision after independent scientific/protocol review; D-044 below
+records that subsequent acceptance. D-006 is
 not a blanket method selection; 2D stays paused/incomplete under D-043.
 
 ### Decision D-044: Reviewed 3A PCA experiment and snapshot-only exception
 
-**Pending; no fitting acceptance inferred.** Governing [#54](https://github.com/jaharris87/crucible-astro/issues/54).
+**Accepted 2026-11-30** ([actual maintainer answer](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7289825196)).
+The maintainer selected **“Accept both as specified (Recommended)”** in the combined
+popup. This accepts both the exact reviewed experiment and its 3A-only snapshot-use/
+dependency exception. Governing [#54](https://github.com/jaharris87/crucible-astro/issues/54).
 Recommend accepting BOTH the exact [v2 protocol](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7289767283)
 (SHA256 `49a7f78fa7416a4ab94f8f4a71e58cfc029a1034fd86ddbb17dd753bc111b3a1`,
 protocol candidate `f0fdc64cf6873fc918a657c5baafc23c554a9c76`) and its
@@ -730,7 +734,7 @@ dependency exception ahead of incomplete 2D/2E. Independent fresh-context
 read-only Sol High [review and focused repairs passed](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7289787816);
 [original findings](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7289759211)
 are preserved. Alternatives: revise a specified protocol choice before fitting,
-or defer 3A with its prepared evidence. The human's actual answer remains pending.
+or defer 3A with its prepared evidence. The actual answer accepts the recommendation.
 
 The proposed campaign uses one centered, unscaled native-Y PCA basis and ranks
 0/2/4/8/16/32/64/160, three planned fit roles plus at most one replacement

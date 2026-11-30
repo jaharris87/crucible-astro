@@ -6,7 +6,8 @@
 records acceptance and merged verification. Current 3A preparation is [#54](https://github.com/jaharris87/crucible-astro/issues/54),
 with its [concrete protocol](../experiments/pca_reconstruction/PROTOCOL.md) with
 [independent protocol review/repairs passed](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7289787816).
-Experiment/data-use/dependency decision D-044 awaits explicit acceptance before fitting.
+Experiment/data-use/dependency [D-044 is accepted](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7289825196);
+execute only that bounded protocol. Its original proposal heading remains frozen evidence.
 The maintainer requested this breakdown, following [D-043](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7289196492):
 pause 2D incomplete and prepare PCA/AE reconstruction next. This document divides
 existing [Phase 3](ROADMAP.md#phase-3--initial-reduced-dynamics-and-trajectory-validation)
