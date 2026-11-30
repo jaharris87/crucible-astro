@@ -18,9 +18,17 @@ D-032/D-033 authorized the bounded 2C protocol. Its implementation merged throug
 PR #48 at `505d556`; scheduled audit and external-audit reconciliation/repairs
 completed through PR #49 at `eaa9446`. The maintainer [accepted final 2C closeout](https://github.com/jaharris87/crucible-astro/issues/43#issuecomment-7047751430)
 after passing merged checks. [Handoff](docs/HANDOFF.md) and
-[progress](docs/PROGRESS.md) record evidence and deferred triggers. Close #43 and
-the native 2C goal; milestone #3 stays open. The next request is to draft a 2D
-prompt, not execute it. D-034's bounded 2C delegation grants no 2D merge authority.
+[progress](docs/PROGRESS.md) record evidence and deferred triggers. 2C is closed; milestone #3 stays open.
+Current 2026-11-30 [D-043 direction](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7289196492)
+pauses 2D incomplete and authorizes a bounded reconstruction proposal. Its
+validation contraction failed; job62300558 is terminal CANCELLED. Draft PR #51
+preserves unmerged implementation/evidence at `2a0d709`; this planning branch does
+not import that code or qualify references. The 2D native goal is paused.
+The maintainer requested a [Phase 3 subdivision](docs/PHASE_3_LAUNCH.md) under
+[#52](https://github.com/jaharris87/crucible-astro/issues/52), planning only. No
+fitting, reduced-RHS/rollout, final-test release or new producer execution. Do not
+create/resume a broad Phase 3 goal; invoke one accepted bounded subphase at a time.
+D-034's bounded 2C delegation grants no 2D or Phase 3 merge authority.
 [Milestone #3](https://github.com/jaharris87/crucible-astro/milestone/3) and
 [the single reconciled sequence](docs/PHASE_2_LAUNCH.md) track five increments.
 Each next sub-phase needs accepted scope and preceding integration. Native goals

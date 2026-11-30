@@ -1,6 +1,6 @@
 # CRUCIBLE progress
 
-Updated **2026-11-20**. Phase 1, the documentation migration, **2A–2C are complete**:
+Updated **2026-11-30**. Phase 1, the documentation migration, **2A–2C are complete**:
 [Phase 1 receipt](https://github.com/jaharris87/crucible-astro/issues/15#issuecomment-7014392482),
 [migration receipt](https://github.com/jaharris87/crucible-astro/issues/39#issuecomment-7019298012),
 [2A receipt](https://github.com/jaharris87/crucible-astro/issues/41#issuecomment-7020463315),
@@ -23,9 +23,12 @@ and original scoring/protected-artifact checks. No demonstrated repair blocker
 remains. The accepted negative 2B result, original source bindings and final-test
 seal remain unchanged. Close #43/native 2C goal; milestone #3 stays open.
 
-**Next requested action:** draft the 2D prompt, not execute 2D. No 2D goal or
-producer/reference work is authorized. Its own accepted protocol and scientific/
-producer execution decision remain required; D-034 does not delegate 2D merges.
+**Current task:** [#52](https://github.com/jaharris87/crucible-astro/issues/52), a
+[proposed 3A–3E subdivision](PHASE_3_LAUNCH.md) for bounded persistent goals.
+Planning only; no fitting or phase execution. Under [D-043](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7289196492), 2D is paused
+incomplete, its job is terminal CANCELLED and its conditional closeout gates are
+unmet. Evidence remains in draft PR #51 at checkpoint `2a0d709`. Next: reviewed
+subdivision, then a concrete 3A snapshot protocol/dependency decision.
 
 ## Phase status
 
@@ -34,8 +37,9 @@ producer execution decision remain required; D-034 does not delegate 2D merges.
 | 0A — Design | Reference investigation | Complete; [review](REVIEW.md), [transition](TRANSITION.md) |
 | 0B — Bootstrap | Adopted workflow/publication authority | Complete through audit `01f06d8`; [final receipt](https://github.com/jaharris87/crucible-astro/issues/4#issuecomment-6960154582), [milestone #1](https://github.com/jaharris87/crucible-astro/milestone/1) |
 | 1 — Qualification/benchmark | 0B; S01–S03 authority | D-025 accepted; actual [exit evidence](phase1/PHASE1_CLOSEOUT.md), [qualified data card](data-cards/genesis_datacard_ccsn_native_pointwise_qualified_v0_1.md), final closure in the live receipt |
-| 2 — Full-state baseline | D-029; qualified benchmark | 2A/2B integrated; negative 2B pointwise result preserved; 2C implementation, audits, repairs and merged checks accepted; 2D not invoked; [incremental sequence](PHASE_2_LAUNCH.md), milestone #3 |
-| 3–5 — Reduction/comparison/prototype | Later accepted baselines/science/scope | Not started; no architecture or model selected |
+| 2 — Full-state baseline | D-029; qualified benchmark | 2A/2B integrated; negative 2B pointwise result preserved; 2C implementation, audits, repairs and merged checks accepted; 2D paused incomplete under D-043; [incremental sequence](PHASE_2_LAUNCH.md), milestone #3 |
+| 3 — Reduction | Accepted subphase scope/dependencies | [3A–3E subdivision](PHASE_3_LAUNCH.md) proposed in #52; no execution started |
+| 4–5 — Comparison/prototype | Later accepted baselines/science/scope | Not started; no architecture or model selected |
 
 ## Active Phase 2 sequence
 
@@ -44,14 +48,14 @@ producer execution decision remain required; D-034 does not delegate 2D merges.
 | [2A #41](https://github.com/jaharris87/crucible-astro/issues/41) | Qualified named-version/use/split arrays, example and tests | Complete at PR #46 / `8b6cf71`; 489 installed-package tests, merged CI and all-row structural checks in final receipt |
 | [2B #42](https://github.com/jaharris87/crucible-astro/issues/42) | Integrated 2A; frozen pointwise MLP/comparator and reproducible validation | Complete at PR #47 / `a81552e`; 515 installed-package tests, exact independent review, human merge, merged CI/reload/preservation checks in final receipt; negative D-024 result; final-test model outcomes sealed |
 | [2C #43](https://github.com/jaharris87/crucible-astro/issues/43) | Integrated 2B; checked callable adapter, independent analytic/stiff integration and scheduled merged 2A–2C audit | Complete: original PR #48 / `505d556`, scheduled audit and reconciled external audits, repair PR #49 / `eaa9446`, merged checks and explicit final acceptance; no fitting, real MLP rollout or new XNet execution |
-| [2D #44](https://github.com/jaharris87/crucible-astro/issues/44) | Integrated 2C; accepted real reference trajectories/protocol | Scope and scientific/producer-execution decisions pending |
+| [2D #44](https://github.com/jaharris87/crucible-astro/issues/44) | Integrated 2C; accepted real reference trajectories/protocol | Paused incomplete under D-043; failed validation contraction; raw evidence preserved in draft PR #51 |
 | [2E #45](https://github.com/jaharris87/crucible-astro/issues/45) | Integrated 2D; frozen pointwise/rollout/cost evaluation and report | Scope and final-test release pending; human baseline acceptance before milestone closure |
 
 D-027 migration #39 is closed at `804fb75`; its linked final receipt controls closure.
 Later issues remain short dependency/deliverable summaries. No next sub-phase
 starts before scope acceptance and preceding integration. The completed 2C audit,
 repair and acceptance records remain in #43 and its PRs; original reports and
-dispositions are preserved. The next requested deliverable is a 2D prompt draft.
+dispositions are preserved. The current requested deliverable is the Phase 3 subdivision; execution remains gated.
 
 ## Phase 1 issue dependencies and integrations
 

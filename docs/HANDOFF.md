@@ -1,10 +1,18 @@
 # CRUCIBLE handoff
 
-Updated **2026-11-20**. Phase 1, the documentation migration and **2A–2C are
+Updated **2026-11-30**. Phase 1, the documentation migration and **2A–2C are
 complete**. The maintainer explicitly [accepted final 2C closeout](https://github.com/jaharris87/crucible-astro/issues/43#issuecomment-7047751430)
 after all audit repairs and merged-result checks. [Milestone #3](https://github.com/jaharris87/crucible-astro/milestone/3)
 remains open; [the single Phase 2 sequence](PHASE_2_LAUNCH.md) owns dependencies.
-**Next requested action is drafting the 2D prompt; 2D execution is not authorized.**
+**Current work: Phase 3 planning only**, [#52](https://github.com/jaharris87/crucible-astro/issues/52).
+The maintainer requested [five bounded increments](PHASE_3_LAUNCH.md) suitable for
+one persistent goal per invoked subphase. Their concrete execution is not accepted.
+2D is **paused incomplete** under [D-043](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7289196492); validation missed the unchanged
+contraction gate. Job62300558 is terminal CANCELLED. The retained checkpoint is
+`2a0d709` in draft PR #51; no 2D implementation is imported into this planning PR.
+No reference qualification, fitting, final-test release or producer execution is
+inferred. Next: review the subdivision, then prepare the concrete 3A protocol and
+its snapshot-only dependency exception. Do not resume the paused 2D goal.
 
 ## Verified integrated state
 
