@@ -16,15 +16,14 @@ All original inputs/physical source/accuracy gates remain fixed. A continuation
 No new A build or completed-process repeat. Actual results follow in #44; submission
 establishes no successful reference. B requires full A verification/fresh reload.
 
-**Runtime checkpoint:** job62300558 is RUNNING. Both cases' L0 standard and
-tight runs complete 10 ms and pass per-run checks. The joint pilot passes:
-max component A-weighted differences are 1.6653e-16 / 1.1102e-16, and max vector
-L1 differences 7.5923e-16 / 3.1313e-16 (development / validation), below the
-unchanged 1e-9 / 1e-8 limits; [pilot receipt](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7283815558).
-Development L1 standard is active. Mesh convergence,
-finest tight separation, fixed Jacobian checks, full A verification/reload and B
-reproduction remain required. Next: monitor the existing job, preserving all gates.
-No new approval is needed inside D-041; an unmet requirement prevents D-042 closeout.
+**Runtime checkpoint:** job62300558 is RUNNING. Both cases' L0 standard/tight
+pilot passes; both L1 standards now complete 10 ms and pass per-run checks.
+The first L0/L1 max component A-weighted differences are 2.9121e-7 / 4.8363e-7
+(development / validation); complete values and source receipts are in the report.
+L2 standard refinement is underway. Four-level contraction/finest tight checks,
+fixed Jacobian states, full A verification/reload and B reproduction remain
+required. Next: monitor this existing job; no new approval is needed inside D-041.
+An unmet requirement prevents D-042 closeout.
 
 The [verification report in progress](reports/2026-11-30-phase2d.md) records the
 scientific claim, fixed criteria and measured pilot; remaining results are
