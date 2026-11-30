@@ -269,3 +269,21 @@ def test_all_declared_ranks_and_reload_comparison_on_public_fixture(tmp_path):
     )
     with np.load(a / "validation-rank160.npz", allow_pickle=False) as arrays:
         assert arrays["state_rms"].shape == arrays["state_max"].shape == (2,)
+
+
+def test_environment_retry_loads_pinned_basis_without_refitting(tmp_path, monkeypatch):
+    b = p.fit_pca(six_rows())
+    p.save_basis(tmp_path, b, {})
+    failure = dict(
+        exception="CalledProcessError", fit_invocations=1, message="sysctl blocked"
+    )
+    p.write_json(tmp_path / "failure.json", failure)
+    sha = p.file_binding(tmp_path / "failure.json")["sha256"]
+    monkeypatch.setattr(p, "svd", lambda *a, **kw: pytest.fail("retry must not fit"))
+    loaded = p.load_failed_basis(tmp_path, {}, sha)
+    assert all(p.array_hash(loaded[k]) == p.array_hash(b[k]) for k in b)
+    with pytest.raises(ValueError, match="failed-attempt identity"):
+        p.load_failed_basis(tmp_path, {}, "0" * 64)
+    p.write_json(tmp_path / "result.json", {"status": "PASS"})
+    with pytest.raises(ValueError, match="not a failed attempt"):
+        p.load_failed_basis(tmp_path, {}, sha)

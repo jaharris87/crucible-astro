@@ -660,6 +660,24 @@ def verify_run(directory, contract):
     )
 
 
+def load_failed_basis(directory, contract, failure_sha256):
+    """Recover the observed post-evaluation metadata failure, without SVD."""
+    previous = Path(directory)
+    need(
+        file_binding(previous / "failure.json")["sha256"] == failure_sha256,
+        "explicit failed-attempt identity",
+    )
+    failure = json.loads((previous / "failure.json").read_text())
+    need(
+        failure["exception"] == "CalledProcessError"
+        and failure["fit_invocations"] == 1
+        and "sysctl" in failure["message"],
+        "only diagnosed hardware-query failure may recover",
+    )
+    need(not (previous / "result.json").exists(), "not a failed attempt")
+    return load_basis(previous, contract)
+
+
 def run(args):
     output = Path(args.output).resolve()
     output.mkdir(parents=True, exist_ok=False)
@@ -671,6 +689,7 @@ def run(args):
         ranks=list(RANKS),
         status="STARTED",
         command=sys.argv,
+        retry_failure_sha256=args.retry_failure_sha256,
         lock=file_binding("uv.lock"),
         installed_module=file_binding(__file__),
         python=sys.version,
@@ -735,14 +754,31 @@ def run(args):
             )
         write_json(output / "contract.json", contract)
         start = time.perf_counter()
-        if args.reference:
+        recovery = args.retry_failure_sha256 is not None
+        if recovery:
+            need(
+                args.mode == "primary" and args.reference is not None,
+                "failure recovery requires primary and its saved reference",
+            )
+            previous = Path(args.reference)
+            original = load_failed_basis(previous, contract, args.retry_failure_sha256)
+            write_json(
+                output / "retry.json",
+                dict(
+                    reference_failure=file_binding(previous / "failure.json"),
+                    reason="sandbox blocked hardware metadata after fit/evaluation; saved basis reused",
+                    allowance_consumed=True,
+                    additional_fit_invocations=0,
+                ),
+            )
+        elif args.reference:
             verify_run(args.reference, contract)
         if args.mode in ("reload", "leakage"):
             need(args.reference is not None, "reference directory required")
             original = load_basis(args.reference, contract)
         reference_verification = time.perf_counter() - start
         start = time.perf_counter()
-        if args.mode == "reload":
+        if args.mode == "reload" or recovery:
             basis = original
         elif args.mode == "leakage":
             # Change held-out values only; they cannot enter the fitting function.
@@ -836,6 +872,7 @@ def run(args):
                 protocol_sha256=PROTOCOL_SHA256,
                 mode=args.mode,
                 fit_invocations=fit_invocations,
+                retry_allowance_consumed=recovery,
                 peak_RSS_native_units=resource.getrusage(
                     resource.RUSAGE_SELF
                 ).ru_maxrss,
@@ -853,6 +890,9 @@ def run(args):
                 traceback=traceback.format_exc(),
                 elapsed=time.perf_counter() - started,
                 fit_invocations=fit_invocations,
+                peak_RSS_native_units=resource.getrusage(
+                    resource.RUSAGE_SELF
+                ).ru_maxrss,
             ),
         )
         raise
@@ -868,6 +908,7 @@ def main():
     parser.add_argument("--source", required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--reference")
+    parser.add_argument("--retry-failure-sha256")
     run(parser.parse_args())
 
 

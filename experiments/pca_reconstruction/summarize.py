@@ -23,7 +23,7 @@ def sanitized_rank(report):
     return result
 
 
-def summarize(primary, reload, reproduction, leakage):
+def summarize(primary, reload, reproduction, leakage, failed_attempts=()):
     contract = read(primary, "contract.json")
     records = {}
     for mode, directory in (
@@ -51,6 +51,19 @@ def summarize(primary, reload, reproduction, leakage):
                 directory, "leakage-check.json"
             )
     environment = read(primary, "environment.json")
+    failures = []
+    for directory in failed_attempts:
+        failure = read(directory, "failure.json")
+        failures.append(
+            dict(
+                failure_file=p.file_binding(directory / "failure.json"),
+                basis_file=p.file_binding(directory / "basis.npz"),
+                **{
+                    k: failure[k]
+                    for k in ("exception", "elapsed", "fit_invocations", "status")
+                },
+            )
+        )
     return dict(
         protocol_sha256=p.PROTOCOL_SHA256,
         acceptance="https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7289825196",
@@ -82,7 +95,9 @@ def summarize(primary, reload, reproduction, leakage):
             }
             for role in p.ROLES
         },
-        fit_invocations=sum(r["result"]["fit_invocations"] for r in records.values()),
+        fit_invocations=sum(r["result"]["fit_invocations"] for r in records.values())
+        + sum(r["fit_invocations"] for r in failures),
+        failures=failures,
         supplied_successful_runs=len(records),
     )
 
@@ -91,8 +106,15 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("primary", "reload", "reproduction", "leakage", "output"):
         parser.add_argument("--" + name, required=True, type=Path)
+    parser.add_argument("--failed-attempt", action="append", type=Path, default=[])
     args = parser.parse_args()
     p.write_json(
         args.output,
-        summarize(args.primary, args.reload, args.reproduction, args.leakage),
+        summarize(
+            args.primary,
+            args.reload,
+            args.reproduction,
+            args.leakage,
+            args.failed_attempt,
+        ),
     )
