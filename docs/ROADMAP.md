@@ -100,6 +100,13 @@ is selected by this plan. The [incremental sequence](PHASE_2_LAUNCH.md) controls
 
 **Dependencies/open decisions:** reproducible Phase 2; D-006 first reduction, dimension/tuning protocol and treatment of violated constraints; regime transitions and energy contract.
 
+**Proposed increments:** [3A PCA diagnostic → 3B AE reconstruction → 3C reduced
+RHS → 3D development rollouts → 3E frozen assessment](PHASE_3_LAUNCH.md). Each
+invoked increment owns one bounded persistent goal and reviewed integration.
+D-043 defers 2D incomplete and authorizes reconstruction proposal preparation;
+executing snapshot-only work ahead of 2D/2E needs its explicit dependency exception.
+This subdivision does not waive the parent phase exit or authorize training.
+
 **Exit evidence:** independent derivative consistency checks; matched held-out trajectories and integration settings; full failures and cost accounting; comparison against identity control with uncertainty and justified thresholds. A negative result is acceptable as a documented research outcome if it supports a human go/no-go decision, not as a claim of an accurate surrogate.
 
 **Human point:** retain, revise or reject the method; authorize next controlled comparison. **Milestone relation:** NS3 preliminary evidence, r-process qualification required for actual NS3 credit; NS2 second implementation experience.

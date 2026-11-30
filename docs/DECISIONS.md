@@ -687,6 +687,25 @@ This accepts final 2C at repair merge `eaa9446` with passing merged checks and
 recorded dispositions. Close #43 and the native 2C goal; keep milestone #3 open.
 Drafting the next prompt is not 2D execution authority or an extension of D-034.
 
+### Decision D-043: Pause incomplete 2D; prepare reconstruction proposal
+
+**Accepted 2026-11-30**, [actual maintainer decision](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7289196492).
+The maintainer selected “Pause 2D; prepare PCA/AE next (Recommended).” The
+unchanged validation contraction gate failed (0.7791717 > 0.75); job62300558 is
+terminal CANCELLED. No reference set is qualified, and the conditional 2D merge/
+closeout requirements are unmet. Preserve #44 / draft PR #51 / milestone #3 open;
+the native 2D goal is paused. [Preserved implementation/report checkpoint](https://github.com/jaharris87/crucible-astro/tree/2a0d709b421cba49d180fbb04ffa74e2ca715d1f)
+contains the full unmerged 2D records; this planning branch imports no producer code.
+
+The decision authorizes a bounded PCA/AE reconstruction proposal from qualified
+snapshots. It authorizes no fitting, reduced RHS, rollout, final-test release or
+new producer execution. On 2026-11-30 the maintainer additionally requested a
+Phase 3 subdivision suitable for agents with bounded persistent goals, tracked
+in [#52](https://github.com/jaharris87/crucible-astro/issues/52).
+[The proposed 3A–3E sequence](PHASE_3_LAUNCH.md) decomposes S05; acceptance of that
+specific structure, dependency exceptions and concrete execution remains pending.
+D-006 remains open. No broad Phase 3 goal or execution delegation is created.
+
 ## Scientific decisions and current evidence gates
 
 The paragraph below preserves the initial ingestion decision; D-025 above is the
