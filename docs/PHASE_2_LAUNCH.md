@@ -30,7 +30,13 @@ is exhausted. The maintainer resumed 2D on 2026-11-24;
 correction-controlled trajectories, with independent protocol PASS and
 [explicit scientific/producer acceptance](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7140960473).
 Only that conditional campaign is authorized after exact implementation review.
-Merge approval remains separate.
+Following the requested human pause, D-041's
+[explicit acceptance](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7282128878)
+covers only the bounded restart/remaining campaign under unchanged science;
+host implementation review still precedes execution. D-042's
+[explicit conditional delegation](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7282181074)
+covers reference acceptance/merge/closeout only after all required evidence and
+checks pass; it does not declare those conditions met or grant Phase 2E.
 The 2B [concrete MLP experiment](https://github.com/jaharris87/crucible-astro/issues/42#issuecomment-7042652534)
 received independent scope review and maintainer acceptance under D-031 before fitting.
 This is the single Phase 2 sequence; live issues hold execution detail.

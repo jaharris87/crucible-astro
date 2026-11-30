@@ -37,7 +37,14 @@ one development L0 trajectory completes 10 ms with passing per-run checks;
 validation is interrupted, and refinement/clean reproduction remain unattempted.
 The job is terminal CANCELLED. No converged/reproduced reference set is accepted.
 Build B requires complete A verification and fresh-process reload/release after
-an explicitly accepted resumption. See the [diagnosis](docs/reports/2026-11-23-phase2d-diagnosis.md),
+an explicitly accepted resumption. On 2026-11-30 the maintainer
+[accepted D-041's bounded continuation](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7282128878):
+reuse completed A work, restart interrupted validation and finish the unchanged
+conditional campaign after host implementation review. D-042 explicitly delegates
+reference acceptance/merge/closeout only if every unchanged gate and required
+independent review/check passes, followed by merged-result verification.
+No new producer run or passing reference is inferred from that authority.
+See the [diagnosis](docs/reports/2026-11-23-phase2d-diagnosis.md),
 [checkpoint](docs/reports/2026-11-20-phase2d-checkpoint.md) and current
 [progress](docs/PROGRESS.md) and [handoff](docs/HANDOFF.md).
 Physical application, energy, rollout accuracy and speedup remain
