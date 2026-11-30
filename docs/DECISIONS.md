@@ -902,6 +902,22 @@ No reference/merge/final acceptance or Phase 2E is granted.
 The [resumption record](reports/2026-11-24-phase2d-resumption.md) retains actual
 offline evidence and later modeling feedback without changing frozen artifacts.
 
+### Decision D-041: Bounded human-pause resumption (proposed)
+
+**2026-11-30; acceptance pending.** The maintainer resumed the existing 2D goal
+and requested prompt completion. The [concrete addendum](../experiments/trajectory_reference/PAUSE_RESUMPTION.md)
+preserves D-040 science, physical source, inputs and all acceptance criteria.
+It requests one restart of the human-interrupted validation L0 standard, sixteen
+unattempted A processes, and the original conditionally released fresh B build /
+twenty processes. Completed A work is reused, with no new A build. This replaces
+A's infrastructure interruption allowance; B retains its one infrastructure-only
+restart. Host-only provenance/controller/reporting changes require separate exact
+implementation review. Original raw and immutable preparation files stay unchanged.
+Alternative: retain the verified pause without new producer execution. Explicit
+human acceptance is required because D-040 covered infrastructure interruptions,
+not the recorded human cancellation. No generic continuation supplies that decision.
+No reference/merge/final acceptance, training or Phase 2E is granted.
+
 ## Scientific decisions and current evidence gates
 
 The paragraph below preserves the initial ingestion decision; D-025 above is the

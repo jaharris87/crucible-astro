@@ -1,6 +1,6 @@
 # CRUCIBLE handoff
 
-Updated **2026-11-24**. Phase 1, the documentation migration and **2A–2C are
+Updated **2026-11-30**. Phase 1, the documentation migration and **2A–2C are
 complete**. The maintainer explicitly [accepted final 2C closeout](https://github.com/jaharris87/crucible-astro/issues/43#issuecomment-7047751430)
 after all audit repairs and merged-result checks. [Milestone #3](https://github.com/jaharris87/crucible-astro/milestone/3)
 remains open; [the single Phase 2 sequence](PHASE_2_LAUNCH.md) owns dependencies.
@@ -11,6 +11,17 @@ are prepared. Independent protocol review and focused repairs pass;
 for explicit scientific/producer acceptance, now [given](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7048371383).
 Implementation and synthetic verification are active; no producer work occurred
 before that answer.
+
+**Resumed, 2026-11-30:** the maintainer resumed the existing 2D goal. Main remains
+`75b2ec3`, draft PR #51 remains at the preserved pause checkpoint before this
+proposal, and #44 / milestone #3 are open. Archive SHA/size, all 148 immutable
+files, 24 compiled prerequisites and all three completed per-run gates reverify
+offline. SSH read-only inspection finds the saved directory and no running jobs.
+[D-041](../experiments/trajectory_reference/PAUSE_RESUMPTION.md) proposes only the
+human-interrupted validation restart and remaining D-040 work, preserving completed
+results and the native producer. Explicit acceptance and exact host-extension
+implementation review precede producer work. Generic continuation is not that
+acceptance; no new build/evaluation/run has occurred.
 
 **Maintainer pause, 2026-11-24:** job **61935889 is terminal CANCELLED**;
 no producer job is continuing. The [pause record](reports/2026-11-24-phase2d-pause.md)

@@ -1,12 +1,20 @@
 # CRUCIBLE progress
 
-Updated **2026-11-24**. Phase 1, the documentation migration, **2A–2C are complete**:
+Updated **2026-11-30**. Phase 1, the documentation migration, **2A–2C are complete**:
 [Phase 1 receipt](https://github.com/jaharris87/crucible-astro/issues/15#issuecomment-7014392482),
 [migration receipt](https://github.com/jaharris87/crucible-astro/issues/39#issuecomment-7019298012),
 [2A receipt](https://github.com/jaharris87/crucible-astro/issues/41#issuecomment-7020463315),
 [2B receipt](https://github.com/jaharris87/crucible-astro/issues/42#issuecomment-7043899683).
 
-**Paused on explicit maintainer request, 2026-11-24.** Job61935889 is terminal
+**Resumed, 2026-11-30:** existing 2D goal active; original archive, immutable files,
+compiled prerequisites and completed per-run gates reverify offline. No job is
+running and no new producer execution has occurred. The next decision is
+[D-041's bounded human-pause resumption](../experiments/trajectory_reference/PAUSE_RESUMPTION.md):
+reuse completed A work, restart only interrupted validation, then finish the
+original conditional campaign. Explicit acceptance and host implementation review
+are still required; no science or acceptance thresholds change.
+
+**Preserved pause on explicit maintainer request, 2026-11-24.** Job61935889 is terminal
 CANCELLED. Build A, all 24 compiled prerequisites and both controls pass;
 development L0 standard completes 10 ms and passes per-run checks. Validation L0
 was interrupted at 0.808989 ms; all remaining refinement/tight/diagnostic and Build B
