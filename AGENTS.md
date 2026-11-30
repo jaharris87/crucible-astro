@@ -54,7 +54,21 @@ unattempted. Preserve the checkpoint; no converged/reproduced reference is accep
 Human-pause resumption needs an explicit bounded decision; do not use the
 infrastructure-only restart allowance for it. Build B still requires A's
 complete verification and fresh-process reload/release. No numerical result is
-inferred from submission; see live #44 for actual status. Resumption and
+inferred from submission; see live #44 for actual status. On 2026-11-30 the maintainer explicitly accepted D-041's independently reviewed
+bounded human-pause resumption, receipt #44 comment7282128878: reuse A and completed
+work, restart only interrupted validation L0 from its original state, then sixteen
+remaining A processes; original B build/twenty processes only after complete A
+verification/fresh reload. No new A build/repeated completed work. A's unused
+infrastructure allowance is replaced by this human restart; B retains one
+infrastructure restart and at most two prephysical replacement builds. Original
+148 immutable files/native source stay unchanged; separately identified host-only
+implementation must pass exact review before execution. D-042's explicit
+conditional reference acceptance and bounded 2D merge/closeout delegation, receipt
+#44 comment7282181074, applies only if every unchanged numerical/provenance/failure/
+output/reproduction criterion, independent exact-candidate code/artifact+repair
+review and required checks/CI pass, followed by merged-result verification before
+closure. Any unmet requirement leaves 2D incomplete and stops for human decision.
+No criteria change/additional producer scope/training/Phase 2E. Resumption and
 modeling feedback alone grant no new scope or training authority.
 One native goal covers 2D only; milestone #3 stays open. D-034's bounded 2C
 delegation grants no 2D merge authority.

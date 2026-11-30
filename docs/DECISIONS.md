@@ -902,9 +902,16 @@ No reference/merge/final acceptance or Phase 2E is granted.
 The [resumption record](reports/2026-11-24-phase2d-resumption.md) retains actual
 offline evidence and later modeling feedback without changing frozen artifacts.
 
-### Decision D-041: Bounded human-pause resumption (proposed)
+### Decision D-041: Bounded human-pause resumption
 
-**2026-11-30; acceptance pending.** The maintainer resumed the existing 2D goal
+**Accepted 2026-11-30.** The maintainer explicitly answered “Accept addendum and
+producer resumption (Recommended)” to the reviewed popup. The
+[actual receipt](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7282128878)
+records that authority. Fresh-context read-only gpt-6.1-sol High protocol review
+[passes](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7282118622)
+at `721f39e16e6b802248ef7217bda5c1bd5c1da696`; addendum SHA256
+`175b75366ce81bc74f54440e150492a3c3843cba1925a888d568dff10acb21e0`.
+The maintainer resumed the existing 2D goal
 and requested prompt completion. The [concrete addendum](../experiments/trajectory_reference/PAUSE_RESUMPTION.md)
 preserves D-040 science, physical source, inputs and all acceptance criteria.
 It requests one restart of the human-interrupted validation L0 standard, sixteen
@@ -914,9 +921,31 @@ A's infrastructure interruption allowance; B retains its one infrastructure-only
 restart. Host-only provenance/controller/reporting changes require separate exact
 implementation review. Original raw and immutable preparation files stay unchanged.
 Alternative: retain the verified pause without new producer execution. Explicit
-human acceptance is required because D-040 covered infrastructure interruptions,
-not the recorded human cancellation. No generic continuation supplies that decision.
+human acceptance was required because D-040 covered infrastructure interruptions,
+not the recorded human cancellation; the actual popup answer supplies it.
+Host-only implementation/checks and exact implementation review now precede
+the authorized campaign.
 No reference/merge/final acceptance, training or Phase 2E is granted.
+
+### Decision D-042: Conditional 2D reference acceptance and bounded merge/closeout
+
+**Accepted 2026-11-30.** The maintainer explicitly answered “Approve conditional
+acceptance and bounded merge/closeout delegation (Recommended)” to the D-042
+popup. The [actual decision receipt](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7282181074)
+preserves the exact conditions. This is new bounded 2D authority; D-034 remains
+specific to 2C.
+The accepted claim covers only the two fixed D-040/D-041 native-XNet forced
+10 ms IVPs. It does not establish physical accuracy or hydrodynamic reproduction.
+
+Delegation applies only if **every unchanged numerical, provenance, failure-
+accounting, reload/reproduction and output criterion passes**; fresh independent
+exact-candidate code/artifact review and repair verification have no blocking
+findings; required checks/CI pass; and merged-result verification passes before
+closure. Preserve actual named artifacts/results, reviewed head/base freshness,
+review dispositions, merge and integration receipts. Any unmet condition leaves
+2D incomplete and stops for the maintainer's decision. No criteria change,
+additional producer scope, training or Phase 2E. Milestone #3 remains open.
+Conditional acceptance is not a claim that required evidence already passes.
 
 ## Scientific decisions and current evidence gates
 

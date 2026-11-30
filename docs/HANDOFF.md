@@ -19,9 +19,19 @@ files, 24 compiled prerequisites and all three completed per-run gates reverify
 offline. SSH read-only inspection finds the saved directory and no running jobs.
 [D-041](../experiments/trajectory_reference/PAUSE_RESUMPTION.md) proposes only the
 human-interrupted validation restart and remaining D-040 work, preserving completed
-results and the native producer. Explicit acceptance and exact host-extension
-implementation review precede producer work. Generic continuation is not that
-acceptance; no new build/evaluation/run has occurred.
+results and the native producer. The maintainer explicitly
+[accepted D-041](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7282128878)
+after [independent protocol PASS](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7282118622).
+Host-only implementation/checks and exact implementation review precede producer
+work; no new build/evaluation/run has occurred.
+
+**D-042, accepted 2026-11-30:** the maintainer explicitly conditionally accepts
+the two named numerical reference claims and delegates merge/closeout **only if**
+all unchanged scientific/numerical/provenance/reproduction/output gates, independent
+exact-candidate code/artifact and repair reviews, required checks/CI, and subsequent
+merged-result verification pass. [Decision D-042](DECISIONS.md#decision-d-042-conditional-2d-reference-acceptance-and-bounded-mergecloseout)
+records the limits. A failed requirement blocks completion; no criteria changes,
+extra producer scope or Phase 2E. No acceptance condition is inferred satisfied.
 
 **Maintainer pause, 2026-11-24:** job **61935889 is terminal CANCELLED**;
 no producer job is continuing. The [pause record](reports/2026-11-24-phase2d-pause.md)

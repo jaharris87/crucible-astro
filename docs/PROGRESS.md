@@ -11,8 +11,17 @@ compiled prerequisites and completed per-run gates reverify offline. No job is
 running and no new producer execution has occurred. The next decision is
 [D-041's bounded human-pause resumption](../experiments/trajectory_reference/PAUSE_RESUMPTION.md):
 reuse completed A work, restart only interrupted validation, then finish the
-original conditional campaign. Explicit acceptance and host implementation review
-are still required; no science or acceptance thresholds change.
+original conditional campaign. [Explicit D-041 acceptance](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7282128878)
+follows independent protocol PASS; host implementation review still precedes
+execution. No science or acceptance thresholds change.
+
+**D-042, accepted 2026-11-30:** the maintainer explicitly conditionally accepts
+the two named numerical reference claims and delegates merge/closeout **only if**
+all unchanged scientific/numerical/provenance/reproduction/output gates, independent
+exact-candidate code/artifact and repair reviews, required checks/CI, and subsequent
+merged-result verification pass. [Decision D-042](DECISIONS.md#decision-d-042-conditional-2d-reference-acceptance-and-bounded-mergecloseout)
+records the limits. A failed requirement blocks completion; no criteria changes,
+extra producer scope or Phase 2E. No acceptance condition is inferred satisfied.
 
 **Preserved pause on explicit maintainer request, 2026-11-24.** Job61935889 is terminal
 CANCELLED. Build A, all 24 compiled prerequisites and both controls pass;
