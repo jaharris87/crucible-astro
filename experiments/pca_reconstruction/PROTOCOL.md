@@ -1,4 +1,4 @@
-# Phase 3A protocol v1 — centered native-Y PCA diagnostic
+# Phase 3A protocol v2 — centered native-Y PCA diagnostic
 
 **Proposed for one decision, 2026-11-30; governing issue [#54](https://github.com/jaharris87/crucible-astro/issues/54). No fit authorized yet.**
 Accept this exact protocol and its representation-only snapshot-use/dependency
@@ -160,8 +160,10 @@ Software gates, separate from descriptive quality: finite parameters/outputs;
 max-absolute `V@V.T-I <= 1e-12`; rank-160 reconstruction max error
 `<=1e-12*max(1,max(abs(Y)))` per split; training pooled squared residuals match
 `sum(s[k:]^2)/(Ntrain*160)` within `rtol=1e-8, atol=1e-24`; training MSE is
-nonincreasing with tolerance `1e-24`. Constant-training features decode to their
-mean within the rank-160 bound. Report numerical exceptions/underflow counts
+nonincreasing with tolerance `1e-24`. On **training rows only**, features constant
+in training decode to their training mean within the rank-160 bound. Held-out
+departures use the ordinary rank-specific map, including full-rank recovery;
+never replace them with training means. Report numerical exceptions/underflow counts
 rather than erase tiny reference values. No reconstruction-quality pass threshold.
 
 Run one primary fit/evaluation of all ranks, one fresh-process verified artifact
@@ -181,7 +183,8 @@ match. Preserve all differences; a violated mandatory bound stops completion.
 Cross-platform bit identity and cold-network reproduction are unclaimed.
 
 Synthetic public checks: independently known affine mean/inverse, rank-one and
-orthogonal spectra/subspace oracles, rank-0/full controls, constant features,
+orthogonal spectra/subspace oracles, rank-0/full controls, constant features
+(including a train-constant feature changed in validation and preserved at full rank),
 invalid shapes/domains, no hidden projection, held-out mutation with training
 fixed, sign/retained-degenerate-rotation invariance, persistence corruption/order
 rejection and fresh-process reload. Actual held-out-independence probe changes
@@ -189,15 +192,22 @@ validation values only in memory and reuses fixed training to fit once more;
 compare fitted mean/spectrum/projectors, not validation quality. This probe is
 a third fit for leakage verification, not another scientific candidate.
 
-**Bound:** three training-only fits total (primary, clean reproduction, leakage
-probe), primary/reload/clean evaluation only at the eight fixed ranks. One same-
-configuration retry total is permitted solely for a documented implementation or
-environment failure after its cause is fixed and synthetic checks pass; never for
-poor reconstruction, constraint violations or favorable rank selection. Retain
-all attempts/exceptions/partial files/retry reasons. Any scientific map/rank/input/
-metric/tolerance change or additional fit requires a new identified decision.
-Stop on missing/corrupt bindings, invalid input, nonfinite numerics, failed
-mandatory checks/reproduction, unexplained differences or authority ambiguity.
+**Bound:** three planned training-only fit roles (primary, clean reproduction,
+leakage probe), with primary/reload/clean evaluation only at the eight fixed ranks.
+Every invoked fit counts, including interrupted/failed invocations. One same-
+configuration retry total may replace a failed primary, clean-refit or leakage
+role solely after a documented implementation/environment cause is fixed and
+synthetic checks pass: **at most four fit invocations overall, counting failures**.
+A failed evaluation should reload an already valid saved basis rather than refit;
+that retry consumes the same single allowance. A second failed invocation stops.
+No retry for poor reconstruction, finite constraint violations or favorable rank
+selection. Retain all attempts/exceptions/partial files/retry reasons. Any
+scientific map/rank/input/metric/tolerance change, fit beyond these roles plus the
+sole replacement, or further retry requires a new identified decision. Numerical
+nonfiniteness or failed mandatory checks stop execution and diagnosis comes first;
+only a demonstrated implementation/environment cause permits the one retry.
+Missing/corrupt bindings, invalid inputs, unresolved reproduction differences or
+authority ambiguity stop with the exact gap; they cannot be waived as quality.
 
 ## Artifacts, costs and delivery
 
