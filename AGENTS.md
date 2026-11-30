@@ -62,7 +62,13 @@ verification/fresh reload. No new A build/repeated completed work. A's unused
 infrastructure allowance is replaced by this human restart; B retains one
 infrastructure restart and at most two prephysical replacement builds. Original
 148 immutable files/native source stay unchanged; separately identified host-only
-implementation must pass exact review before execution. D-042's explicit
+implementation must pass exact review before execution. The host implementation and
+P2D-CONT-001 repair passed fresh independent review at dcfb067; 1144 installed tests,
+required checks and exact-candidate CI pass. A continuation job62300558 is submitted
+under that envelope, with requeue disabled; no result is inferred from submission.
+Physical source remains dd07cc1, host source is frozen separately; live #44 owns
+actual runtime/results. Build B remains gated on full A verification/fresh reload.
+D-042's explicit
 conditional reference acceptance and bounded 2D merge/closeout delegation, receipt
 #44 comment7282181074, applies only if every unchanged numerical/provenance/failure/
 output/reproduction criterion, independent exact-candidate code/artifact+repair

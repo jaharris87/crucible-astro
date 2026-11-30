@@ -6,14 +6,15 @@ Updated **2026-11-30**. Phase 1, the documentation migration, **2A–2C are comp
 [2A receipt](https://github.com/jaharris87/crucible-astro/issues/41#issuecomment-7020463315),
 [2B receipt](https://github.com/jaharris87/crucible-astro/issues/42#issuecomment-7043899683).
 
-**Resumed, 2026-11-30:** existing 2D goal active; original archive, immutable files,
-compiled prerequisites and completed per-run gates reverify offline. No job is
-running and no new producer execution has occurred. The next decision is
-[D-041's bounded human-pause resumption](../experiments/trajectory_reference/PAUSE_RESUMPTION.md):
-reuse completed A work, restart only interrupted validation, then finish the
-original conditional campaign. [Explicit D-041 acceptance](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7282128878)
-follows independent protocol PASS; host implementation review still precedes
-execution. No science or acceptance thresholds change.
+**Resumed, 2026-11-30:** D-041 explicitly accepts the bounded human-pause
+continuation. Host-only implementation and P2D-CONT-001 repair pass independent
+review at `dcfb067`; installed suite **1,144 tests**, static/docs/frozen and CI pass.
+[Review/identities](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7282842980).
+All original inputs/physical source/accuracy gates remain fixed. A continuation
+**job62300558 is submitted**, initially PENDING / Priority with requeue disabled;
+[receipt](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7282938922).
+No new A build or completed-process repeat. Actual results follow in #44; submission
+establishes no successful reference. B requires full A verification/fresh reload.
 
 **D-042, accepted 2026-11-30:** the maintainer explicitly conditionally accepts
 the two named numerical reference claims and delegates merge/closeout **only if**

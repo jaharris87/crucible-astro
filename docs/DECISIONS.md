@@ -925,7 +925,11 @@ human acceptance was required because D-040 covered infrastructure interruptions
 not the recorded human cancellation; the actual popup answer supplies it.
 Host-only implementation/checks and exact implementation review now precede
 the authorized campaign.
-No reference/merge/final acceptance, training or Phase 2E is granted.
+No reference/merge/final acceptance, training or Phase 2E is granted by D-041.
+Implementation and focused P2D-CONT-001 repair independently pass at `dcfb067`;
+[review receipt](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7282842980).
+The [A continuation submission](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7282938922)
+records job62300558, not a numerical outcome. Physical source stays `dd07cc1`.
 
 ### Decision D-042: Conditional 2D reference acceptance and bounded merge/closeout
 

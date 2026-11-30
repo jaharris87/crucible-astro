@@ -12,18 +12,27 @@ for explicit scientific/producer acceptance, now [given](https://github.com/jaha
 Implementation and synthetic verification are active; no producer work occurred
 before that answer.
 
-**Resumed, 2026-11-30:** the maintainer resumed the existing 2D goal. Main remains
-`75b2ec3`, draft PR #51 remains at the preserved pause checkpoint before this
-proposal, and #44 / milestone #3 are open. Archive SHA/size, all 148 immutable
-files, 24 compiled prerequisites and all three completed per-run gates reverify
-offline. SSH read-only inspection finds the saved directory and no running jobs.
-[D-041](../experiments/trajectory_reference/PAUSE_RESUMPTION.md) proposes only the
-human-interrupted validation restart and remaining D-040 work, preserving completed
-results and the native producer. The maintainer explicitly
-[accepted D-041](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7282128878)
-after [independent protocol PASS](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7282118622).
-Host-only implementation/checks and exact implementation review precede producer
-work; no new build/evaluation/run has occurred.
+**Resumed, 2026-11-30:** D-041's reviewed bounded continuation is explicitly
+[accepted](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7282128878).
+Main remains `75b2ec3`; #44 / draft PR #51 / milestone #3 stay open. Archive,
+148 immutable files, 24 saved prerequisites and three completed per-run gates
+reverify. Fresh actual-host identity proof passes all 68 files.
+
+The host-only implementation and P2D-CONT-001 repair independently
+[pass](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7282842980)
+at **`dcfb06768c7774b8860302167cb67c562502be42`**; 1,144 installed public tests,
+static/docs/frozen checks and exact-candidate CI pass. The original finding and
+superseded unexecuted staging stay preserved. Physical source remains `dd07cc1`;
+host source is frozen separately for identical A/B staging.
+
+**A continuation job62300558 is submitted**, initially PENDING / Priority,
+Requeue=0 / Restarts=0. Remote byte/build/library checks pass before submission.
+[Actual submission receipt](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7282938922)
+records identities/scope; live #44 holds subsequent runtime/results. No numerical
+success is inferred from submission. This reuses A and all completed work: no
+A build, fixture/control/development repeat. Restart only interrupted validation
+L0, then sixteen conditional A processes. B still requires full A verification
+and fresh-process reload/release. No further A interruption restart is allowed.
 
 **D-042, accepted 2026-11-30:** the maintainer explicitly conditionally accepts
 the two named numerical reference claims and delegates merge/closeout **only if**
@@ -33,8 +42,8 @@ merged-result verification pass. [Decision D-042](DECISIONS.md#decision-d-042-co
 records the limits. A failed requirement blocks completion; no criteria changes,
 extra producer scope or Phase 2E. No acceptance condition is inferred satisfied.
 
-**Maintainer pause, 2026-11-24:** job **61935889 is terminal CANCELLED**;
-no producer job is continuing. The [pause record](reports/2026-11-24-phase2d-pause.md)
+**Preserved maintainer pause, 2026-11-24:** job **61935889 is terminal CANCELLED**;
+that original producer job is not continuing. The [pause record](reports/2026-11-24-phase2d-pause.md)
 preserves one successful fresh build, all 24 compiled prerequisites, both passing
 controls and the first complete **development L0 standard 10 ms trajectory**
 (per-run checks pass). Validation L0 was interrupted at 0.808989 ms; sixteen
