@@ -18,6 +18,128 @@ Residual reporting always uses the original `(1e-13,1e-11)` weights. A large raw
 residual remains visible and does not retrospectively change D-036/D-039 outcomes.
 There is no local truncation-error controller, training or physical-accuracy claim.
 
+## Accepted D-041 human-pause continuation
+
+The maintainer [accepted D-041](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7282128878)
+after [independent protocol review](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7282118622).
+The exact [addendum](PAUSE_RESUMPTION.md), SHA256
+`175b75366ce81bc74f54440e150492a3c3843cba1925a888d568dff10acb21e0`,
+controls this continuation. The later sections retain D-040's original procedure;
+**do not rebuild A, rerun its compiled fixtures or use its infrastructure restart**.
+The human replacement consumes A's restart allowance. Further A interruption
+requires a new decision. B retains one infrastructure restart and its original
+conditional fresh-build sequence. Exact host implementation review precedes any
+producer execution.
+
+Use a clean committed host checkout at the exact independently reviewed revision.
+Keep that checkout/revision available for B staging: both builds must use the
+identical host-extension receipt, including commit, tree, diff and file hashes.
+These host identities do not replace frozen physical commit
+`dd07cc1194ffe4771e900678f1de636152876bfd`. All 148 original immutable files and
+original prepared/campaign/attempt receipt bytes stay preserved. The new host
+extension runs separately from the staged old scripts.
+
+First independently establish terminal producer/controller state and collect a
+fresh read-only actual-execution-host proof with the original frozen collector.
+The existing historical pause proof remains preserved. Keep the new proof's
+explicit SHA256. Staging can run on the analysis host: it verifies saved actual-host
+evidence without remapping vendor paths, compiling or calling the producer.
+Execution independently rechecks all live build/library identities before a call.
+
+```sh
+.venv/bin/python -B experiments/trajectory_reference/correction_continuation.py stage-A \
+  /absolute/reviewed-host-checkout /absolute/private/unchanged-paused-A \
+  /absolute/private/new-continuation-A \
+  --archive /absolute/private/unchanged-paused-raw-archive.tar.gz \
+  --host-proof /absolute/private/fresh-actual-host-proof.json \
+  --host-proof-sha EXACT_PROOF_SHA256 --quiescent
+sha256sum /absolute/private/new-continuation-A/human-pause.json
+```
+
+The destination must not exist. This copies the full original campaign with
+relative runtime symlinks preserved; no hard links or original-directory writes.
+`continuation-original/` retains original preparation/campaign/pending receipts
+and the pre-resumption host proof, plus an unchanged copy of the approved archive.
+Staging verifies its exact SHA256 and compares every archived partial-process file
+and symlink with the supplied original, including completed attempt metadata.
+Final verification repeats this archive
+binding. `human-pause.json` binds the actual acceptance,
+pause/archive identity, original native executable/path, receipts, partial bytes
+and reviewed extension. `host-extension.json` binds the exact enumerated host file
+closure under `host-extension/`; original staged host files remain unchanged.
+The public entry refuses any checkpoint other than the approved one.
+
+Within the accepted allocation and unchanged original module/thread environment,
+run the separately staged host controller. No A build command belongs here:
+
+```sh
+python3 -S -B /absolute/private/new-continuation-A/host-extension/experiments/trajectory_reference/correction_campaign.py \
+  execute /absolute/private/new-continuation-A --srun \
+  --human-pause-sha EXACT_HUMAN_PAUSE_RECEIPT_SHA256
+```
+
+The runner verifies saved prerequisite evidence through the unchanged precision
+gate without executing fixtures. It reuses both completed controls and development
+L0, preserves validation's stale RUNNING attempt byte-for-byte under `interrupted/`,
+and starts validation L0 from its identical original t0 input in a fresh directory.
+At most seventeen A processes remain. Every original joint numerical gate applies.
+A second run or infrastructure-restart request refuses rather than repeating work.
+
+Missing interrupted final counter JSON remains missing. The retained native
+counter stream supplies a separately labelled last-complete-row lower bound;
+probe/RHS counts also provide a lower bound on guarded requests. Partial trailing
+bytes, unavailable guarded totals and unknown unflushed work remain explicit.
+The original stale `call_accounting_complete` value stays in the original receipt;
+new accounting is incomplete for the interruption even if replacement qualifies.
+
+After the campaign stops and producer/controller quiescence is independently
+verified, collect a new terminal proof with the external collector. The old proof
+binds the old campaign and cannot stand in for this receipt:
+
+```sh
+python3 -S -B /absolute/private/new-continuation-A/host-extension/experiments/trajectory_reference/correction_host_identities.py \
+  /absolute/private/new-continuation-A \
+  /absolute/private/new-continuation-A/host-identity-verification.json --quiescent
+```
+
+For portable analysis, set `PYTHONPATH` to the staged host extension's `src`
+directory (or use an installed package with exactly matching source digests).
+The reporter checks imported artifact/metric source identities. Use an environment
+with the locked numerical dependencies; save and reload are separate processes:
+
+```sh
+PYTHONPATH=/absolute/private/new-continuation-A/host-extension/src .venv/bin/python -B \
+  /absolute/private/new-continuation-A/host-extension/experiments/trajectory_reference/correction_report.py \
+  analyze /absolute/private/new-continuation-A /absolute/private/A-verification.json \
+  --host-identity-sha EXACT_TERMINAL_HOST_PROOF_SHA256
+PYTHONPATH=/absolute/private/new-continuation-A/host-extension/src .venv/bin/python -B \
+  /absolute/private/new-continuation-A/host-extension/experiments/trajectory_reference/correction_report.py \
+  reload /absolute/private/new-continuation-A /absolute/private/A-verification.json \
+  --host-identity-sha EXACT_TERMINAL_HOST_PROOF_SHA256
+```
+
+Only a qualifying A release permits B. Run the unchanged B preparation command
+below **from a separate clean frozen `dd07cc1` checkout using its original helper**,
+with `--source-root` pointing to that frozen checkout and `--build-a` pointing to
+the new completed A copy. Do not prepare B from the newer host-extension commit.
+Then stage the same external host revision before its fresh build:
+
+```sh
+.venv/bin/python -B experiments/trajectory_reference/correction_continuation.py stage-B \
+  /absolute/reviewed-host-checkout /absolute/private/fresh-B \
+  --build-a /absolute/private/new-continuation-A
+```
+
+B's original preparation and frozen native closure remain unchanged. Its host
+receipt must equal A's exactly; A-only pause provenance is not copied into B.
+Build B once through its original recipe, then use B's external controller,
+collector and reporter paths for execution/analysis/reload. Omit `--human-pause-sha`
+for B. Its optional infrastructure restart keeps the original reason argument.
+The final comparison uses either staged external reporter with A and B roots and
+their respective terminal proof hashes. Host, native, input and numerical
+reproduction checks remain exact. No new source, model, reference acceptance,
+merge or Phase 2E authority follows from staging or successful serialization.
+
 ## Offline preparation
 
 Use the locked noneditable installation in [Contributing](../../CONTRIBUTING.md)

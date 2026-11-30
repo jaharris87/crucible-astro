@@ -23,10 +23,10 @@ def load(name, path):
 def partial_attempts(campaign):
     """Archived interruptions and terminally quiescent unfinished current records."""
     entries = list(campaign.get("interrupted_attempts", []))
-    archived = {entry["record"]["name"] for entry in entries}
+    archived = {entry.get("directory") for entry in entries}
     for record in campaign["attempts"]:
         if (
-            record["name"] not in archived
+            "attempts/" + record["name"] not in archived
             and not record.get("completed")
             and record.get("status") not in ("UNATTEMPTED", "CONDITIONALLY_UNATTEMPTED")
         ):
@@ -116,7 +116,26 @@ def interrupted_mapping_evidence(root, campaign, contract):
                     and columns[5].startswith("/")
                 ):
                     path = Path(columns[5])
-                    if path.resolve() != (root / "bundle/trajectory_driver").resolve():
+                    driver = root / "bundle/trajectory_driver"
+                    original_driver = None
+                    if (root / "human-pause.json").exists():
+                        original_driver = Path(
+                            json.loads((root / "human-pause.json").read_text())[
+                                "original_executable"
+                            ]
+                        )
+                    is_driver = path.resolve() == driver.resolve()
+                    if original_driver is not None and path == original_driver:
+                        contract.require(
+                            driver.is_file()
+                            and contract.digest(driver)
+                            == json.loads((root / "human-pause.json").read_text())[
+                                "executable_sha256"
+                            ],
+                            "original mapped executable identity differs",
+                        )
+                        is_driver = True
+                    if not is_driver:
                         paths.add(str(path))
             detail["mapped_paths"] = sorted(paths)
             for name in detail["mapped_paths"]:
@@ -141,7 +160,10 @@ def interrupted_mapping_evidence(root, campaign, contract):
 
 def collect(root, *, quiescent=False):
     root = Path(root).resolve()
-    contract = load("_correction_identity_contract", root / "correction_campaign.py")
+    contract = load(
+        "_correction_identity_contract",
+        Path(__file__).parent / "correction_campaign.py",
+    )
     contract.require(
         quiescent is True,
         "lead must verify all producers/controllers terminal before identity collection",
@@ -150,6 +172,15 @@ def collect(root, *, quiescent=False):
     prepared = json.loads((root / "prepared.json").read_text())
     campaign = json.loads((root / "campaign.json").read_text())
     contract.validate_prepared(root, prepared)
+    extension = None
+    if (root / "host-extension.json").exists():
+        extension = contract.continuation.validate_extension(root, prepared)
+        contract.require(
+            campaign.get("host_extension") == extension,
+            "collector host extension differs",
+        )
+        if prepared["build_label"] == "A":
+            contract.continuation.verify_human(root, prepared, campaign)
     contract.require(
         campaign["prepared_sha256"] == contract.digest(root / "prepared.json"),
         "campaign/preparation differs",
@@ -191,7 +222,7 @@ def collect(root, *, quiescent=False):
             contract.verify_attempt_files(
                 root, entry["record"], directory=entry["directory"]
             )
-    return {
+    result = {
         "schema": "crucible.phase2d.correction-host-identities.v1",
         "campaign_accounting_complete": campaign.get("complete") is True,
         "producer_quiescence_basis": "LEAD_VERIFIED_PRODUCERS_AND_CONTROLLER_TERMINAL",
@@ -211,6 +242,9 @@ def collect(root, *, quiescent=False):
         "interrupted_library_evidence": interrupted,
         "library_identity_scope": "Completed and available interrupted process-time hashes are verified; interrupted raw mappings may add explicitly labelled later observations. Missing in-flight identity evidence remains unavailable.",
     }
+    if extension is not None:
+        result["host_extension"] = extension
+    return result
 
 
 def main():

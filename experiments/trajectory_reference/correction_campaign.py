@@ -72,6 +72,9 @@ def load_module(name, path):
 common = load_module("correction_common_io", HERE / "campaign.py")
 diag = load_module("correction_diagnostic_io", HERE / "diagnostic_campaign.py")
 digest, save = common.digest, common.save
+continuation = load_module(
+    "correction_continuation", HERE / "correction_continuation.py"
+)
 
 
 def require(condition, message):
@@ -605,6 +608,14 @@ def build_b_release_gate(root):
         ),
         "B immutable source/input closure differs from A",
     )
+    if (root / "host-extension.json").exists():
+        extension = continuation.validate_extension(root, prepared)
+        require(
+            proof.get("host_extension") == extension
+            and acampaign.get("host_extension") == extension
+            and acampaign.get("human_pause"),
+            "B reviewed host/A continuation binding differs",
+        )
     return {
         "pass": True,
         "artifact_identity_pass": True,
@@ -748,8 +759,14 @@ def account(manifest):
             "native_counters" if filename == "counters.json" else "assembly_counters"
         )
         manifest[counter] = sum(a.get(field, {}).get(key, 0) for a in records)
+    manifest["interrupted_native_rhs_lower_bound"] = sum(
+        a.get("counter_checkpoint", {}).get("native", {}).get("rhs", 0)
+        for a in records
+        if a.get("counter_checkpoint", {}).get("native")
+        and not a.get("native_counters")
+    )
     manifest["call_count_scope"] = (
-        "Exact completed-process totals plus observed interrupted checkpoints; unflushed intervals remain unknown. Runtime restart does not imply zero unobserved calls."
+        "Final JSON counter receipts are summed in physical_rhs_calls and guarded_fresh_requests. Additional interrupted stream evidence is separately labelled interrupted_native_rhs_lower_bound; unflushed work and unavailable guarded totals remain unknown."
     )
     manifest["call_accounting_complete"] = all(
         a.get("counter_accounting_complete")
@@ -845,6 +862,10 @@ def _interrupt_record(root, manifest):
 
 
 def _resume(root, manifest, prepared, reason):
+    require(
+        not manifest.get("human_pause"),
+        "A restart allowance exhausted by human-pause replacement",
+    )
     require(
         isinstance(reason, str) and reason.strip(),
         "infrastructure restart requires recorded reason",
@@ -956,7 +977,44 @@ def _resume(root, manifest, prepared, reason):
     manifest.pop("stop_kind", None)
 
 
-def execute(root, *, srun=False, infrastructure_restart=None):
+def execute(root, *, srun=False, infrastructure_restart=None, human_pause_sha=None):
+    """Validate the public authority boundary before any derived receipt changes."""
+    root = Path(root).resolve()
+    prepared = json.loads((root / "prepared.json").read_text())
+    extension = None
+    human = None
+    if (root / "host-extension.json").exists():
+        extension = continuation.validate_extension(root, prepared)
+        if prepared["build_label"] == "A":
+            require(infrastructure_restart is None, "A restart allowance exhausted")
+            require(
+                human_pause_sha is not None
+                and digest(root / "human-pause.json") == human_pause_sha,
+                "explicit unchanged human-pause receipt SHA required",
+            )
+            human = continuation.verify_human(root, prepared)
+        else:
+            require(
+                human_pause_sha is None and not (root / "human-pause.json").exists(),
+                "A-only human-pause provenance cannot authorize B",
+            )
+    else:
+        require(
+            human_pause_sha is None,
+            "human-pause continuation requires separate host extension",
+        )
+    return _execute(
+        root,
+        srun=srun,
+        infrastructure_restart=infrastructure_restart,
+        extension=extension,
+        human_pause=human,
+    )
+
+
+def _execute(
+    root, *, srun=False, infrastructure_restart=None, extension=None, human_pause=None
+):
     """Run stage pairs; identity faults stop immediately, numerical faults after pair."""
     root = Path(root).resolve()
     prepared = json.loads((root / "prepared.json").read_text())
@@ -967,17 +1025,37 @@ def execute(root, *, srun=False, infrastructure_restart=None):
         ("diagnostic_campaign.py", Path(diag.__file__)),
     ):
         require(
-            digest(path) == prepared["immutable_files"][name],
+            digest(path)
+            == (
+                extension["files"]["experiments/trajectory_reference/" + name]
+                if extension
+                else prepared["immutable_files"][name]
+            ),
             "running host script changed",
         )
     path = root / "campaign.json"
     if path.exists():
         require(
-            infrastructure_restart is not None,
-            "existing campaign requires bounded infrastructure restart",
+            infrastructure_restart is not None or human_pause is not None,
+            "existing campaign requires bounded infrastructure restart or human-pause receipt",
         )
         manifest = json.loads(path.read_text())
-        _resume(root, manifest, prepared, infrastructure_restart)
+        if human_pause is not None:
+            from types import SimpleNamespace
+
+            continuation.recover_human(
+                root,
+                manifest,
+                prepared,
+                human_pause,
+                SimpleNamespace(
+                    verify_attempt_files=verify_attempt_files,
+                    common=common,
+                    account=account,
+                ),
+            )
+        else:
+            _resume(root, manifest, prepared, infrastructure_restart)
     else:
         require(
             infrastructure_restart is None and not (root / "attempts").exists(),
@@ -1010,6 +1088,12 @@ def execute(root, *, srun=False, infrastructure_restart=None):
                 "resource_cap": None,
             },
         }
+    if extension is not None:
+        require(
+            "host_extension" not in manifest or manifest["host_extension"] == extension,
+            "campaign host extension changed",
+        )
+        manifest["host_extension"] = extension
     started = time.perf_counter()
     save(path, manifest)
     try:
@@ -1034,7 +1118,16 @@ def execute(root, *, srun=False, infrastructure_restart=None):
                 release.get("pass") is True,
                 "Build A independent verification has not released Build B",
             )
-        manifest["synthetic"] = synthetic_checks(root)
+        if human_pause is not None:
+            saved_synthetic = json.loads((root / "synthetic.json").read_text())
+            require(
+                saved_synthetic == manifest["synthetic"],
+                "saved A prerequisites changed",
+            )
+            # precision_gate below independently verifies all 24 saved fixture
+            # files, executables and exact oracles. Never execute A fixtures again.
+        else:
+            manifest["synthetic"] = synthetic_checks(root)
         save(path, manifest)
         precision = gates.precision_gate(root)
         manifest["gates"]["precision"] = precision
@@ -1056,6 +1149,11 @@ def execute(root, *, srun=False, infrastructure_restart=None):
                     original["status"] == "UNATTEMPTED", "invalid active attempt status"
                 )
                 validate_prepared(root, prepared)
+                if extension is not None:
+                    require(
+                        continuation.validate_extension(root, prepared) == extension,
+                        "running host extension changed",
+                    )
                 require(
                     digest(root / "prepared.json") == manifest["prepared_sha256"]
                     and build_identities(root) == build,
@@ -1165,7 +1263,13 @@ def execute(root, *, srun=False, infrastructure_restart=None):
                 a.get("directory") is not None
                 or a["record"]["status"] == "INTERRUPTED_BEFORE_LAUNCH"
             )
-            and bool(a.get("infrastructure_reason"))
+            and bool(
+                a.get("infrastructure_reason")
+                or (
+                    a.get("interruption_kind") == "HUMAN_PAUSE"
+                    and a.get("authority") == continuation.AUTHORITY
+                )
+            )
             and bool(a["record"].get("interruption_scope"))
             for a in manifest["interrupted_attempts"]
         )
@@ -1229,6 +1333,7 @@ def main():
     run.add_argument("root", type=Path)
     run.add_argument("--srun", action="store_true")
     run.add_argument("--infrastructure-restart", metavar="REASON")
+    run.add_argument("--human-pause-sha", metavar="SHA256")
     args = parser.parse_args()
     if args.command == "prepare":
         prepare(
@@ -1245,6 +1350,7 @@ def main():
             args.root,
             srun=args.srun,
             infrastructure_restart=args.infrastructure_restart,
+            human_pause_sha=args.human_pause_sha,
         )
 
 

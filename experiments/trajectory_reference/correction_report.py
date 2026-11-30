@@ -198,17 +198,29 @@ def retain_numeric(work):
     return result
 
 
-def verify_retained_build(root, prepared, campaign, contract, expected_host_sha):
+def verify_retained_build(
+    root,
+    prepared,
+    campaign,
+    contract,
+    expected_host_sha,
+    *,
+    proof_path=None,
+    helper_root=None,
+):
     """Check the explicit SHA-bound receipt from actual execution-host paths."""
     require(
         isinstance(expected_host_sha, str)
         and re.fullmatch(r"[0-9a-f]{64}", expected_host_sha),
         "explicit execution-host identity SHA256 required",
     )
-    path = root / HOST_IDENTITIES
+    path = Path(proof_path) if proof_path is not None else root / HOST_IDENTITIES
+    helper_root = Path(helper_root) if helper_root is not None else HERE
     require(digest(path) == expected_host_sha, "host identity receipt changed")
     proof = read_json(path)
-    helper = load("_correction_report_host", HERE / "correction_host_identities.py")
+    helper = load(
+        "_correction_report_host", helper_root / "correction_host_identities.py"
+    )
     expected, completed = helper.expected_library_files(campaign)
     binding = {
         "schema": "crucible.phase2d.correction-host-identities.v1",
@@ -219,12 +231,14 @@ def verify_retained_build(root, prepared, campaign, contract, expected_host_sha)
         "build_label": prepared["build_label"],
         "prepared_sha256": digest(root / "prepared.json"),
         "campaign_sha256": digest(root / "campaign.json"),
-        "collector_sha256": digest(HERE / "correction_host_identities.py"),
+        "collector_sha256": digest(helper_root / "correction_host_identities.py"),
         "build": campaign["build"],
         "campaign_accounting_complete": campaign.get("complete") is True,
         "producer_quiescence_basis": "LEAD_VERIFIED_PRODUCERS_AND_CONTROLLER_TERMINAL",
         "completed_attempts": completed,
     }
+    if campaign.get("host_extension") is not None:
+        binding["host_extension"] = campaign["host_extension"]
     require(
         all(proof.get(k) == v for k, v in binding.items()),
         "execution-host proof binding differs",
@@ -403,6 +417,23 @@ def verify_counters(work, record, native_keys, *, completed):
 def verify_interrupted(root, prepared, campaign, contract):
     entries = campaign.get("interrupted_attempts", [])
     require(len(entries) <= 1, "more than one interrupted restart per build")
+    human = campaign.get("human_pause")
+    if human is not None:
+        require(
+            prepared["build_label"] == "A"
+            and len(entries) == 1
+            and entries[0].get("interruption_kind") == "HUMAN_PAUSE"
+            and not campaign.get("infrastructure_recovery"),
+            "invalid human-pause recovery population",
+        )
+        contract.continuation.verify_human(root, prepared, campaign)
+    return verify_interrupted_records(root, prepared, campaign, contract)
+
+
+def verify_interrupted_records(root, prepared, campaign, contract):
+    """Check raw interruption records after the public authority/lineage gate."""
+    entries = campaign.get("interrupted_attempts", [])
+    human = campaign.get("human_pause")
     recovery = campaign.get("infrastructure_recovery")
     if recovery is not None:
         require(
@@ -437,7 +468,13 @@ def verify_interrupted(root, prepared, campaign, contract):
         require(
             record.get("completed") is False
             and record["status"] in {"INTERRUPTED", "INTERRUPTED_BEFORE_LAUNCH"}
-            and bool(entry.get("infrastructure_reason"))
+            and (
+                bool(entry.get("infrastructure_reason"))
+                if human is None
+                else entry.get("authority") == contract.continuation.AUTHORITY
+                and record["name"] == contract.continuation.ACTIVE
+                and entry["directory"] == contract.continuation.RETAINED
+            )
             and entry.get("restart_from") == "IDENTICAL_ORIGINAL_INPUT_T0_NEW_PROCESS",
             "invalid infrastructure restart record",
         )
@@ -482,6 +519,13 @@ def verify_interrupted(root, prepared, campaign, contract):
             detail["counters"] = verify_counters(
                 work, record, contract.diag.COUNTERS, completed=False
             )
+            if human is not None:
+                checkpoint = contract.continuation.checkpoint(work)
+                require(
+                    record.get("counter_checkpoint") == checkpoint,
+                    "interrupted checkpoint lower bound differs",
+                )
+                detail["counter_checkpoint"] = checkpoint
             detail["raw_numeric"] = retain_numeric(work)
         else:
             require(
@@ -970,6 +1014,17 @@ def analyze(root, host_identity_sha):
             },
         )
         contract.validate_prepared(root, prepared)
+        extension = None
+        if (root / "host-extension.json").exists():
+            extension = contract.continuation.validate_extension(root, prepared)
+            require(
+                campaign.get("host_extension") == extension,
+                "campaign host extension binding differs",
+            )
+            report["host_extension"] = extension
+            if prepared["build_label"] == "A":
+                contract.continuation.verify_human(root, prepared, campaign)
+                report["human_pause"] = campaign["human_pause"]
         require(
             campaign.get("schema") == "crucible.phase2d.correction-campaign.v1"
             and campaign.get("numerical_source") == contract.SOURCE_NAME
@@ -988,7 +1043,11 @@ def analyze(root, host_identity_sha):
             "rhs_reference/reference.py",
         ):
             require(
-                prepared["immutable_files"].get(name)
+                (
+                    extension["files"].get("experiments/trajectory_reference/" + name)
+                    if extension and name in contract.continuation.OVERRIDES
+                    else prepared["immutable_files"].get(name)
+                )
                 == digest(
                     HERE / name
                     if not name.startswith("rhs_reference/")
@@ -1125,7 +1184,18 @@ def analyze(root, host_identity_sha):
             and complete_counts is campaign.get("call_accounting_complete"),
             "campaign counter totals/scope differ",
         )
+        lower_bound = sum(
+            d.get("counter_checkpoint", {}).get("native", {}).get("rhs", 0)
+            for d in report["interrupted_attempts"]
+            if d.get("counter_checkpoint", {}).get("native")
+            and not d.get("counters", {}).get("native_counters")
+        )
+        require(
+            campaign.get("interrupted_native_rhs_lower_bound", 0) == lower_bound,
+            "interrupted native lower bound differs",
+        )
         report.update(
+            interrupted_native_rhs_lower_bound=lower_bound,
             physical_rhs_calls_observed=physical,
             guarded_fresh_requests_observed=guarded,
             call_accounting_complete=complete_counts,
@@ -1173,6 +1243,13 @@ def analyze(root, host_identity_sha):
 
 def reload_report(root, output, host_identity_sha, *, release=True):
     """Fresh CLI process recomputes every metric and streams every array byte."""
+    return reload_analysis(
+        output, host_identity_sha, analyze(root, host_identity_sha), release=release
+    )
+
+
+def reload_analysis(output, host_identity_sha, report, *, release=True):
+    """Verify serialization/release against an independently recomputed analysis."""
     output = Path(output)
     saved = read_json(output)
     manifest = saved.pop("array_artifact")
@@ -1185,7 +1262,6 @@ def reload_report(root, output, host_identity_sha, *, release=True):
         numeric == output.with_suffix(".npz") and digest(numeric) == manifest["sha256"],
         "NPZ file identity differs",
     )
-    report = analyze(root, host_identity_sha)
     summary, arrays = artifacts.split_report(report)
     require(
         summary == saved and set(arrays) == set(manifest["arrays"]),
@@ -1242,6 +1318,8 @@ def reload_report(root, output, host_identity_sha, *, release=True):
                 "artifact_identity_pass",
             )
         }
+        if report.get("host_extension") is not None:
+            receipt["host_extension"] = report["host_extension"]
         receipt.update(
             schema="crucible.correction.verification.v1",
             reload_pass=True,
@@ -1306,6 +1384,10 @@ def compare_campaigns(first_root, repeat_root, a_host_sha, b_host_sha):
         require(
             first["qualification_pass"] and repeat["qualification_pass"],
             "both independent builds must qualify",
+        )
+        require(
+            first.get("host_extension") == repeat.get("host_extension"),
+            "reproduction reviewed host extension differs",
         )
         for key in (
             "source_commit",
