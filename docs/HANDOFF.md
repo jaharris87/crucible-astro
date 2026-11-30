@@ -44,6 +44,10 @@ finest tight separation, fixed Jacobian checks, full A verification/reload and B
 reproduction remain required. Next: monitor the existing job, preserving all gates.
 No new approval is needed inside D-041; an unmet requirement prevents D-042 closeout.
 
+The [verification report in progress](reports/2026-11-30-phase2d.md) records the
+scientific claim, fixed criteria and measured pilot; remaining results are
+explicitly incomplete.
+
 **D-042, accepted 2026-11-30:** the maintainer explicitly conditionally accepts
 the two named numerical reference claims and delegates merge/closeout **only if**
 all unchanged scientific/numerical/provenance/reproduction/output gates, independent
