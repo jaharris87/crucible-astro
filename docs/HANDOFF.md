@@ -34,6 +34,14 @@ A build, fixture/control/development repeat. Restart only interrupted validation
 L0, then sixteen conditional A processes. B still requires full A verification
 and fresh-process reload/release. No further A interruption restart is allowed.
 
+**Runtime checkpoint:** job62300558 is RUNNING. Both L0 standards complete
+10 ms and pass per-run checks (development reused; validation restarted).
+Development L0 tight is active; validation tight and the joint pilot comparison
+remain pending. [Observed receipt](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7283314246).
+No full-campaign convergence/reproduction claim. Next: monitor the existing job;
+only complete verified/reloaded A releases B. No new approval is needed inside
+D-041; an unmet requirement prevents D-042 closeout.
+
 **D-042, accepted 2026-11-30:** the maintainer explicitly conditionally accepts
 the two named numerical reference claims and delegates merge/closeout **only if**
 all unchanged scientific/numerical/provenance/reproduction/output gates, independent
