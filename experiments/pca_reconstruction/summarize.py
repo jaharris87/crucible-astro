@@ -58,6 +58,11 @@ def summarize(primary, reload, reproduction, leakage, failed_attempts=()):
             dict(
                 failure_file=p.file_binding(directory / "failure.json"),
                 basis_file=p.file_binding(directory / "basis.npz"),
+                artifacts={
+                    f.name: p.file_binding(f)
+                    for f in sorted(directory.iterdir())
+                    if f.is_file()
+                },
                 **{
                     k: failure[k]
                     for k in ("exception", "elapsed", "fit_invocations", "status")

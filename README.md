@@ -26,8 +26,9 @@ The maintainer has [paused 2D incomplete](https://github.com/jaharris87/crucible
 and accepted the [Phase 3 subdivision](docs/PHASE_3_LAUNCH.md) through PR #53:
 PCA diagnostic, AE reconstruction, reduced RHS, development rollouts and frozen
 assessment. [3A #54](https://github.com/jaharris87/crucible-astro/issues/54) now
-implements its reviewed PCA protocol under accepted D-044, including the
-snapshot-use/dependency exception. No new producer execution is authorized.
+reports a [reproduced PCA reconstruction diagnostic](docs/reports/2026-11-30-phase3a.md)
+under accepted D-044. Rank 16 retains most training variance but loses rare-species
+structure and positivity; interpretation/implementation review and merge remain pending. No new producer execution is authorized.
 Physical application, energy, rollout accuracy and speedup remain
 **not evaluated**.
 Use [Progress](docs/PROGRESS.md) and [Handoff](docs/HANDOFF.md) for current work and

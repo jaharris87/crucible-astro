@@ -4,35 +4,51 @@ Updated **2026-11-30**. Phase 1, the documentation migration and **2A–2C are
 complete**. The maintainer explicitly [accepted final 2C closeout](https://github.com/jaharris87/crucible-astro/issues/43#issuecomment-7047751430)
 after all audit repairs and merged-result checks. [Milestone #3](https://github.com/jaharris87/crucible-astro/milestone/3)
 remains open; [the single Phase 2 sequence](PHASE_2_LAUNCH.md) owns dependencies.
-**Current work: accepted Phase 3A implementation and diagnostics**, [#54](https://github.com/jaharris87/crucible-astro/issues/54).
-The [five-increment planning structure](PHASE_3_LAUNCH.md) is accepted/integrated
-through PR #53 at `853a0075ba6070844711bf4784401403ad736ead`
-([planning closeout](https://github.com/jaharris87/crucible-astro/issues/52#issuecomment-7289487307)).
-The maintainer invoked 3A preparation on 2026-11-30. One 3A-only native goal is active;
-branch `codex/phase3a-pca-reconstruction` starts from that merged main. The
-[concrete protocol](../experiments/pca_reconstruction/PROTOCOL.md) is accepted
-under [D-044](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7289825196), including purpose-specific snapshot use and the
-representation-only exception ahead of incomplete 2D/2E.
-Fresh-context read-only Sol High [protocol review/repair verification passed](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7289787816).
-The reviewed v2 protocol SHA256 is
-`49a7f78fa7416a4ab94f8f4a71e58cfc029a1034fd86ddbb17dd753bc111b3a1`,
-at protocol candidate `f0fdc64cf6873fc918a657c5baafc23c554a9c76`.
-The maintainer accepted both parts of D-044; bounded execution may proceed. No preprocessing/PCA fit, singular spectrum or reconstruction has run.
-2D is **paused incomplete** under [D-043](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7289196492); validation missed the unchanged
-contraction gate. Job62300558 is terminal CANCELLED. The retained checkpoint is
-`2a0d709` in draft PR #51; no 2D implementation is imported into this 3A branch.
-No reference qualification, fitting, final-test release or producer execution is
-inferred. Next: implement/test the accepted diagnostic, then execute only its
-declared campaign and reproduction checks. Both initial P2 findings are fixed and independently
-verified; actual implementation checks/review and merge approval remain future gates. Do not resume the paused 2D goal.
+**Current work: Phase 3A implementation review and human interpretation/merge decision**,
+[#54](https://github.com/jaharris87/crucible-astro/issues/54). The five-part planning
+structure is accepted through PR #53 / `853a0075ba6070844711bf4784401403ad736ead`.
+The maintainer [accepted D-044](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7289825196):
+exact [protocol v2](../experiments/pca_reconstruction/PROTOCOL.md), purpose-specific
+snapshot state use and 3A-only representation dependency exception ahead of 2D/2E.
+Its SHA256 remains `49a7f78fa7416a4ab94f8f4a71e58cfc029a1034fd86ddbb17dd753bc111b3a1`;
+[protocol review/repair verification](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7289787816)
+is preserved separately from implementation review. One 3A-only native goal is active.
 
-The checked named-version/use/split loader verified `state_training` train and
-validation access with the accepted overlay/payload/species/membership identities:
-17,659/274/66 and 3,220/51/14 states/histories/groups. Its mandatory all-role
-integrity validation is unchanged; no test-role arrays or outcomes were requested.
-Private access configuration and input-check receipt are local under `.local/phase3a/`.
-No missing artifact was regenerated, no unmerged 2D implementation was imported,
-and the frozen 2B model/scalers/result remain unchanged.
+The [3A report](reports/2026-11-30-phase3a.md), [artifact card](model-cards/pca_reconstruction_v0_1.md),
+[guide](../experiments/pca_reconstruction/README.md) and [public aggregates](../experiments/pca_reconstruction/results.json)
+retain all ranks and source/artifact/check identities. Fit source is `a74d5a9`;
+recovery/reproduction/check source is `d60ca8f`. The variance heuristic recommends
+rank 16 (0.9998574263 training variance); validation RMS is 1.02469e-4 native Y,
+with substantial rare-species errors and 198,695 components below -1e-12.
+No physically adequate reduced state or kinetics/trajectory result is claimed.
+
+Three fit invocations completed: original primary, clean locked refit and leakage
+probe. One post-evaluation hardware-query environment failure is retained; its
+[single retry](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7290111558)
+reused the saved basis without refitting. No retry allowance remains. Original
+failed-process stage timings/RSS are unavailable; total wall cost, exception and
+all partial outputs are retained. Reload/clean reproduction have zero projector,
+reconstruction and numerical-report differences at every declared rank. The
+basis NPZ remains `eba5260d575f765fe0669a9736b2074a56459a34bc3e6b8ed1926ea3439271fc`.
+Private access/attempts remain ignored under `.local/phase3a/`; accepted inputs,
+overlay/memberships and frozen 2B artifacts are unchanged. No test-role arrays or
+outcomes, AE, RHS, producer or integration calls were used.
+
+Next: self-review, one draft PR, fresh exact-candidate read-only Sol High review,
+focused repairs if needed, required checks, then concrete human interpretation/
+merge decision. Protocol acceptance is not merge approval. After merge, verify
+installed synthetic checks, source/artifact identities and checked basis loading;
+do not launch another private fit/reconstruction campaign under spent authority.
+3A is not complete before human acceptance/merge and merged verification.
+The maintainer suggested log-space reconstruction; the report makes zero handling,
+inversion and native-Y reporting explicit choices for the next proposal. No
+preprocessing change or additional fit is inferred from that suggestion.
+
+2D remains **paused incomplete** under [D-043](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7289196492).
+Its validation contraction failed; job62300558 is terminal CANCELLED; no trajectory
+reference set is qualified. Preserve #44 / draft PR #51 at `2a0d709` / milestone #3
+open. No unmerged 2D implementation is imported. Do not resume its native goal or
+start 3B, reduced RHS, producer execution, rollouts, final-test release or 2E.
 
 ## Verified integrated state
 

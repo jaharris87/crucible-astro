@@ -24,16 +24,22 @@ remains. The accepted negative 2B result, original source bindings and final-tes
 seal remain unchanged. Close #43/native 2C goal; milestone #3 stays open.
 
 **Current task:** [3A #54](https://github.com/jaharris87/crucible-astro/issues/54),
-accepted PCA implementation and bounded diagnostic execution. The [3A–3E planning structure](PHASE_3_LAUNCH.md)
-is accepted/integrated through PR #53 at `853a0075ba6070844711bf4784401403ad736ead`
-([closeout](https://github.com/jaharris87/crucible-astro/issues/52#issuecomment-7289487307)).
-One 3A-only goal is active. The [protocol](../experiments/pca_reconstruction/PROTOCOL.md)
-passed independent Sol High review with both findings fixed ([receipt](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7289787816));
-combined experiment/data-use/dependency [D-044 is accepted](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7289825196).
-No fit, spectrum or reconstruction outcome exists. Under [D-043](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7289196492), 2D is paused
-incomplete, its job is terminal CANCELLED and its conditional closeout gates are
-unmet. Evidence remains in draft PR #51 at checkpoint `2a0d709`. Next: reviewed
-3A implementation, synthetic checks and accepted bounded execution.
+implementation review and human interpretation/merge decision. The planning
+structure is accepted through PR #53; [D-044](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7289825196)
+accepts the exact reviewed PCA protocol, state use and representation-only exception.
+The [report](reports/2026-11-30-phase3a.md), [card](model-cards/pca_reconstruction_v0_1.md)
+and [aggregates](../experiments/pca_reconstruction/results.json) show rank 16 first
+reaches 0.999 training variance, but rare-species contamination and negative
+abundances remain substantial. All fixed ranks are retained; reload/clean numerical
+reproduction and train-only checks pass. Three fits and one environment-failure
+saved-basis retry are recorded; no retry allowance remains. 3A is not complete:
+exact-candidate implementation review/checks, human interpretation/merge and
+merged verification remain. One 3A-only goal stays active.
+
+Under [D-043](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7289196492),
+2D stays paused/incomplete; its raw evidence remains in draft PR #51 at `2a0d709`.
+#44 / PR #51 / milestone #3 stay open. No 3B, reduced RHS, producer call, rollout,
+final-test outcome or 2E follows this reconstruction result.
 
 ## Phase status
 
@@ -43,7 +49,7 @@ unmet. Evidence remains in draft PR #51 at checkpoint `2a0d709`. Next: reviewed
 | 0B — Bootstrap | Adopted workflow/publication authority | Complete through audit `01f06d8`; [final receipt](https://github.com/jaharris87/crucible-astro/issues/4#issuecomment-6960154582), [milestone #1](https://github.com/jaharris87/crucible-astro/milestone/1) |
 | 1 — Qualification/benchmark | 0B; S01–S03 authority | D-025 accepted; actual [exit evidence](phase1/PHASE1_CLOSEOUT.md), [qualified data card](data-cards/genesis_datacard_ccsn_native_pointwise_qualified_v0_1.md), final closure in the live receipt |
 | 2 — Full-state baseline | D-029; qualified benchmark | 2A/2B integrated; negative 2B pointwise result preserved; 2C implementation, audits, repairs and merged checks accepted; 2D paused incomplete under D-043; [incremental sequence](PHASE_2_LAUNCH.md), milestone #3 |
-| 3 — Reduction | Accepted subphase scope/dependencies | [3A–3E subdivision](PHASE_3_LAUNCH.md) accepted through PR #53; #54 prepares/reviews concrete 3A protocol; D-044 accepted; implementation/checks next |
+| 3 — Reduction | Accepted subphase scope/dependencies | [3A–3E subdivision](PHASE_3_LAUNCH.md) accepted through PR #53; #54 has a reproduced D-044 diagnostic; implementation review/human interpretation and merge pending |
 | 4–5 — Comparison/prototype | Later accepted baselines/science/scope | Not started; no architecture or model selected |
 
 ## Active Phase 2 sequence
@@ -88,7 +94,7 @@ application accuracy, independent simulations and wider CCSN/NSM coverage remain
 unqualified. MLP fit/preprocessing/reload, bitwise clean reproduction and complete pointwise
 reports are verified. Validation whole-vector attainment is 0
 for every D-024 profile; nonzero relative RMS/max have unbounded binary64 reports.
-Reconstruction/rollout performance and scientific speedup remain **not evaluated**. Full NS1–NS3 are not completed here.
+[3A reconstruction](reports/2026-11-30-phase3a.md) is evaluated descriptively; rollout performance and scientific speedup remain **not evaluated**. Full NS1–NS3 are not completed here.
 
 [Handoff](HANDOFF.md) gives the stop/resumption boundary. Historical
 [Phase 1 start](reports/2026-11-17-phase1-start.md) and

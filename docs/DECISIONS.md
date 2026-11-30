@@ -726,7 +726,7 @@ not a blanket method selection; 2D stays paused/incomplete under D-043.
 The maintainer selected **“Accept both as specified (Recommended)”** in the combined
 popup. This accepts both the exact reviewed experiment and its 3A-only snapshot-use/
 dependency exception. Governing [#54](https://github.com/jaharris87/crucible-astro/issues/54).
-Recommend accepting BOTH the exact [v2 protocol](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7289767283)
+The accepted recommendation covers BOTH the exact [v2 protocol](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7289767283)
 (SHA256 `49a7f78fa7416a4ab94f8f4a71e58cfc029a1034fd86ddbb17dd753bc111b3a1`,
 protocol candidate `f0fdc64cf6873fc918a657c5baafc23c554a9c76`) and its
 purpose-specific state-training train/validation use plus representation-only
@@ -736,7 +736,7 @@ read-only Sol High [review and focused repairs passed](https://github.com/jaharr
 are preserved. Alternatives: revise a specified protocol choice before fitting,
 or defer 3A with its prepared evidence. The actual answer accepts the recommendation.
 
-The proposed campaign uses one centered, unscaled native-Y PCA basis and ranks
+The accepted campaign uses one centered, unscaled native-Y PCA basis and ranks
 0/2/4/8/16/32/64/160, three planned fit roles plus at most one replacement
 (four invocations counting failures), declared reconstruction/check/timing scope
 and no validation selection or test-role outcome. It grants no AE, reduced RHS,

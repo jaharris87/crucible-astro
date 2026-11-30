@@ -4,8 +4,8 @@ B01–B04 scope was adopted by the maintainer on 2026-11-17 (D-010); the maintai
 
 Current boundary: **2A–2C are complete**, with [final 2C acceptance](https://github.com/jaharris87/crucible-astro/issues/43#issuecomment-7047751430).
 The frozen negative-fidelity MLP remains unchanged. The next requested work is a
-concrete Phase 3A protocol/review under #54 after accepted planning PR #53; 2D is paused incomplete
-under [D-043](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7289196492). No new execution is authorized.
+Phase 3A implementation review/acceptance under #54 after its reproduced D-044 diagnostic; 2D is paused incomplete
+under [D-043](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7289196492). Only the accepted D-044 3A scope applies; no new producer execution is authorized.
 [The existing sequence](PHASE_2_LAUNCH.md) owns dependencies and scope gates.
 
 ## Bootstrap sequence
@@ -120,8 +120,8 @@ and 2A–2C are complete, with receipts linked from [handoff](HANDOFF.md).
 [Milestone #3](https://github.com/jaharris87/crucible-astro/milestone/3) remains open;
 2D is paused incomplete under [D-043](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7289196492); its implementation/evidence remain in draft PR #51.
 The [Phase 3 subdivision](PHASE_3_LAUNCH.md) is accepted planning through PR #53;
-#54 invokes concrete 3A preparation. Fitting still needs its reviewed experiment,
-purpose-specific snapshot use and dependency decision.
+#54 has completed the bounded D-044 diagnostic/reproduction and awaits
+implementation review, human interpretation/merge and merged verification.
 [The incremental execution sequence](PHASE_2_LAUNCH.md) replaces the former draft:
 #41 access → #42 pointwise baseline → #43 analytic integration → #44 real references
 → #45 frozen evaluation/cost. Later issues hold short summaries until prerequisites
