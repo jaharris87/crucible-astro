@@ -20,7 +20,7 @@ with zero D-024 whole-vector attainment at every profile. This negative fidelity
 result remains unchanged. The [2C analytic campaign and frozen callable checks](docs/reports/2026-11-20-phase2c.md)
 verify the numerical path separately from predictive fidelity. 2C, its audit
 repairs and final closeout are complete through PR #50 / `75b2ec3`. Phase 2D
-native reference implementation is active under [issue #44](https://github.com/jaharris87/crucible-astro/issues/44);
+native reference work is deferred incomplete under D-043 in [issue #44](https://github.com/jaharris87/crucible-astro/issues/44);
 the reviewed protocol and bounded producer scope are accepted under D-036.
 2D resumed on 2026-11-23 with offline diagnosis after primary numerical failures;
 D-038 diagnostics completed with passing frozen-state verification and independent
@@ -43,7 +43,11 @@ reuse completed A work, restart interrupted validation and finish the unchanged
 conditional campaign after host implementation review. D-042 explicitly delegates
 reference acceptance/merge/closeout only if every unchanged gate and required
 independent review/check passes, followed by merged-result verification.
-No new producer run or passing reference is inferred from that authority.
+The campaign then [failed one required validation contraction check](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7289002753)
+and was stopped. The maintainer explicitly defers 2D incomplete under D-043 and
+requests a bounded PCA/AE reconstruction proposal (Phase 3/S05 representation
+work). No fitting, reduced dynamics or further producer execution is authorized;
+Phase 2 is not declared complete.
 See the [diagnosis](docs/reports/2026-11-23-phase2d-diagnosis.md),
 [checkpoint](docs/reports/2026-11-20-phase2d-checkpoint.md) and current
 [progress](docs/PROGRESS.md) and [handoff](docs/HANDOFF.md).

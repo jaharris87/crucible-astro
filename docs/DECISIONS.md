@@ -951,6 +951,25 @@ review dispositions, merge and integration receipts. Any unmet condition leaves
 additional producer scope, training or Phase 2E. Milestone #3 remains open.
 Conditional acceptance is not a claim that required evidence already passes.
 
+### Decision D-043: Defer incomplete 2D; prepare reconstruction proposal
+
+**Accepted 2026-11-30** ([actual decision receipt](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7289196492)). After the lead reported the failed 0.75 validation
+contraction check and stopped job62300558, the maintainer explicitly answered
+“Pause 2D; prepare PCA/AE next (Recommended).” The chosen popup explicitly pauses
+2D **as incomplete**, preserves its results, and authorizes preparing a bounded
+PCA/AE reconstruction proposal using the already-qualified snapshots. No training
+or learned rollouts begin without the next accepted scope.
+
+Reconstruction is the representation portion of Phase 3 / backlog S05. This
+planning direction does not qualify the failed/incomplete reference set, waive
+D-040/D-041 criteria, release D-042 merge/closeout, complete Phase 2E, authorize
+reduced-RHS learning or release final-test outcomes. Keep #44 / draft PR #51 and
+milestone #3 open. Producer work is stopped; any future numerical campaign needs
+a new concrete accepted protocol/scope. The maintainer requested pausing the 2D native goal
+after its preservation checkpoint. Prepare the reconstruction proposal separately
+from the unmerged 2D implementation; execution and any phase-order change remain
+explicit decisions in that proposal.
+
 ## Scientific decisions and current evidence gates
 
 The paragraph below preserves the initial ingestion decision; D-025 above is the

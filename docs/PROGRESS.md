@@ -6,33 +6,32 @@ Updated **2026-11-30**. Phase 1, the documentation migration, **2A–2C are comp
 [2A receipt](https://github.com/jaharris87/crucible-astro/issues/41#issuecomment-7020463315),
 [2B receipt](https://github.com/jaharris87/crucible-astro/issues/42#issuecomment-7043899683).
 
-**Resumed, 2026-11-30:** D-041 explicitly accepts the bounded human-pause
+**Earlier resumption, 2026-11-30:** D-041 explicitly accepts the bounded human-pause
 continuation. Host-only implementation and P2D-CONT-001 repair pass independent
 review at `dcfb067`; installed suite **1,144 tests**, static/docs/frozen and CI pass.
 [Review/identities](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7282842980).
 All original inputs/physical source/accuracy gates remain fixed. A continuation
-**job62300558 is submitted**, initially PENDING / Priority with requeue disabled;
+**job62300558 was submitted**, initially PENDING / Priority with requeue disabled;
 [receipt](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7282938922).
 No new A build or completed-process repeat. Actual results follow in #44; submission
 establishes no successful reference. B requires full A verification/fresh reload.
 
-**Runtime checkpoint:** job62300558 is RUNNING. The joint L0 standard/tight
-pilot passes; both L1 and L2 standard runs complete 10 ms and pass per-run checks.
-First contraction ratios (component-max / vector L1) are 0.50875 / 0.50561 for
-development and 0.42649 / 0.51071 for validation, below the unchanged 0.75 bound.
-Both completed mesh transitions in both cases show actual strict refinement;
-[receipt](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7286012449).
-Development L3 standard completes 10 ms/per-run PASS; its four-level mesh checks
-pass (final component-max 7.4649e-8, vector L1 3.4928e-7);
-[development mesh receipt](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7287344731). Validation L3 standard
-is active. Finest tight separation, validation mesh checks, fixed Jacobian states,
-full A verification/reload and B reproduction remain required. Next:
-monitor the existing job; no new approval is needed inside D-041. An unmet
-requirement prevents D-042 closeout.
+**Stopped/deferred checkpoint, 2026-11-30:** validation fails the required final
+component-max contraction: **0.7791717 > 0.75**. Absolute bounds and vector-L1
+contraction pass. The lead stopped dependent work under D-042; **job62300558 is
+terminal CANCELLED**. Both four-level standard series and both L0 tights complete
+10 ms/per-run PASS; development L3 tight is interrupted at retained 0.00065 s.
+Validation L3 tight, six A diagnostics and all B work are unattempted. Original
+raw/stale manifests stay unchanged. [Failure/stop receipt](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7289002753)
+and [verification report](reports/2026-11-30-phase2d.md) retain the exact outcomes.
 
-The [verification report in progress](reports/2026-11-30-phase2d.md) records the
-scientific claim, fixed criteria and measured pilot; remaining results are
-explicitly incomplete.
+**[D-043, explicit maintainer direction](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7289196492):** “Pause 2D; prepare PCA/AE next
+(Recommended).” Leave 2D **incomplete** and preserve its checkpoint. Prepare a
+bounded representation/reconstruction proposal for Phase 3/S05 using the qualified
+snapshots; no training, reduced-RHS learning, rollout, final-test release or further
+producer work is authorized. This is proposal preparation, not completed Phase 2
+or accepted Phase 3 execution. D-042's conditional merge/closeout conditions are
+unmet. #44 / draft PR #51 / milestone #3 stay open.
 
 **D-042, accepted 2026-11-30:** the maintainer explicitly conditionally accepts
 the two named numerical reference claims and delegates merge/closeout **only if**
@@ -68,7 +67,7 @@ and original scoring/protected-artifact checks. No demonstrated repair blocker
 remains. The accepted negative 2B result, original source bindings and final-test
 seal remain unchanged. [Final #43 closure](https://github.com/jaharris87/crucible-astro/issues/43#issuecomment-7047856713) followed PR #50 / `75b2ec3`; milestone #3 stays open.
 
-**Active 2D / D-035:** the maintainer invoked #44 on 2026-11-20. Clean startup
+**Historical 2D launch / D-035:** the maintainer invoked #44 on 2026-11-20. Clean startup
 at current merged main `75b2ec3` and preceding final receipts were verified once.
 One native goal covers 2D only. Read-only producer/input discovery and the
 [concrete two-case protocol](../experiments/trajectory_reference/PROTOCOL.md) are

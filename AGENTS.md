@@ -74,7 +74,18 @@ conditional reference acceptance and bounded 2D merge/closeout delegation, recei
 output/reproduction criterion, independent exact-candidate code/artifact+repair
 review and required checks/CI pass, followed by merged-result verification before
 closure. Any unmet requirement leaves 2D incomplete and stops for human decision.
-No criteria change/additional producer scope/training/Phase 2E. Resumption and
+Validation subsequently failed the required final component-max contraction
+(0.7791717 > 0.75); the lead stopped producer work. Job62300558 is terminal
+CANCELLED. Both four-level standard series and L0 tights complete 10 ms with passing per-run checks;
+development L3 tight is interrupted, validation L3 tight and six A diagnostics are
+unattempted; B is unprepared/unsubmitted. D-042 conditions are not met. D-043
+records the maintainer's explicit “Pause 2D; prepare PCA/AE next” direction: preserve
+2D as incomplete and prepare a bounded Phase 3/S05 representation/reconstruction
+proposal from qualified snapshots only. No training/reduced-RHS/rollout/final-test
+release or new producer execution. Proposal preparation is separate from the
+unmerged 2D implementation; actual execution/phase-order changes need the next
+accepted scope. Keep #44 / draft PR #51 / milestone #3 open. No criteria change/additional producer
+scope/training/Phase 2E is authorized by the old decisions. Resumption and
 modeling feedback alone grant no new scope or training authority.
 One native goal covers 2D only; milestone #3 stays open. D-034's bounded 2C
 delegation grants no 2D merge authority.
