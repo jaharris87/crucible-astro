@@ -992,6 +992,9 @@ def execute(root, *, srun=False, infrastructure_restart=None, human_pause_sha=No
                 and digest(root / "human-pause.json") == human_pause_sha,
                 "explicit unchanged human-pause receipt SHA required",
             )
+            continuation.verify_starting_campaign(
+                root, continuation.read(root / "human-pause.json")
+            )
             human = continuation.verify_human(root, prepared)
         else:
             require(

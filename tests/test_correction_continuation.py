@@ -501,8 +501,91 @@ def test_public_execute_requires_exact_explicit_human_receipt_before_recovery(
     save(tmp_path / "human-pause.json", {"authority": "not-an-approval"})
     with pytest.raises(ValueError, match="explicit unchanged"):
         staged.execute(tmp_path, human_pause_sha="0" * 64)
-    with pytest.raises(ValueError, match="authority/checkpoint"):
+    with pytest.raises(ValueError, match="starting campaign binding missing"):
         staged.execute(
             tmp_path, human_pause_sha=c.digest(tmp_path / "human-pause.json")
         )
     assert not (tmp_path / "campaign.json").exists()
+
+
+def alter_starting_plan(manifest, mutation):
+    if mutation == "stage":
+        # P2D-CONT-001: this would formerly put a dependent tight trajectory in
+        # the L0-standard pair, allowing it after validation's ordinary failure.
+        manifest["attempts"][4]["stage"] = "L0-standard"
+    elif mutation == "order":
+        manifest["attempts"][4], manifest["attempts"][5] = (
+            manifest["attempts"][5],
+            manifest["attempts"][4],
+        )
+    else:
+        manifest["attempts"][2]["completed"] = False
+
+
+@pytest.mark.parametrize("mutation", ["stage", "order", "completed"])
+def test_changed_starting_campaign_refuses_before_move_or_launch(
+    paused, runner, monkeypatch, mutation
+):
+    from test_correction_campaign import Gates
+
+    root, _, manifest, receipt = paused
+    alter_starting_plan(manifest, mutation)
+    save(root / "campaign.json", manifest)
+    c = runner.continuation
+    before = c.inventory(root)
+    launched, _ = fake_processes(
+        runner, monkeypatch, gates=Gates(ordinary="validation-L0-standard")
+    )
+    with pytest.raises(ValueError, match="starting campaign differs"):
+        runner._execute(root, human_pause=receipt)
+    assert launched == []
+    assert c.inventory(root) == before
+    assert (root / "attempts" / c.ACTIVE).is_dir()
+    assert not (root / c.RETAINED).exists()
+
+
+@pytest.mark.parametrize("mutation", ["stage", "order", "completed"])
+def test_changed_in_memory_manifest_refuses_even_with_original_campaign_bytes(
+    paused, runner, mutation
+):
+    root, prepared, manifest, receipt = paused
+    c = runner.continuation
+    alter_starting_plan(manifest, mutation)
+    before = c.inventory(root)
+    with pytest.raises(ValueError, match="in-memory manifest differs"):
+        c.recover_human(root, manifest, prepared, receipt, runner)
+    assert c.inventory(root) == before
+    assert (root / "attempts" / c.ACTIVE).is_dir()
+    assert not (root / c.RETAINED).exists()
+
+
+@pytest.mark.parametrize("mutation", ["stage", "order", "completed"])
+def test_public_execute_checks_starting_bytes_before_other_recovery_work(
+    runner, tmp_path, mutation
+):
+    c, prepared, _ = extension_fixture(runner, tmp_path)
+    prepared["build_label"] = "A"
+    save(tmp_path / "prepared.json", prepared)
+    manifest = {
+        "attempts": [
+            {"name": str(i), "stage": "L0-tight", "completed": i < 3} for i in range(6)
+        ]
+    }
+    save(tmp_path / "campaign.json", manifest)
+    shutil.copy2(tmp_path / "campaign.json", tmp_path / "original.json")
+    receipt = {"original_campaign_sha256": c.digest(tmp_path / "campaign.json")}
+    save(tmp_path / "human-pause.json", receipt)
+    alter_starting_plan(manifest, mutation)
+    save(tmp_path / "campaign.json", manifest)
+    staged = c.load(
+        "_public_starting_plan_boundary",
+        tmp_path
+        / "host-extension/experiments/trajectory_reference/correction_campaign.py",
+    )
+    before = c.inventory(tmp_path)
+    with pytest.raises(ValueError, match="starting campaign differs"):
+        staged.execute(
+            tmp_path, human_pause_sha=c.digest(tmp_path / "human-pause.json")
+        )
+    assert c.inventory(tmp_path) == before
+    assert not (tmp_path / c.RETAINED).exists()

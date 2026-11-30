@@ -599,12 +599,37 @@ def verify_pause_lineage(root, prepared, receipt, campaign=None):
     return receipt
 
 
+def verify_starting_campaign(root, receipt, manifest=None):
+    """Bind the execution plan before any recovery mutation or producer launch."""
+    expected = receipt.get("original_campaign_sha256")
+    require(
+        isinstance(expected, str) and len(expected) == 64,
+        "starting campaign binding missing",
+    )
+    current = root / "campaign.json"
+    original = root / "continuation-original/campaign.json"
+    require(
+        current.is_file() and digest(current) == expected,
+        "starting campaign differs from bound original",
+    )
+    require(
+        original.is_file() and digest(original) == expected,
+        "original starting campaign changed",
+    )
+    if manifest is not None:
+        require(
+            manifest == read(original),
+            "starting in-memory manifest differs from bound original",
+        )
+
+
 def recover_human(root, manifest, prepared, receipt, contract):
     """Classify a preserved raw attempt in derived metadata; never rewrite it."""
     require(
         not manifest.get("interrupted_attempts") and not manifest.get("human_pause"),
         "A human-pause restart allowance exhausted",
     )
+    verify_starting_campaign(root, receipt, manifest)
     active = next(a for a in manifest["attempts"] if a["name"] == ACTIVE)
     require(
         active["status"] == "STARTING" and not active.get("completed"),
