@@ -4,8 +4,8 @@ B01–B04 scope was adopted by the maintainer on 2026-11-17 (D-010); the maintai
 
 Current boundary: **2A–2C are complete**, with [final 2C acceptance](https://github.com/jaharris87/crucible-astro/issues/43#issuecomment-7047751430).
 The frozen negative-fidelity MLP remains unchanged. The next requested work is a
-Phase 3 subdivision and a bounded reconstruction proposal; 2D is paused incomplete
-under [D-043](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7289196492). No new execution is authorized.
+Phase 3A implementation review/acceptance under #54 after its reproduced D-044 diagnostic; 2D is paused incomplete
+under [D-043](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7289196492). Only the accepted D-044 3A scope applies; no new producer execution is authorized.
 [The existing sequence](PHASE_2_LAUNCH.md) owns dependencies and scope gates.
 
 ## Bootstrap sequence
@@ -92,7 +92,7 @@ after Phase 0B and does not waive review for this closeout.
 | [S02 #11](https://github.com/jaharris87/crucible-astro/issues/11) | Audited reader and fixtures | S01 accepted semantics | Independent decoded values, species/units/layout and validity tests; raw/derived checksums and linked derived data card; no guessed `edot` block or cross-format alignment; synthetic public fixtures plus local real checks while rights are unresolved; commit real records only with confirmed redistribution authority. |
 | [S03 #15](https://github.com/jaharris87/crucible-astro/issues/15) | Coverage inventory and leakage-resistant benchmark partition | S01/S02, D-004/D-005/D-007 | Multi-trajectory training pool with supported coverage; accepted group/lineage disjointness and an explicit within-parent limitation when applicable; train-only preprocessing rules and meaningful split checks, with actual fit-boundary tests when that implementation exists; domain/horizon/energy/reference/metrics/tolerances signed off. NS1 coverage gaps tracked. |
 | S04 | Staged identity/full-state baseline and reproducible evaluation | S03/D-025, D-003/D-028, separate experiment authority | Fail-closed named-view access before fitting; train-only preprocessing, comparator, pointwise reporting, save/reload and analytic integration checks first. Real held-out rollout/failure/cost exit remains, gated on separately accepted forcing/history and authorized pinned trajectory/convergence reference. Actual Genesis model card binds artifact/data/split/evidence/limitations; no model-size search. |
-| S05 | One initial reduced dynamics method, proposed as [3A–3E](PHASE_3_LAUNCH.md) | S04, D-006; explicit snapshot-only dependency exceptions if accepted | PCA diagnostic → AE reconstruction → reduced RHS → development rollouts → frozen assessment. Each invoked increment has one bounded goal/PR; parent chain-rule, closure/constraint, energy and matched-baseline exits remain. |
+| S05 | One initial reduced dynamics method, planned as [3A–3E](PHASE_3_LAUNCH.md) | S04, D-006; explicit snapshot-only dependency exceptions if accepted | PCA diagnostic → AE reconstruction → reduced RHS → development rollouts → frozen assessment. Each invoked increment has one bounded goal/PR; parent chain-rule, closure/constraint, energy and matched-baseline exits remain. |
 | S06 | Controlled distinct-method comparison | S05, comparison scope and method decision | At least two reduced approaches with fair tuning/data; r-process cases for NS3; all errors/failures/cost and reproduction records; human down-selection. |
 | S07 | Callable multi-approach prototype and release package | S06, D-001/D-008 | At least two approach examples via stable semantic contract; retrieval/checksum/reload and invalid-input tests; supported regimes/limits, release rights, independent audit and human acceptance. |
 
@@ -119,8 +119,9 @@ and accepted D-027/D-028 directions remain preserved. Phase 1 and the migration
 and 2A–2C are complete, with receipts linked from [handoff](HANDOFF.md).
 [Milestone #3](https://github.com/jaharris87/crucible-astro/milestone/3) remains open;
 2D is paused incomplete under [D-043](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7289196492); its implementation/evidence remain in draft PR #51.
-The [Phase 3 subdivision](PHASE_3_LAUNCH.md) is planning only; future subphase
-invocation still needs its accepted scope and dependency decision.
+The [Phase 3 subdivision](PHASE_3_LAUNCH.md) is accepted planning through PR #53;
+#54 has completed the bounded D-044 diagnostic/reproduction and awaits
+implementation review, human interpretation/merge and merged verification.
 [The incremental execution sequence](PHASE_2_LAUNCH.md) replaces the former draft:
 #41 access → #42 pointwise baseline → #43 analytic integration → #44 real references
 → #45 frozen evaluation/cost. Later issues hold short summaries until prerequisites

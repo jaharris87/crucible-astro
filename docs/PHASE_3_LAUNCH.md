@@ -1,13 +1,20 @@
 # Phase 3 — Bounded reconstruction and reduced-dynamics increments
 
-**Proposed sequence, 2026-11-30; planning issue [#52](https://github.com/jaharris87/crucible-astro/issues/52).**
+**Accepted planning sequence, 2026-11-30; planning issue [#52](https://github.com/jaharris87/crucible-astro/issues/52).**
+[PR #53](https://github.com/jaharris87/crucible-astro/pull/53) merged at
+`853a0075ba6070844711bf4784401403ad736ead`; the [planning closeout](https://github.com/jaharris87/crucible-astro/issues/52#issuecomment-7289487307)
+records acceptance and merged verification. Current 3A preparation is [#54](https://github.com/jaharris87/crucible-astro/issues/54),
+with its [concrete protocol](../experiments/pca_reconstruction/PROTOCOL.md) with
+[independent protocol review/repairs passed](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7289787816).
+Experiment/data-use/dependency [D-044 is accepted](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7289825196);
+execute only that bounded protocol. Its original proposal heading remains frozen evidence.
 The maintainer requested this breakdown, following [D-043](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7289196492):
 pause 2D incomplete and prepare PCA/AE reconstruction next. This document divides
 existing [Phase 3](ROADMAP.md#phase-3--initial-reduced-dynamics-and-trajectory-validation)
 / S05; it grants no fitting, producer execution, final-test access or merge
 authority. It does not replace the [Phase 2 sequence](PHASE_2_LAUNCH.md).
 
-The proposed sequence is **3A PCA diagnostic → 3B AE reconstruction → 3C reduced
+The accepted planning sequence is **3A PCA diagnostic → 3B AE reconstruction → 3C reduced
 RHS → 3D development rollouts → 3E frozen assessment**. PCA is a representation
 diagnostic for the initial nonlinear method, not a second reduced-dynamics method
 or a Phase 4 tournament. Dimensions, transforms and model configurations remain
@@ -36,11 +43,12 @@ its accepted claim and the human accepts the interpretation. Broken reproduction
 missing required evidence or a failed mandatory criterion cannot be called a
 pass. Stop with the exact gap; never tune indefinitely to manufacture success.
 
-**Dependency exception to propose:** snapshot reconstruction needs no new native
+**3A dependency exception accepted under D-044:** snapshot reconstruction needs no new native
 trajectory. A 3A execution decision can explicitly allow this representation-only
 part of S05 ahead of unfinished 2D/2E. Later 3B/3C invocations must state their own
-permitted dependency boundary. No such exception is accepted by this planning
-request. Default 3D/3E dependencies remain accepted, integrated 2D references and
+permitted dependency boundary. The original planning request granted no such exception; the separate
+[D-044 acceptance](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7289825196)
+now grants only this bounded 3A snapshot use. Default 3D/3E dependencies remain accepted, integrated 2D references and
 2E baseline evidence; any narrower alternative needs an explicit scope decision.
 Do not resume the paused 2D goal to implement Phase 3.
 
@@ -196,9 +204,10 @@ human Phase 3 decision and approved integration, and stop before Phase 4.”
 
 ## Next bounded action
 
-Review and accept this subdivision as a planning structure. Then prepare the
-concrete 3A experiment, including permission for its snapshot-only dependency
-exception and purpose-specific data use. Ground its transform/loss choices in
+The subdivision is accepted/integrated through PR #53. D-044 accepted the concrete
+3A experiment and snapshot exception. The [reproduced diagnostic](reports/2026-11-30-phase3a.md)
+now needs exact-candidate implementation review, human interpretation/merge and
+merged verification. Do not start the next subphase automatically. Ground its transform/loss choices in
 the actual Qiosk implementation, relevant original Zhang papers from the distinct
 author groups, and the native abundance conventions via the ignored reference
 locator and [evidence guidance](science/EVIDENCE.md#optional-local-reference-discovery).

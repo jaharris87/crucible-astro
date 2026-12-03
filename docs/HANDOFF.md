@@ -1,18 +1,62 @@
 # CRUCIBLE handoff
 
-Updated **2026-11-30**. Phase 1, the documentation migration and **2A–2C are
+Updated **2026-12-03**. Phase 1, the documentation migration and **2A–2C are
 complete**. The maintainer explicitly [accepted final 2C closeout](https://github.com/jaharris87/crucible-astro/issues/43#issuecomment-7047751430)
 after all audit repairs and merged-result checks. [Milestone #3](https://github.com/jaharris87/crucible-astro/milestone/3)
 remains open; [the single Phase 2 sequence](PHASE_2_LAUNCH.md) owns dependencies.
-**Current work: Phase 3 planning only**, [#52](https://github.com/jaharris87/crucible-astro/issues/52).
-The maintainer requested [five bounded increments](PHASE_3_LAUNCH.md) suitable for
-one persistent goal per invoked subphase. Their concrete execution is not accepted.
-2D is **paused incomplete** under [D-043](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7289196492); validation missed the unchanged
-contraction gate. Job62300558 is terminal CANCELLED. The retained checkpoint is
-`2a0d709` in draft PR #51; no 2D implementation is imported into this planning PR.
-No reference qualification, fitting, final-test release or producer execution is
-inferred. Next: review the subdivision, then prepare the concrete 3A protocol and
-its snapshot-only dependency exception. Do not resume the paused 2D goal.
+**Phase 3A resumed on 2026-12-03.** Governing [#54](https://github.com/jaharris87/crucible-astro/issues/54)
+and [PR #55](https://github.com/jaharris87/crucible-astro/pull/55) remain open.
+[D-044](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7289825196)
+accepts the exact protocol, state use and representation-only dependency exception.
+The 3A-only native goal is active.
+
+The [original independent review](https://github.com/jaharris87/crucible-astro/pull/55#issuecomment-7290384793)
+identified three P2 findings at `1d4036ab91d625d569f0651d845e431a2b560353`.
+Repair source `2a283e07cd97944b0a1d8533d8505e6dc880a005` adds the missing
+per-state A-weighted RMS distribution, includes JSON serialization and saving
+in the persistence timer, and requires a reference before reproduction work. The follow-up guard also
+rejects an empty reference argument.
+The [supplement](../experiments/pca_reconstruction/supplement.json) covers all
+16 split/rank combinations from the checked snapshots and retained arrays.
+Original persistence fields measure only the NPZ stage. The supplement gives
+separately measured JSON save costs. Retained run manifests and public aggregates
+are preserved. The installed suite passed 683 tests. The exact candidate's
+focused review and checks are recorded on PR #55.
+
+The [3A report](reports/2026-11-30-phase3a.md), [artifact card](model-cards/pca_reconstruction_v0_1.md),
+[guide](../experiments/pca_reconstruction/README.md) and [public aggregates](../experiments/pca_reconstruction/results.json)
+retain all ranks and source/artifact/check identities. Fit source is `a74d5a9`;
+recovery/reproduction/check source is `d60ca8f`. The variance heuristic recommends
+rank 16 (0.9998574263 training variance); validation RMS is 1.02469e-4 native Y,
+with substantial rare-species errors and 198,695 components below -1e-12.
+No physically adequate reduced state or kinetics/trajectory result is claimed.
+
+Three fit invocations completed: original primary, clean locked refit and leakage
+probe. One post-evaluation hardware-query environment failure is retained; its
+[single retry](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7290111558)
+reused the saved basis without refitting. No retry allowance remains. Original
+failed-process stage timings/RSS are unavailable; total wall cost, exception and
+all partial outputs are retained. Reload/clean reproduction have zero projector,
+reconstruction and numerical-report differences at every declared rank. The
+basis NPZ remains `eba5260d575f765fe0669a9736b2074a56459a34bc3e6b8ed1926ea3439271fc`.
+Private access/attempts remain ignored under `.local/phase3a/`; accepted inputs,
+overlay/memberships and frozen 2B artifacts are unchanged. No test-role arrays or
+outcomes, AE, RHS, producer or integration calls were used.
+
+After focused repair review and required checks, obtain the concrete human
+interpretation and merge decision. After merge, verify
+installed synthetic checks, source/artifact identities and checked basis loading;
+do not launch another private fit/reconstruction campaign under spent authority.
+3A is not complete before human acceptance/merge and merged verification.
+The maintainer suggested log-space reconstruction; the report makes zero handling,
+inversion and native-Y reporting explicit choices for the next proposal. No
+preprocessing change or additional fit is inferred from that suggestion.
+
+2D remains **paused incomplete** under [D-043](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7289196492).
+Its validation contraction failed; job62300558 is terminal CANCELLED; no trajectory
+reference set is qualified. Preserve #44 / draft PR #51 at `2a0d709` / milestone #3
+open. No unmerged 2D implementation is imported. Do not resume its native goal or
+start 3B, reduced RHS, producer execution, rollouts, final-test release or 2E.
 
 ## Verified integrated state
 
