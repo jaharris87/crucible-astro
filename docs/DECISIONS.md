@@ -743,6 +743,10 @@ and no validation selection or test-role outcome. It grants no AE, reduced RHS,
 producer, rollout, release or merge authority. D-043 remains binding; interpretation
 acceptance and a concrete human merge decision are separate later gates.
 
+### Decision D-045: Reviewed 3B AE and snapshot-only exception
+
+**Accepted 2026-12-03**, [maintainer decision](https://github.com/jaharris87/crucible-astro/issues/56#issuecomment-7385509405): “Accept all three as specified (Recommended).” The combined decision accepts the exact [reviewed protocol](../experiments/ae_reconstruction/PROTOCOL.md) at `aff255381756cf8303a0d2e31d182f6bcf4514b5`, SHA256 `a1c06a8e209c3e7fd0db2a8ffad5ecb3797c8930424e7ebdb09256bd3382efb7`, its purpose-specific train/validation state use, and the representation-only exception ahead of incomplete 2D/2E. The [independent Sol High protocol review](https://github.com/jaharris87/crucible-astro/issues/56#issuecomment-7385493139) passed with no consequential findings. The alternatives were revision or deferral. No interpretation, merge, later-phase, final-test, producer, rollout or release authority follows. D-043 keeps 2D paused.
+
 ## Scientific decisions and current evidence gates
 
 The paragraph below preserves the initial ingestion decision; D-025 above is the

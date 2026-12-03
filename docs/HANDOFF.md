@@ -1,6 +1,12 @@
 # CRUCIBLE handoff
 
-**Current 3B preparation, 2026-12-03:** [3A final closeout](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7385190857) records PR #55 integrated at `c4661e2c04d1d1d2c7e8e809ae5d7fd66dbb01a8`, passing merged checks and closure; it supersedes the pre-merge 3A status below. [3B #56](https://github.com/jaharris87/crucible-astro/issues/56) is active for protocol preparation, with one 3B goal. The [proposed protocol](../experiments/ae_reconstruction/PROTOCOL.md) needs fresh independent review and an explicit combined maintainer decision accepting the exact experiment, state use and representation-only dependency exception before private fitting. No 3B fit or result exists. D-043 still pauses 2D; final test remains sealed. Stop before reduced RHS or any producer call, integration or rollout.
+**Current 3B work, 2026-12-03:** [3A final closeout](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7385190857) records PR #55 integrated at `c4661e2c04d1d1d2c7e8e809ae5d7fd66dbb01a8`, passing merged checks and closure; it supersedes the pre-merge 3A status below. [3B #56](https://github.com/jaharris87/crucible-astro/issues/56), [draft PR #57](https://github.com/jaharris87/crucible-astro/pull/57), and one 3B goal are active. [D-045](https://github.com/jaharris87/crucible-astro/issues/56#issuecomment-7385509405) accepts the independently reviewed [protocol](../experiments/ae_reconstruction/PROTOCOL.md), state use and representation-only dependency exception. Implementation and public tests precede the bounded private campaign; no 3B fit or result has yet been recorded. D-043 still pauses 2D; final test remains sealed. Stop before reduced RHS or any producer call, integration or rollout.
+
+The in-progress `ae_reconstruction` module contains the proposed transform,
+network, selection, numeric persistence and 3A-based reporting primitives, with
+public fixtures. It is **not yet a complete runnable campaign**: attempt accounting,
+verified input loading, clean-fit/reload orchestration, complete comparison and cost
+receipts still need implementation and checks. The [implementation plan](superpowers/plans/2026-12-03-phase3b-ae.md) tracks the remaining work. Do not invoke any private fit until these guards and public verification are complete and the executed source is pinned.
 
 Updated **2026-12-03**. Phase 1, the documentation migration and **2A–2C are
 complete**. The maintainer explicitly [accepted final 2C closeout](https://github.com/jaharris87/crucible-astro/issues/43#issuecomment-7047751430)

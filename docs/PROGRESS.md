@@ -1,6 +1,6 @@
 # CRUCIBLE progress
 
-**Current 3B preparation, 2026-12-03:** [3A closeout](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7385190857) confirms merged PR #55 at `c4661e2c04d1d1d2c7e8e809ae5d7fd66dbb01a8`, superseding the pre-merge 3A status retained below. [3B #56](https://github.com/jaharris87/crucible-astro/issues/56) has one proposed [AE protocol](../experiments/ae_reconstruction/PROTOCOL.md), pending independent protocol review and explicit combined experiment/state-use/dependency acceptance. No 3B private fit has been authorized or performed. 2D remains paused and final test sealed.
+**Current 3B work, 2026-12-03:** [3A closeout](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7385190857) confirms merged PR #55 at `c4661e2c04d1d1d2c7e8e809ae5d7fd66dbb01a8`, superseding the pre-merge 3A status retained below. [3B #56](https://github.com/jaharris87/crucible-astro/issues/56) has an independently reviewed [AE protocol](../experiments/ae_reconstruction/PROTOCOL.md) accepted with its data use and dependency exception in [D-045](https://github.com/jaharris87/crucible-astro/issues/56#issuecomment-7385509405). The implementation and public checks precede the bounded campaign; no 3B private fit has yet been recorded. 2D remains paused and final test sealed.
 
 Updated **2026-12-03**. Phase 1, the documentation migration, **2A–2C are complete**:
 [Phase 1 receipt](https://github.com/jaharris87/crucible-astro/issues/15#issuecomment-7014392482),
