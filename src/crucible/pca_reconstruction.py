@@ -690,7 +690,7 @@ def load_failed_basis(directory, contract, failure_sha256):
 
 def run(args):
     if args.mode in ("reproduction", "reload", "leakage"):
-        need(args.reference is not None, "reference directory required")
+        need(args.reference, "reference directory required")
     output = Path(args.output).resolve()
     output.mkdir(parents=True, exist_ok=False)
     started = time.perf_counter()

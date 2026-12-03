@@ -328,7 +328,10 @@ def test_persistence_timing_includes_report_json(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize("mode", ["reproduction", "reload", "leakage"])
-def test_comparison_requires_reference_before_any_run_work(tmp_path, monkeypatch, mode):
+@pytest.mark.parametrize("reference", [None, ""])
+def test_comparison_requires_reference_before_any_run_work(
+    tmp_path, monkeypatch, mode, reference
+):
     monkeypatch.setattr(
         p, "load_benchmark", lambda *a, **kw: pytest.fail("accessed data")
     )
@@ -336,7 +339,7 @@ def test_comparison_requires_reference_before_any_run_work(tmp_path, monkeypatch
     output = tmp_path / "attempt"
     args = SimpleNamespace(
         mode=mode,
-        reference=None,
+        reference=reference,
         output=output,
         source="synthetic",
         retry_failure_sha256=None,

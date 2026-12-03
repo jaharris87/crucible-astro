@@ -14,12 +14,13 @@ The [original independent review](https://github.com/jaharris87/crucible-astro/p
 identified three P2 findings at `1d4036ab91d625d569f0651d845e431a2b560353`.
 Repair source `2a283e07cd97944b0a1d8533d8505e6dc880a005` adds the missing
 per-state A-weighted RMS distribution, includes JSON serialization and saving
-in the persistence timer, and requires a reference before reproduction work.
+in the persistence timer, and requires a reference before reproduction work. The follow-up guard also
+rejects an empty reference argument.
 The [supplement](../experiments/pca_reconstruction/supplement.json) covers all
 16 split/rank combinations from the checked snapshots and retained arrays.
 Original persistence fields measure only the NPZ stage. The supplement gives
 separately measured JSON save costs. Retained run manifests and public aggregates
-are preserved. The installed suite passed 680 tests. The exact candidate's
+are preserved. The installed suite passed 683 tests. The exact candidate's
 focused review and checks are recorded on PR #55.
 
 The [3A report](reports/2026-11-30-phase3a.md), [artifact card](model-cards/pca_reconstruction_v0_1.md),

@@ -28,7 +28,7 @@ on 2026-12-03. The [PR #55](https://github.com/jaharris87/crucible-astro/pull/55
 repair adds per-state A-weighted RMS tails, measures JSON saving in the runner
 and rejects reproduction without a reference. [Supplemental evidence](../experiments/pca_reconstruction/supplement.json)
 uses retained train/validation reconstructions across all eight ranks. The
-installed suite passed 680 tests. Focused independent review and CI receipts
+installed suite passed 683 tests. Focused independent review and CI receipts
 are tracked on the PR. Human interpretation and merge approval, followed by
 merged verification, remain the completion gates. See the [handoff](HANDOFF.md).
 
