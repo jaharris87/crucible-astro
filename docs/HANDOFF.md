@@ -1,5 +1,7 @@
 # CRUCIBLE handoff
 
+**Current 3B preparation, 2026-12-03:** [3A final closeout](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7385190857) records PR #55 integrated at `c4661e2c04d1d1d2c7e8e809ae5d7fd66dbb01a8`, passing merged checks and closure; it supersedes the pre-merge 3A status below. [3B #56](https://github.com/jaharris87/crucible-astro/issues/56) is active for protocol preparation, with one 3B goal. The [proposed protocol](../experiments/ae_reconstruction/PROTOCOL.md) needs fresh independent review and an explicit combined maintainer decision accepting the exact experiment, state use and representation-only dependency exception before private fitting. No 3B fit or result exists. D-043 still pauses 2D; final test remains sealed. Stop before reduced RHS or any producer call, integration or rollout.
+
 Updated **2026-12-03**. Phase 1, the documentation migration and **2A–2C are
 complete**. The maintainer explicitly [accepted final 2C closeout](https://github.com/jaharris87/crucible-astro/issues/43#issuecomment-7047751430)
 after all audit repairs and merged-result checks. [Milestone #3](https://github.com/jaharris87/crucible-astro/milestone/3)
