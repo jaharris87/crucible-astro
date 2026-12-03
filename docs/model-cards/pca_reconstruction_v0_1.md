@@ -43,6 +43,11 @@ retry reused that basis; three total fits cover primary/refit/leakage. Original
 failed-process stage timings/RSS are unavailable; total failed wall time and all
 partial outputs/exception are preserved. No further retry or fit is authorized.
 
+The [supplemental report](../../experiments/pca_reconstruction/supplement.json)
+binds the per-state A-weighted RMS tails and separately measured JSON save costs
+to the retained evaluation arrays, checked inputs and reporting source. The guide
+records how to verify the supplement alongside the original campaign.
+
 Public synthetic tests/CI require no private data. Local custodian access is
 required for actual snapshots, histories, reconstructions and detailed reports;
 redistribution rights remain unresolved. Intended use is only this finite

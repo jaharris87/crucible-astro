@@ -1,6 +1,6 @@
 # CRUCIBLE progress
 
-Updated **2026-11-30**. Phase 1, the documentation migration, **2A–2C are complete**:
+Updated **2026-12-03**. Phase 1, the documentation migration, **2A–2C are complete**:
 [Phase 1 receipt](https://github.com/jaharris87/crucible-astro/issues/15#issuecomment-7014392482),
 [migration receipt](https://github.com/jaharris87/crucible-astro/issues/39#issuecomment-7019298012),
 [2A receipt](https://github.com/jaharris87/crucible-astro/issues/41#issuecomment-7020463315),
@@ -23,24 +23,14 @@ and original scoring/protected-artifact checks. No demonstrated repair blocker
 remains. The accepted negative 2B result, original source bindings and final-test
 seal remain unchanged. Close #43/native 2C goal; milestone #3 stays open.
 
-**Current task: PAUSED at the maintainer's request, 2026-11-30.**
-[3A #54](https://github.com/jaharris87/crucible-astro/issues/54) and draft
-[PR #55](https://github.com/jaharris87/crucible-astro/pull/55) remain incomplete/open.
-[D-044](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7289825196)
-accepts the exact PCA experiment and snapshot dependency exception. Campaign,
-reproduction and artifacts are retained; no retry or private fit/reconstruction
-campaign remains authorized. The 3A-only native goal is paused; no process runs.
-
-Fresh independent Sol High [review of `1d4036a`](https://github.com/jaharris87/crucible-astro/pull/55#issuecomment-7290384793)
-requires three P2 repairs: missing per-state A-weighted RMS distribution; JSON
-persistence timing omitted from saved stage totals; reproduction can omit its
-reference (actual retained run supplied one). No repairs or supplemental reporting
-have started. On maintainer resume, complete already-declared reporting from saved
-arrays/checked snapshots, fix the command gate and tests, append honest supplemental
-cost/provenance evidence, then obtain focused repair review. Preserve original
-manifests/timings and all findings. Current 675 installed tests/CI pass, but the
-review blockers prevent completion. Human interpretation/merge and merged checks
-remain later gates. [Handoff](HANDOFF.md) records exact candidates and next steps.
+**Current task.** The maintainer resumed [3A #54](https://github.com/jaharris87/crucible-astro/issues/54)
+on 2026-12-03. The [PR #55](https://github.com/jaharris87/crucible-astro/pull/55)
+repair adds per-state A-weighted RMS tails, measures JSON saving in the runner
+and rejects reproduction without a reference. [Supplemental evidence](../experiments/pca_reconstruction/supplement.json)
+uses retained train/validation reconstructions across all eight ranks. The
+installed suite passed 680 tests. Focused independent review and CI receipts
+are tracked on the PR. Human interpretation and merge approval, followed by
+merged verification, remain the completion gates. See the [handoff](HANDOFF.md).
 
 Under [D-043](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7289196492),
 2D stays paused/incomplete; its raw evidence remains in draft PR #51 at `2a0d709`.
@@ -55,7 +45,7 @@ final-test outcome or 2E follows this reconstruction result.
 | 0B — Bootstrap | Adopted workflow/publication authority | Complete through audit `01f06d8`; [final receipt](https://github.com/jaharris87/crucible-astro/issues/4#issuecomment-6960154582), [milestone #1](https://github.com/jaharris87/crucible-astro/milestone/1) |
 | 1 — Qualification/benchmark | 0B; S01–S03 authority | D-025 accepted; actual [exit evidence](phase1/PHASE1_CLOSEOUT.md), [qualified data card](data-cards/genesis_datacard_ccsn_native_pointwise_qualified_v0_1.md), final closure in the live receipt |
 | 2 — Full-state baseline | D-029; qualified benchmark | 2A/2B integrated; negative 2B pointwise result preserved; 2C implementation, audits, repairs and merged checks accepted; 2D paused incomplete under D-043; [incremental sequence](PHASE_2_LAUNCH.md), milestone #3 |
-| 3 — Reduction | Accepted subphase scope/dependencies | [3A–3E subdivision](PHASE_3_LAUNCH.md) accepted through PR #53; #54 paused by maintainer; reproduced D-044 diagnostic, three review repairs pending; human interpretation/merge not approved |
+| 3 — Reduction | Accepted subphase scope/dependencies | [3A–3E subdivision](PHASE_3_LAUNCH.md) accepted through PR #53; #54 has a reproduced D-044 diagnostic and focused repairs in PR #55. Human interpretation and merge pending. |
 | 4–5 — Comparison/prototype | Later accepted baselines/science/scope | Not started; no architecture or model selected |
 
 ## Active Phase 2 sequence

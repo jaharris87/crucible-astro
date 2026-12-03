@@ -58,6 +58,9 @@ evaluates all ranks and compares mean/spectrum, retained projectors,
 reconstructions and complete numerical reports under the declared tolerances.
 No exact sign-sensitive basis-byte criterion replaces projector equivalence.
 A near-degenerate cut does not excuse a different truncated projector.
+The runner requires `--reference` for `reproduction`, `reload` and `leakage`.
+Use a reference produced by the same report schema, including the source
+recorded with the original campaign when checking those historical reports.
 
 Finally run `leakage` once with the primary reference and a new output. This
 changes validation Y in memory, fits fixed training once more and checks fitted
@@ -83,6 +86,32 @@ complete JSON report. The manifest pins file sizes/digests. Environment and cost
 retain the actual software/hardware/BLAS/thread settings, input loading, fit/SVD,
 encode/decode, persistence, reporting and peak RSS. Timing repeats are cost
 measurements, not more fitted candidates or a matched-accuracy speedup.
+
+The historical `persistence` fields in [results.json](results.json) measure the
+NPZ stage. The repaired runner includes NPZ preparation, saving and JSON report
+serialization and saving. The [supplement](supplement.json) reports per-state
+A-weighted RMS percentiles for every split/rank and measures the A-weighted
+calculation and saving the full supplemented JSON report separately.
+
+To regenerate that report from retained outputs, check out the `source` recorded
+in the supplement, install that revision with the locked environment, and use
+the thread settings above. The reporting script loads checked snapshots and
+verifies the retained primary, reload and reproduction manifests.
+
+```sh
+uv run --no-sync python -B experiments/pca_reconstruction/supplement.py \
+  --access /absolute/local/benchmark-access.json \
+  --primary /absolute/local/pca-primary \
+  --reload /absolute/local/pca-reload \
+  --reproduction /absolute/local/pca-reproduction \
+  --output .local/pca-supplement
+```
+
+Use the successful primary receipt (the saved-basis retry in this campaign).
+Keep the output directory private. Its `supplement.json` contains only
+aggregates and digests. The rank/role distributions and supplemented report
+hashes are reproducible from identical inputs. Wall-time samples vary with the
+host and load.
 
 Reports use native-Y error first, separate pooled/equal-history/history-first
 equal-group summaries, per-species errors, all histories/groups, tails/worst
