@@ -2,6 +2,7 @@
 
 import importlib
 import json
+from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
@@ -23,6 +24,14 @@ def test_attempts_require_reference_and_never_overwrite(tmp_path):
         campaign.begin_attempt(root, "primary", "abc")
     with pytest.raises(ValueError, match="primary"):
         campaign.begin_attempt(root, "reproduction", "abc")
+
+
+def test_attempt_rejects_unignored_private_output_inside_checkout():
+    campaign = importlib.import_module("crucible.ae_campaign")
+    unsafe = Path.cwd() / "unignored-private-ae-test"
+    with pytest.raises(ValueError, match="ignored"):
+        campaign.begin_attempt(unsafe, "primary", "abc")
+    assert not unsafe.exists()
 
 
 def test_public_split_evaluation_keeps_raw_and_projected_reports(tmp_path):

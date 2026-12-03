@@ -10,7 +10,7 @@ Use the locked Python 3.12 environment in [Contributing](../../CONTRIBUTING.md);
 
 ## Authorized private campaign
 
-Use an exact clean committed source and `uv sync --locked --no-editable`, record that full SHA, and run the public suite first. The actual accepted local access configuration is an input parameter; never commit it, the private output directory, IDs, arrays, histories or machine-specific paths. The checked loader validates its immutable overlay and memberships; the runner additionally checks accepted source/split/species hashes and counts. A mismatch stops execution.
+Use an exact clean committed source and `uv sync --locked --no-editable --reinstall-package crucible-astro`, record that full SHA, and run the public suite first. Reinstalling ensures an existing noneditable environment does not silently retain an older project wheel; the runner checks installed module bytes against source. The actual accepted local access configuration is an input parameter; never commit it, the private output directory, IDs, arrays, histories or machine-specific paths. The checked loader validates its immutable overlay and memberships; the runner additionally checks accepted source/split/species hashes and counts. A mismatch stops execution.
 
 Set all five thread variables before importing Python:
 

@@ -23,7 +23,20 @@ from crucible.benchmark import NAME, VERSION, load_benchmark
 
 def begin_attempt(root, mode, source):
     """Create one role-specific receipt, refusing reuse and missing primary success."""
-    root = Path(root)
+    root = Path(root).resolve()
+    checkout = Path(
+        subprocess.check_output(
+            ["git", "rev-parse", "--show-toplevel"], text=True
+        ).strip()
+    ).resolve()
+    if root.is_relative_to(checkout):
+        ignored = subprocess.run(
+            ["git", "check-ignore", "--quiet", "--", str(root.relative_to(checkout))],
+            check=False,
+            cwd=checkout,
+        )
+        if ignored.returncode != 0:
+            raise ValueError("private campaign inside checkout must be ignored")
     if mode not in ("primary", "reload", "reproduction"):
         raise ValueError("invalid campaign mode")
     if mode == "primary":
