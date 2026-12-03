@@ -1,5 +1,6 @@
 """Public synthetic tests for the proposed Phase 3B composition map."""
 
+import hashlib
 import importlib
 import os
 import subprocess
@@ -93,14 +94,35 @@ def test_synthetic_fit_repeats_selected_checkpoint():
     train = np.tile(np.linspace(-1.0, 1.0, 160), (3, 1))
     validation = np.tile(np.linspace(-0.8, 0.8, 160), (2, 1))
     captured = []
+    timing = {}
     model_a, trace_a, state_a = ae.fit_model(
-        train, validation, epoch_callback=captured.append
+        train, validation, epoch_callback=captured.append, timing=timing
     )
     model_b, trace_b, state_b = ae.fit_model(train, validation)
     assert trace_a == trace_b == captured and state_a == state_b
+    assert timing["optimization"] > 0 and timing["validation"] > 0
     assert 1 <= state_a["best_epoch"] <= state_a["epochs"] <= 300
     for a, b in zip(model_a.parameters(), model_b.parameters(), strict=True):
         assert torch.equal(a, b)
+
+
+def test_epoch_uses_every_training_row_including_short_last_batch(monkeypatch):
+    ae = importlib.import_module("crucible.ae_reconstruction")
+    train = np.zeros((257, 160), dtype=np.float64)
+    train[:, 0] = np.arange(257) / 256
+    validation = np.zeros((2, 160), dtype=np.float64)
+    seen = []
+    original = ae.Autoencoder.forward
+
+    def observe(self, x):
+        if len(seen) < 2:
+            seen.append(x[:, 0].detach().numpy().copy())
+        return original(self, x)
+
+    monkeypatch.setattr(ae.Autoencoder, "forward", observe)
+    ae.fit_model(train, validation)
+    assert [len(batch) for batch in seen] == [256, 1]
+    np.testing.assert_array_equal(np.sort(np.concatenate(seen)), train[:, 0])
 
 
 def test_numeric_artifact_reload_contract_and_corruption(tmp_path):
@@ -115,9 +137,10 @@ def test_numeric_artifact_reload_contract_and_corruption(tmp_path):
     for a, b in zip(model.parameters(), loaded.parameters(), strict=True):
         assert torch.equal(a, b)
     script = (
-        "import sys; from crucible.ae_reconstruction import load_artifact; "
+        "import sys,hashlib,torch; from crucible.ae_reconstruction import load_artifact; "
         "m,t=load_artifact(sys.argv[1], {'species':['a','b']}); "
-        "print(len(m.layers), t['mean'].shape[0])"
+        "x=torch.zeros((1,160),dtype=torch.float64); "
+        "print(hashlib.sha256(m(x).detach().numpy().tobytes()).hexdigest())"
     )
     result = subprocess.run(
         [sys.executable, "-c", script, str(tmp_path)],
@@ -126,7 +149,9 @@ def test_numeric_artifact_reload_contract_and_corruption(tmp_path):
         capture_output=True,
         env=os.environ.copy(),
     )
-    assert result.stdout.strip() == "6 160"
+    with torch.inference_mode():
+        prediction = model(torch.zeros((1, 160), dtype=torch.float64)).numpy().tobytes()
+    assert result.stdout.strip() == hashlib.sha256(prediction).hexdigest()
     with pytest.raises(ValueError, match="contract"):
         ae.load_artifact(tmp_path, {"species": ["b", "a"]})
     with (tmp_path / "representation.npz").open("ab") as stream:

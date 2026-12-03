@@ -3,6 +3,7 @@
 import copy
 import json
 import math
+import time
 from pathlib import Path
 
 import numpy as np
@@ -79,7 +80,7 @@ class Selection:
         return self.patience >= 30
 
 
-def fit_model(train_x, validation_x, *, epoch_callback=None):
+def fit_model(train_x, validation_x, *, epoch_callback=None, timing=None):
     """Run the fixed optimizer campaign and return the validation-selected model."""
     train = _matrix(train_x, "training coordinates")
     val = _matrix(validation_x, "validation coordinates")
@@ -110,7 +111,10 @@ def fit_model(train_x, validation_x, *, epoch_callback=None):
     trace = []
     best_weights = None
     reason = "max_epochs"
+    if timing is not None:
+        timing.update(optimization=0.0, validation=0.0)
     for epoch in range(1, 301):
+        epoch_start = time.perf_counter()
         model.train()
         order = torch.randperm(len(train), generator=generator)
         total = 0.0
@@ -127,9 +131,14 @@ def fit_model(train_x, validation_x, *, epoch_callback=None):
                 not torch.isfinite(param).all().item() for param in model.parameters()
             ):
                 raise ValueError("nonfinite model parameter")
+        if timing is not None:
+            timing["optimization"] += time.perf_counter() - epoch_start
+        validation_start = time.perf_counter()
         model.eval()
         with torch.inference_mode():
             loss_val = torch.mean((model(validation_t) - validation_t) ** 2).item()
+        if timing is not None:
+            timing["validation"] += time.perf_counter() - validation_start
         previous_best = selection.best_epoch
         stop = selection.observe(epoch, loss_val)
         if selection.best_epoch != previous_best:
@@ -305,10 +314,13 @@ def load_artifact(directory, contract):
     return model, fitted
 
 
-def evaluate_reconstruction(data, yhat, train_min, train_max):
+def evaluate_reconstruction(data, yhat, train_min, train_max, *, timing=None):
     """Compute 3A-compatible raw/projected reports and the projection's effects."""
     raw = _matrix(yhat, "reconstruction")
+    start_projection = time.perf_counter()
     projected = np.maximum(raw, 0.0)
+    if timing is not None:
+        timing["projection"] = time.perf_counter() - start_projection
     za = np.asarray(data["species_Z_A"])
     z, a = za.T
     raw_b, projected_b = raw @ a, projected @ a
