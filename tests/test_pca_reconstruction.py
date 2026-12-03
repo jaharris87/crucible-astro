@@ -5,6 +5,7 @@ import json
 import os
 import subprocess
 import sys
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -287,3 +288,59 @@ def test_environment_retry_loads_pinned_basis_without_refitting(tmp_path, monkey
     p.write_json(tmp_path / "result.json", {"status": "PASS"})
     with pytest.raises(ValueError, match="not a failed attempt"):
         p.load_failed_basis(tmp_path, {}, sha)
+
+
+def test_mass_fraction_rms_reports_unequal_state_errors():
+    y = np.ones((3, 2))
+    yhat = np.array([[1.0, 1.0], [3.0, 1.0], [1.0, -1.0]])
+    za = np.array([[1, 1], [1, 2]])
+    constraints = p.constraint_errors(y, yhat, za)
+    assert constraints["A_weighted_rms"] == pytest.approx(np.sqrt(20 / 6))
+    state_rms = constraints["A_weighted_state_rms"]
+    assert state_rms["count"] == 3 and state_rms["status"] == "OK"
+    assert state_rms["quantiles"] == pytest.approx(
+        dict(
+            p50=np.sqrt(2), p90=1.8 * np.sqrt(2), p99=1.98 * np.sqrt(2), max=np.sqrt(8)
+        )
+    )
+
+
+def test_persistence_timing_includes_report_json(tmp_path, monkeypatch):
+    y = np.array([[1.0, 2.0], [2.0, 1.0]])
+    basis = p.fit_pca(y)
+    data = {role: metadata(y) for role in p.ROLES}
+    monkeypatch.setattr(p, "RANKS", (0,))
+    now = 0.0
+    save_json = p.write_json
+
+    def timed_write(path, report):
+        nonlocal now
+        save_json(path, report)
+        now += 2.0
+
+    monkeypatch.setattr(p, "time", SimpleNamespace(perf_counter=lambda: now))
+    monkeypatch.setattr(p, "write_json", timed_write)
+    _, costs = p.evaluate(data, basis, tmp_path)
+    for role in p.ROLES:
+        assert (tmp_path / f"{role}-rank0.json").is_file()
+        assert costs[role]["0"]["persistence"] == 2.0
+        assert costs[role]["0"]["reporting"] == 0.0
+
+
+@pytest.mark.parametrize("mode", ["reproduction", "reload", "leakage"])
+def test_comparison_requires_reference_before_any_run_work(tmp_path, monkeypatch, mode):
+    monkeypatch.setattr(
+        p, "load_benchmark", lambda *a, **kw: pytest.fail("accessed data")
+    )
+    monkeypatch.setattr(p, "fit_pca", lambda *a, **kw: pytest.fail("fit a basis"))
+    output = tmp_path / "attempt"
+    args = SimpleNamespace(
+        mode=mode,
+        reference=None,
+        output=output,
+        source="synthetic",
+        retry_failure_sha256=None,
+    )
+    with pytest.raises(ValueError, match="reference directory required"):
+        p.run(args)
+    assert not output.exists()

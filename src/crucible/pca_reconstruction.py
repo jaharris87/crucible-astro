@@ -319,7 +319,17 @@ def constraint_errors(y, yhat, za):
         large_negative_states=int(large.any(axis=1).sum()),
         minimum=float(yhat.min()),
         negative_magnitude=quantiles(-yhat[neg]),
-        A_weighted_rms=float(np.sqrt(np.mean((error := (yhat - y) * a) ** 2))),
+        **mass_fraction_errors(y, yhat, a),
+    )
+
+
+def mass_fraction_errors(y, yhat, mass_numbers):
+    """Supplementary errors in X=A*Y, retaining one RMS sample per state."""
+    error = (yhat - y) * mass_numbers
+    squared = error * error
+    return dict(
+        A_weighted_rms=float(np.sqrt(squared.mean())),
+        A_weighted_state_rms=quantiles(np.sqrt(squared.mean(axis=1))),
         A_weighted_state_L1=quantiles(abs(error).sum(axis=1)),
     )
 
@@ -549,8 +559,8 @@ def evaluate(data, basis, output):
                     state_rms=np.sqrt(np.mean(residual * residual, axis=1)),
                     state_max=abs(residual).max(axis=1),
                 )
-            persistence = time.perf_counter() - start
             write_json(output / f"{role}-rank{k}.json", report)
+            persistence = time.perf_counter() - start
             results[role][str(k)] = report
             costs[role][str(k)] = dict(
                 encoding=encoding,
@@ -679,6 +689,8 @@ def load_failed_basis(directory, contract, failure_sha256):
 
 
 def run(args):
+    if args.mode in ("reproduction", "reload", "leakage"):
+        need(args.reference is not None, "reference directory required")
     output = Path(args.output).resolve()
     output.mkdir(parents=True, exist_ok=False)
     started = time.perf_counter()
@@ -774,7 +786,6 @@ def run(args):
         elif args.reference:
             verify_run(args.reference, contract)
         if args.mode in ("reload", "leakage"):
-            need(args.reference is not None, "reference directory required")
             original = load_basis(args.reference, contract)
         reference_verification = time.perf_counter() - start
         start = time.perf_counter()
