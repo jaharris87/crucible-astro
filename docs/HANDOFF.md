@@ -3,9 +3,10 @@
 **Composition follow-up, 2026-12-04.** [Issue #60](https://github.com/jaharris87/crucible-astro/issues/60)
 governs the [proposed paired snapshot comparison](../experiments/composition_reconstruction/PROTOCOL.md)
 from the [integrated survey](https://github.com/jaharris87/crucible-astro/pull/59#issuecomment-7413920127).
-The next authorization is the combined maintainer decision after exact-candidate
-protocol review. The proposal records the plan and numerical scope. No private
-campaign is authorized yet. [PR #57](https://github.com/jaharris87/crucible-astro/pull/57)
+D-046 accepts the reviewed protocol and bounded campaign after exact executable
+pre-fit review and checks. Implementation uses public fixtures until that gate.
+[PR #61](https://github.com/jaharris87/crucible-astro/pull/61) tracks this work.
+[PR #57](https://github.com/jaharris87/crucible-astro/pull/57)
 has merged since the 3B record below. Its closeout remains in #56.
 
 Updated **2026-12-03**. Phase 1, the documentation migration and 2A–2C are complete.
