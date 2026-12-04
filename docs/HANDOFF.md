@@ -1,5 +1,13 @@
 # CRUCIBLE handoff
 
+**Composition follow-up, 2026-12-04.** [Issue #60](https://github.com/jaharris87/crucible-astro/issues/60)
+governs the [proposed paired snapshot comparison](../experiments/composition_reconstruction/PROTOCOL.md)
+from the [integrated survey](https://github.com/jaharris87/crucible-astro/pull/59#issuecomment-7413920127).
+The next authorization is the combined maintainer decision after exact-candidate
+protocol review. The proposal records the plan and numerical scope. No private
+campaign is authorized yet. [PR #57](https://github.com/jaharris87/crucible-astro/pull/57)
+has merged since the 3B record below. Its closeout remains in #56.
+
 Updated **2026-12-03**. Phase 1, the documentation migration and 2A–2C are complete.
 [3A final closeout](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7385190857)
 records PR #55 integrated at `c4661e2c04d1d1d2c7e8e809ae5d7fd66dbb01a8`,

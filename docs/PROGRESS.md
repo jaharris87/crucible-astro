@@ -1,5 +1,12 @@
 # CRUCIBLE progress
 
+**Composition follow-up, 2026-12-04.** [Issue #60](https://github.com/jaharris87/crucible-astro/issues/60)
+tracks the [paired reconstruction protocol](../experiments/composition_reconstruction/PROTOCOL.md)
+and the review and decision gates. The proposed A/B/C/D comparison is **not yet
+evaluated**. The [survey](https://github.com/jaharris87/crucible-astro/pull/59#issuecomment-7413920127)
+is integrated. The 3B status below is the pre-merge record for [PR #57](https://github.com/jaharris87/crucible-astro/pull/57),
+whose separate closeout is tracked in #56.
+
 **Current 3B work, 2026-12-03:** [3A closeout](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7385190857) confirms merged PR #55 at `c4661e2c04d1d1d2c7e8e809ae5d7fd66dbb01a8`. [3B #56](https://github.com/jaharris87/crucible-astro/issues/56) has an independently reviewed [AE protocol](../experiments/ae_reconstruction/PROTOCOL.md) accepted with its data use and dependency exception in [D-045](https://github.com/jaharris87/crucible-astro/issues/56#issuecomment-7385509405). The [AE campaign](reports/2026-12-03-phase3b.md) completed and reproduced with two fits and no retry; a review finding has a candidate repair awaiting focused verification. Human interpretation/merge and merged verification remain. 2D remains paused and final test sealed.
 
 Updated **2026-12-03**. Phase 1, the documentation migration, **2A–2C are complete**:
