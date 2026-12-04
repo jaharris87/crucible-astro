@@ -1,5 +1,7 @@
 # CRUCIBLE progress
 
+**Current 3B work, 2026-12-03:** [3A closeout](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7385190857) confirms merged PR #55 at `c4661e2c04d1d1d2c7e8e809ae5d7fd66dbb01a8`. [3B #56](https://github.com/jaharris87/crucible-astro/issues/56) has an independently reviewed [AE protocol](../experiments/ae_reconstruction/PROTOCOL.md) accepted with its data use and dependency exception in [D-045](https://github.com/jaharris87/crucible-astro/issues/56#issuecomment-7385509405). The [AE campaign](reports/2026-12-03-phase3b.md) completed and reproduced with two fits and no retry; a review finding has a candidate repair awaiting focused verification. Human interpretation/merge and merged verification remain. 2D remains paused and final test sealed.
+
 Updated **2026-12-03**. Phase 1, the documentation migration, **2A–2C are complete**:
 [Phase 1 receipt](https://github.com/jaharris87/crucible-astro/issues/15#issuecomment-7014392482),
 [migration receipt](https://github.com/jaharris87/crucible-astro/issues/39#issuecomment-7019298012),
@@ -23,18 +25,19 @@ and original scoring/protected-artifact checks. No demonstrated repair blocker
 remains. The accepted negative 2B result, original source bindings and final-test
 seal remain unchanged. Close #43/native 2C goal; milestone #3 stays open.
 
-**Current task.** The maintainer resumed [3A #54](https://github.com/jaharris87/crucible-astro/issues/54)
-on 2026-12-03. The [PR #55](https://github.com/jaharris87/crucible-astro/pull/55)
-repair adds per-state A-weighted RMS tails, measures JSON saving in the runner
-and rejects reproduction without a reference. [Supplemental evidence](../experiments/pca_reconstruction/supplement.json)
-uses retained train/validation reconstructions across all eight ranks. The
-installed suite passed 683 tests. Focused independent review and CI receipts
-are tracked on the PR. Human interpretation and merge approval, followed by
-merged verification, remain the completion gates. See the [handoff](HANDOFF.md).
+**Current task.** The bounded 3B campaign executed at
+`874e6212d0a2e694d03a6a1f5b00b9b7d8f42475`; its primary fit, fresh reload and
+clean refit passed with zero recorded parameter, reconstruction, trace and metric
+differences. The [report](reports/2026-12-03-phase3b.md) and
+[artifact card](model-cards/ae_reconstruction_v0_1.md) show the strong near-zero
+reconstruction tradeoff and substantial native-Y and inventory limitations.
+[Draft PR #57](https://github.com/jaharris87/crucible-astro/pull/57) needs focused
+verification of its review repair, human interpretation/merge and merged verification; see
+the [handoff](HANDOFF.md).
 
 Under [D-043](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7289196492),
 2D stays paused/incomplete; its raw evidence remains in draft PR #51 at `2a0d709`.
-#44 / PR #51 / milestone #3 stay open. No 3B, reduced RHS, producer call, rollout,
+#44 / PR #51 / milestone #3 stay open. No reduced RHS, producer call, rollout,
 final-test outcome or 2E follows this reconstruction result.
 
 ## Phase status
@@ -45,7 +48,7 @@ final-test outcome or 2E follows this reconstruction result.
 | 0B — Bootstrap | Adopted workflow/publication authority | Complete through audit `01f06d8`; [final receipt](https://github.com/jaharris87/crucible-astro/issues/4#issuecomment-6960154582), [milestone #1](https://github.com/jaharris87/crucible-astro/milestone/1) |
 | 1 — Qualification/benchmark | 0B; S01–S03 authority | D-025 accepted; actual [exit evidence](phase1/PHASE1_CLOSEOUT.md), [qualified data card](data-cards/genesis_datacard_ccsn_native_pointwise_qualified_v0_1.md), final closure in the live receipt |
 | 2 — Full-state baseline | D-029; qualified benchmark | 2A/2B integrated; negative 2B pointwise result preserved; 2C implementation, audits, repairs and merged checks accepted; 2D paused incomplete under D-043; [incremental sequence](PHASE_2_LAUNCH.md), milestone #3 |
-| 3 — Reduction | Accepted subphase scope/dependencies | [3A–3E subdivision](PHASE_3_LAUNCH.md) accepted through PR #53; #54 has a reproduced D-044 diagnostic and focused repairs in PR #55. Human interpretation and merge pending. |
+| 3 — Reduction | Accepted subphase scope/dependencies | [3A–3E subdivision](PHASE_3_LAUNCH.md) accepted; 3A integrated through PR #55; 3B reproduced under D-045 in draft PR #57, with focused repair review and human interpretation/merge pending. |
 | 4–5 — Comparison/prototype | Later accepted baselines/science/scope | Not started; no architecture or model selected |
 
 ## Active Phase 2 sequence
@@ -62,7 +65,7 @@ D-027 migration #39 is closed at `804fb75`; its linked final receipt controls cl
 Later issues remain short dependency/deliverable summaries. No next sub-phase
 starts before scope acceptance and preceding integration. The completed 2C audit,
 repair and acceptance records remain in #43 and its PRs; original reports and
-dispositions are preserved. The subdivision is accepted; #54 prepares the bounded 3A protocol. D-044 accepts the concrete experiment and snapshot dependency exception; later merge approval remains separate.
+dispositions are preserved. The subdivision is accepted; 3A is integrated and D-045 separately accepts the 3B experiment and its representation-only dependency exception. Human 3B interpretation and merge remain separate.
 
 ## Phase 1 issue dependencies and integrations
 
@@ -90,7 +93,7 @@ application accuracy, independent simulations and wider CCSN/NSM coverage remain
 unqualified. MLP fit/preprocessing/reload, bitwise clean reproduction and complete pointwise
 reports are verified. Validation whole-vector attainment is 0
 for every D-024 profile; nonzero relative RMS/max have unbounded binary64 reports.
-[3A reconstruction](reports/2026-11-30-phase3a.md) is evaluated descriptively; rollout performance and scientific speedup remain **not evaluated**. Full NS1–NS3 are not completed here.
+[3A PCA](reports/2026-11-30-phase3a.md) and [3B AE](reports/2026-12-03-phase3b.md) reconstruction are evaluated descriptively, with their respective limitations; rollout performance and scientific speedup remain **not evaluated**. Full NS1–NS3 are not completed here.
 
 [Handoff](HANDOFF.md) gives the stop/resumption boundary. Historical
 [Phase 1 start](reports/2026-11-17-phase1-start.md) and

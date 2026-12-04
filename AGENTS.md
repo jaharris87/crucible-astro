@@ -22,15 +22,20 @@ after passing merged checks. [Handoff](docs/HANDOFF.md) and
 Current 2026-11-30 [D-043 direction](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7289196492)
 pauses 2D incomplete and authorizes a bounded reconstruction proposal. Its
 validation contraction failed; job62300558 is terminal CANCELLED. Draft PR #51
-preserves unmerged implementation/evidence at `2a0d709`; this 3A branch does
-not import that code or qualify references. The 2D native goal is paused.
+preserves unmerged implementation/evidence at `2a0d709`; Phase 3 does not import
+that code or qualify references. The 2D native goal is paused.
 The maintainer accepted the [Phase 3 subdivision](docs/PHASE_3_LAUNCH.md) through
 PR #53 at `853a0075ba6070844711bf4784401403ad736ead`
 ([planning closeout](https://github.com/jaharris87/crucible-astro/issues/52#issuecomment-7289487307)).
-[3A #54](https://github.com/jaharris87/crucible-astro/issues/54) authorizes concrete
-protocol implementation and the bounded reviewed experiment under accepted
-[D-044](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7289825196), including state use and the snapshot-only
-dependency exception. No reduced-RHS/rollout, final-test release or new producer execution. Do not
+[3A #54](https://github.com/jaharris87/crucible-astro/issues/54) is integrated at
+`c4661e2c04d1d1d2c7e8e809ae5d7fd66dbb01a8`; its [final receipt](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7385190857)
+supersedes pre-merge status in historical documents. [3B #56](https://github.com/jaharris87/crucible-astro/issues/56)
+has accepted [D-045](https://github.com/jaharris87/crucible-astro/issues/56#issuecomment-7385509405)
+for its bounded [AE protocol](experiments/ae_reconstruction/PROTOCOL.md), state use
+and representation-only dependency exception. The [result](docs/reports/2026-12-03-phase3b.md)
+is reproduced; its independent review found a guard defect with a candidate repair
+awaiting focused verification. Human interpretation and merge, then merged-result
+checks, remain. No reduced-RHS/rollout, final-test release or new producer execution. Do not
 create/resume a broad Phase 3 goal; invoke one accepted bounded subphase at a time.
 D-034's bounded 2C delegation grants no 2D or Phase 3 merge authority.
 [Milestone #3](https://github.com/jaharris87/crucible-astro/milestone/3) and
