@@ -10,6 +10,7 @@ import pytest
 import torch
 
 from crucible import ae_reconstruction as ae
+from crucible import ae_summary
 from crucible import pca_reconstruction as pca
 
 
@@ -188,6 +189,16 @@ def test_synthetic_primary_reload_and_clean_refit(tmp_path):
             ]
             == 0
         )
+    verification = ae_summary.verify_campaign(root, "abc")
+    assert verification["fit_invocations"] == 2
+    extra = root / "unaccounted-attempt"
+    extra.mkdir()
+    with pytest.raises(ValueError, match="unaccounted"):
+        ae_summary.verify_campaign(root, "abc")
+    extra.rmdir()
+    (root / "reload" / "train.json").write_text("{}")
+    with pytest.raises(ValueError, match="artifact"):
+        ae_summary.verify_campaign(root, "abc")
 
 
 def test_preprocessing_failure_records_started_fit(tmp_path):

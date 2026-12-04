@@ -8,9 +8,11 @@ The fixed map takes all 160 ordered native molar Y components, uses training-onl
 
 Use the locked Python 3.12 environment in [Contributing](../../CONTRIBUTING.md); no private access file is needed for `pytest tests/test_ae_reconstruction.py tests/test_ae_campaign.py`. These tests exercise synthetic transforms, stopping, persistence, raw/projected reporting, source guards and a small deterministic campaign. They are not scientific evidence.
 
-## Authorized private campaign
+## Retained campaign and verification
 
-Use an exact clean committed source and `uv sync --locked --no-editable --reinstall-package crucible-astro`, record that full SHA, and run the public suite first. Reinstalling ensures an existing noneditable environment does not silently retain an older project wheel; the runner checks installed module bytes against source. The actual accepted local access configuration is an input parameter; never commit it, the private output directory, IDs, arrays, histories or machine-specific paths. The checked loader validates its immutable overlay and memberships; the runner additionally checks accepted source/split/species hashes and counts. A mismatch stops execution.
+The primary and clean-refit roles have completed; their two planned fit invocations are spent. The reload role also completed, without a fit. The commands below record the executed procedure and do not authorize a new fit or a repeated private reconstruction campaign. The one replacement allowance applies only to a demonstrated implementation/environment failure under the protocol; none occurred. Verify existing artifacts and aggregates using the later commands in this section.
+
+The executed source was `874e6212d0a2e694d03a6a1f5b00b9b7d8f42475`; the aggregate verifier was added later and must be run from the current result candidate. Use a clean checkout and `uv sync --locked --no-editable --reinstall-package crucible-astro` for verification. Reinstalling ensures an existing noneditable environment does not silently retain an older project wheel; the runner checks installed module bytes against source. The actual accepted local access configuration is an input parameter; never commit it, the private output directory, IDs, arrays, histories or machine-specific paths. The checked loader validates its immutable overlay and memberships; the runner additionally checks accepted source/split/species hashes and counts. A mismatch stops execution.
 
 Set all five thread variables before importing Python:
 
@@ -21,19 +23,32 @@ export UV_CACHE_DIR="$PWD/.local/cache/uv" UV_PYTHON_DOWNLOADS=never
 export PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
 ```
 
-Use a new ignored campaign directory and actual local input path in place of the placeholders. The first command creates the campaign and exactly one primary attempt; rerunning it against that directory is refused. Do not invoke it again under another directory to evade the accepted allowance. The runner checks the protocol digest, source commit, tracked-tree cleanliness, installed source bytes and locked numerical versions before checked input loading and fitting.
+The historical primary command used a new ignored campaign directory and a local access file in place of these placeholders. The runner checks the protocol digest, source commit, tracked-tree cleanliness, installed source bytes and locked numerical versions before checked input loading and fitting. **Do not rerun this command under the spent primary role.**
 
 ```sh
-source_sha=$(git rev-parse HEAD)
+source_sha=874e6212d0a2e694d03a6a1f5b00b9b7d8f42475
 uv run --no-sync python -B -m crucible.ae_campaign primary \
   --campaign /absolute/local/new-campaign \
   --source "$source_sha" --protocol experiments/ae_reconstruction/PROTOCOL.md \
   --access /absolute/local/access.json
 ```
 
-In a **fresh process**, run the same command with `reload` instead of `primary` against the same campaign. It verifies the primary manifest and artifact, loads the saved encoder/decoder/transforms, reruns both split reports without fitting, and checks saved array identity, reconstruction and report tolerances. In a **fresh checkout of the same source**, make a fresh locked noneditable installation, set the same thread variables and run `reproduction` against that campaign and the same access configuration. It performs the one clean refit and checks parameters, checkpoint/stopping, full epoch trace, reconstructed states and metric fields. Neither command reads final-test outcomes. Roles have exclusive directories and each leaves a start receipt; a failed invocation records a failure receipt, elapsed time, available stage costs and whether fitting started. Preserve incomplete attempt directories too.
+The subsequent historical roles were `reload` in a **fresh process**, then `reproduction` in a **fresh checkout of the same source** with a fresh locked noneditable installation and the same thread variables. Reload verified the primary manifest and artifact, evaluated both splits without fitting and compared saved arrays and reports. Reproduction performed the second and final planned fit and compared parameters, checkpoint/stopping, full epoch trace, reconstructed states and metric fields. Neither role evaluated final test. Do not rerun these roles as a new campaign without separate authority.
 
-If a role fails, stop and diagnose. The protocol allows at most one replacement across the whole campaign, solely for a documented implementation/environment cause after public checks pass; poor reconstruction and validation plateau do not qualify. The current role-directory guard does not automate recovery: preserve the original attempt and record its identity, cause, allowance consumption and exact replacement procedure in the issue before using that allowance. A second failure, changed scientific contract or unexplained reproduction gap requires a new decision. Never discard a failed run or silently replace an artifact.
+The protocol allowed at most one replacement across the whole campaign, solely for a documented implementation/environment cause after public checks pass. None was needed. Poor reconstruction and validation plateau do not qualify as causes; they do not authorize another fit. Never discard a failed run or silently replace an artifact.
+
+From the **current reviewed source**, regenerate the sanitized aggregate from retained local files without fitting, encoding or decoding private arrays. Substitute the local campaign directory and a new output file. This verifies each manifest and numeric representation, recomputes saved-array differences, compares the retained reports and exact PCA input contracts, and writes public-only aggregates:
+
+```sh
+uv run --no-sync python -B -m crucible.ae_summary \
+  --campaign /absolute/local/retained-campaign \
+  --source 874e6212d0a2e694d03a6a1f5b00b9b7d8f42475 \
+  --pca-results experiments/pca_reconstruction/results.json \
+  --pca-supplement experiments/pca_reconstruction/supplement.json \
+  --output /absolute/local/new-summary.json
+```
+
+Compare the resulting file with [results.json](results.json). This operation does not access the original snapshots or expose private arrays. For direct local use, `crucible.ae_reconstruction.load_artifact(primary_directory, contract)` verifies the saved manifest and returns the pinned encoder/decoder and transform arrays; obtain the contract from the retained private `contract.json`. Loading is numeric-only and performs no private-array encode or decode.
 
 ## Interpretation and retained evidence
 
