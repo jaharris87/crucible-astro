@@ -8,6 +8,14 @@ work. The [draft PR](https://github.com/jaharris87/crucible-astro/pull/61) holds
 the candidate and review receipts. The existing 3A and 3B artifacts remain the
 descriptive references.
 
+**Execution record.** The campaign [stopped under D-046](https://github.com/jaharris87/crucible-astro/pull/61#issuecomment-7416211554)
+after the interrupted B2 fit and its sole replacement's pre-fit refusal.
+See the [partial report](../../docs/reports/2026-12-04-composition-reconstruction.md)
+and [artifact card](../../docs/model-cards/composition_reconstruction_comparison_v0_1.md).
+The [compressed aggregate](results.json.gz) is readable with `gzip -dc results.json.gz`.
+The published attempt schedule is a record of the spent authority. A new
+execution decision is required to run any remaining fit.
+
 ## Public verification
 
 Use Python 3.12.9 and uv 0.10.11 with the repository lock. See
@@ -29,7 +37,7 @@ exercise the losses and gradients, numerical guards, paired permutations,
 checkpoint rule, train statistics, artifact loading, schedule, reproduction
 tolerances and privacy controls. No benchmark access is needed.
 
-## Bounded execution after pre-fit approval
+## Executed campaign procedure
 
 Use the exact reviewed source and a clean tracked checkout with a locked
 noneditable installation. Use the thread environment above. Resolve the same
@@ -69,7 +77,9 @@ uv run --no-sync python -B -m crucible.composition_summary \
   --campaign "$campaign" --output "$new_aggregate"
 ```
 
-The aggregate contains sanitized reports, protocol and run identities,
+Compare the new JSON with the decompressed committed aggregate. The gzip
+envelope omits the source filename and timestamp. The artifact card records
+both checksums. The aggregate contains sanitized reports, protocol and run identities,
 reproduction and development-screen checks, and measured costs. Model
 parameters, preprocessing arrays, per-history/group records and per-snapshot
 reconstructions stay local. The validated scope is finite within-parent

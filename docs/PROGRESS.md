@@ -3,8 +3,10 @@
 **Composition follow-up, 2026-12-04.** [Issue #60](https://github.com/jaharris87/crucible-astro/issues/60)
 tracks the [paired reconstruction protocol](../experiments/composition_reconstruction/PROTOCOL.md)
 accepted under [D-046](DECISIONS.md#decision-d-046-controlled-composition-reconstruction-campaign).
-The A/B/C/D comparison is **not yet evaluated**. [PR #61](https://github.com/jaharris87/crucible-astro/pull/61)
-tracks implementation and exact executable pre-fit review. The [survey](https://github.com/jaharris87/crucible-astro/pull/59#issuecomment-7413920127)
+The campaign stopped with [partial evidence](reports/2026-12-04-composition-reconstruction.md).
+Five fits and their reloads passed. The incomplete second seed and clean-refit
+roles leave all prespecified screens inconclusive. [PR #61](https://github.com/jaharris87/crucible-astro/pull/61)
+tracks exact-result review and human disposition. The [survey](https://github.com/jaharris87/crucible-astro/pull/59#issuecomment-7413920127)
 is integrated. The 3B status below is the pre-merge record for [PR #57](https://github.com/jaharris87/crucible-astro/pull/57),
 whose separate closeout is tracked in #56.
 
