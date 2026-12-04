@@ -281,3 +281,31 @@ def test_supervisor_fresh_worker_records_preflight_failure(tmp_path):
     assert "expected full source SHA" in start[3]["message"]
     assert (root / "001" / "worker-started.json").is_file()
     assert ledger.read_receipt(root / "001" / "process.json")["exit_status"] == 1
+
+
+@pytest.mark.parametrize("mode", ["primary", "reload"])
+def test_contract_write_failure_counts_fit_preparation_only(
+    tmp_path, monkeypatch, mode
+):
+    campaign, root, args = _public_campaign(tmp_path, monkeypatch)
+    if mode == "reload":
+        primary, start, completed = ledger.reserve(root, "public-source", None)
+        campaign.execute(primary, start, completed, args)
+    path, start, completed = ledger.reserve(root, "public-source", None)
+    assert start["slot"][0] == mode
+    persist = ledger.receipt
+
+    def interrupted(destination, value):
+        if destination.name == "contract.json":
+            assert value["max_abs_reference_Y"]["train"] == pytest.approx(0.2)
+            raise OSError("public fixture: contract persistence interrupted")
+        persist(destination, value)
+
+    monkeypatch.setattr(ledger, "receipt", interrupted)
+    with pytest.raises(OSError, match="public fixture"):
+        campaign.execute(path, start, completed, args)
+    failure = ledger.read_receipt(path / "failure.json")
+    assert failure["status"] == "FAILED"
+    start_record = ledger.attempts(root)[-1]
+    assert start_record[2] is (mode == "primary")
+    assert ledger.reconcile(ledger.attempts(root))[3] == 1

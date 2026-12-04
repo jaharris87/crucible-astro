@@ -502,6 +502,9 @@ def execute(path, start, completed, args):
                 binding == original_contract["data"],
                 "reproduction input contract differs",
             )
+        stage = "artifact reload preparation" if mode == "reload" else "fit preparation"
+        if mode != "reload":
+            ledger.receipt(path / "fit-started.json", start)
         contract = {
             "campaign_id": identity["campaign_id"],
             "data": binding,
@@ -529,7 +532,6 @@ def execute(path, start, completed, args):
             (path / "trace.jsonl").touch(exist_ok=False)
             costs["artifact_reload"] = time.perf_counter() - load_start
         else:
-            ledger.receipt(path / "fit-started.json", start)
             arrays, fit, trace = record_epochs(
                 path / "trace.jsonl",
                 lambda record: model.fit(
