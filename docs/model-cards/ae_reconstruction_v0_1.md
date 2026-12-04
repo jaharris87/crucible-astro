@@ -1,6 +1,6 @@
 # Artifact card — Phase 3B composition autoencoder v0.1
 
-**Status:** reproduced finite snapshot experiment, with independent final review and human interpretation/merge acceptance pending. The artifact is retained privately; this card and [sanitized aggregates](../../experiments/ae_reconstruction/results.json) are not a model or data release.
+**Status:** reproduced finite snapshot experiment, with focused review of a repair and human interpretation/merge acceptance pending. The artifact is retained privately; this card and [sanitized aggregates](../../experiments/ae_reconstruction/results.json) are not a model or data release.
 
 ## Identity and permitted purpose
 
@@ -10,7 +10,7 @@ Executed source: `874e6212d0a2e694d03a6a1f5b00b9b7d8f42475`. Accepted protocol S
 
 ## Map and training
 
-For Y≥0, `q=log1p(Y/1e−10)` and `x=(q−mu)/scale`, where each q mean and population standard deviation is estimated on training rows only and `scale=max(std,1)`. The inverse is `Yhat=1e−10*expm1(xhat*scale+mu)`. Inputs must be finite and nonnegative; decoded finite log coordinates below zero produce negative Y, with a lower mathematical bound of −1e−10. Nonfinite inputs, parameters, intermediate values or outputs fail rather than being silently repaired.
+For Y≥0, `q=log1p(Y/1e−10)` and `x=(q−mu)/scale`, where each q mean and population standard deviation is estimated on training rows only and `scale=max(std,1)`. The inverse is `Yhat=1e−10*expm1(xhat*scale+mu)`. Inputs must be finite and nonnegative; decoded finite log coordinates below zero produce negative Y, with a lower mathematical bound of −1e−10. The repaired implementation rejects nonfinite inputs, affine intermediates, parameters and outputs rather than silently repairing them. The executed source's missing pre-activation checks and the [bounded evidence about their effect](../../experiments/ae_reconstruction/FINITE_BOUNDS.md) remain explicit.
 
 The float64 CPU network is `160→64→32→16→32→64→160`, tanh hidden layers with linear bottleneck and output. The fixed seed is 20261203; Adam, minibatch ordering, equal standardized-log squared-error weights, stopping and retry limits are pinned in the protocol. T9 and density are not encoded; they appear only in diagnostic strata. Validation loss selects the checkpoint and drives stopping. One primary and one clean refit used the same seed; epoch 292 was selected and both stopped at the 300-epoch limit. There was no architecture search, scientific retry or third fit.
 

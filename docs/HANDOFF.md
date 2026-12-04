@@ -25,10 +25,12 @@ The AE validation pooled native-Y RMS is 1.93686e−3; every state has a negativ
 decoded component and maximum |ΔB| is 1.72553. Matched rank-16 PCA has substantially
 smaller native-Y RMS but worse zero/tiny-component absolute errors. Architectures
 and objectives differ. These results do not establish physical adequacy or closed
-reduced dynamics. Final self-review, fresh exact-pushed-candidate independent
-review, focused repair verification, required checks and the maintainer's
-interpretation and merge decision remain. After an actual human merge, perform
-merged-result checks before closing the goal or issue. Do not refit the spent roles.
+reduced dynamics. The [independent review](https://github.com/jaharris87/crucible-astro/pull/57#issuecomment-7396611997)
+found an unchecked hidden-affine overflow path in the executed source; the
+candidate repair and [bounded impact analysis](../experiments/ae_reconstruction/FINITE_BOUNDS.md)
+need focused verification. Required checks and the maintainer's interpretation
+and merge decision remain. After an actual human merge, perform merged-result
+checks before closing the goal or issue. Do not refit the spent roles.
 
 2D remains **paused incomplete** under [D-043](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7289196492):
 its validation contraction failed and no trajectory references were qualified.

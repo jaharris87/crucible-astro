@@ -71,6 +71,53 @@ def test_network_reproducible_nonlinear_path_and_unbounded_output():
         first.decode(torch.zeros((1, 15), dtype=torch.float64))
 
 
+@pytest.mark.parametrize("block,width,layer", [("encode", 160, 0), ("decode", 16, 3)])
+def test_nonfinite_hidden_affine_output_is_rejected_before_tanh(block, width, layer):
+    ae = importlib.import_module("crucible.ae_reconstruction")
+    model = ae.Autoencoder()
+    with torch.no_grad():
+        for parameter in model.parameters():
+            parameter.zero_()
+        model.layers[layer].weight.fill_(1.0)
+    values = torch.full((1, width), 1e308, dtype=torch.float64)
+    assert not torch.isfinite(model.layers[layer](values)).all()
+    with pytest.raises(ValueError, match="nonfinite"):
+        getattr(model, block)(values)
+
+
+@pytest.mark.parametrize(
+    "block,width,prior,target", [("encode", 160, 0, 1), ("decode", 16, 3, 4)]
+)
+def test_nonfinite_second_affine_output_is_rejected_before_tanh(
+    block, width, prior, target
+):
+    ae = importlib.import_module("crucible.ae_reconstruction")
+    model = ae.Autoencoder()
+    with torch.no_grad():
+        for parameter in model.parameters():
+            parameter.zero_()
+        model.layers[prior].bias.fill_(1.0)
+        model.layers[target].weight.fill_(1e308)
+    values = torch.ones((1, width), dtype=torch.float64)
+    with pytest.raises(ValueError, match="nonfinite"):
+        getattr(model, block)(values)
+
+
+def test_finite_forward_and_gradients_match_original_operation_order():
+    ae = importlib.import_module("crucible.ae_reconstruction")
+    model = ae.Autoencoder()
+    x = torch.linspace(-2, 2, 320, dtype=torch.float64).reshape(2, 160)
+    guarded = model(x)
+    z = model.layers[2](torch.tanh(model.layers[1](torch.tanh(model.layers[0](x)))))
+    original = model.layers[5](
+        torch.tanh(model.layers[4](torch.tanh(model.layers[3](z))))
+    )
+    assert torch.equal(guarded, original)
+    first = torch.autograd.grad(guarded.square().mean(), tuple(model.parameters()))
+    second = torch.autograd.grad(original.square().mean(), tuple(model.parameters()))
+    assert all(torch.equal(a, b) for a, b in zip(first, second, strict=True))
+
+
 def test_selection_tracks_small_improvements_but_patience_uses_significant_reference():
     ae = importlib.import_module("crucible.ae_reconstruction")
     tracker = ae.Selection()

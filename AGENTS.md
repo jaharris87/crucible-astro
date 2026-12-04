@@ -33,8 +33,9 @@ supersedes pre-merge status in historical documents. [3B #56](https://github.com
 has accepted [D-045](https://github.com/jaharris87/crucible-astro/issues/56#issuecomment-7385509405)
 for its bounded [AE protocol](experiments/ae_reconstruction/PROTOCOL.md), state use
 and representation-only dependency exception. The [result](docs/reports/2026-12-03-phase3b.md)
-is reproduced but needs final independent review, human interpretation and merge,
-and merged-result checks. No reduced-RHS/rollout, final-test release or new producer execution. Do not
+is reproduced; its independent review found a guard defect with a candidate repair
+awaiting focused verification. Human interpretation and merge, then merged-result
+checks, remain. No reduced-RHS/rollout, final-test release or new producer execution. Do not
 create/resume a broad Phase 3 goal; invoke one accepted bounded subphase at a time.
 D-034's bounded 2C delegation grants no 2D or Phase 3 merge authority.
 [Milestone #3](https://github.com/jaharris87/crucible-astro/milestone/3) and

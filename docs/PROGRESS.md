@@ -1,6 +1,6 @@
 # CRUCIBLE progress
 
-**Current 3B work, 2026-12-03:** [3A closeout](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7385190857) confirms merged PR #55 at `c4661e2c04d1d1d2c7e8e809ae5d7fd66dbb01a8`. [3B #56](https://github.com/jaharris87/crucible-astro/issues/56) has an independently reviewed [AE protocol](../experiments/ae_reconstruction/PROTOCOL.md) accepted with its data use and dependency exception in [D-045](https://github.com/jaharris87/crucible-astro/issues/56#issuecomment-7385509405). The [AE campaign](reports/2026-12-03-phase3b.md) completed and reproduced with two fits and no retry; exact-candidate review, human interpretation/merge and merged verification remain. 2D remains paused and final test sealed.
+**Current 3B work, 2026-12-03:** [3A closeout](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7385190857) confirms merged PR #55 at `c4661e2c04d1d1d2c7e8e809ae5d7fd66dbb01a8`. [3B #56](https://github.com/jaharris87/crucible-astro/issues/56) has an independently reviewed [AE protocol](../experiments/ae_reconstruction/PROTOCOL.md) accepted with its data use and dependency exception in [D-045](https://github.com/jaharris87/crucible-astro/issues/56#issuecomment-7385509405). The [AE campaign](reports/2026-12-03-phase3b.md) completed and reproduced with two fits and no retry; a review finding has a candidate repair awaiting focused verification. Human interpretation/merge and merged verification remain. 2D remains paused and final test sealed.
 
 Updated **2026-12-03**. Phase 1, the documentation migration, **2A–2C are complete**:
 [Phase 1 receipt](https://github.com/jaharris87/crucible-astro/issues/15#issuecomment-7014392482),
@@ -31,8 +31,8 @@ clean refit passed with zero recorded parameter, reconstruction, trace and metri
 differences. The [report](reports/2026-12-03-phase3b.md) and
 [artifact card](model-cards/ae_reconstruction_v0_1.md) show the strong near-zero
 reconstruction tradeoff and substantial native-Y and inventory limitations.
-[Draft PR #57](https://github.com/jaharris87/crucible-astro/pull/57) needs final
-independent review, human interpretation/merge and merged verification; see
+[Draft PR #57](https://github.com/jaharris87/crucible-astro/pull/57) needs focused
+verification of its review repair, human interpretation/merge and merged verification; see
 the [handoff](HANDOFF.md).
 
 Under [D-043](https://github.com/jaharris87/crucible-astro/issues/44#issuecomment-7289196492),
@@ -48,7 +48,7 @@ final-test outcome or 2E follows this reconstruction result.
 | 0B — Bootstrap | Adopted workflow/publication authority | Complete through audit `01f06d8`; [final receipt](https://github.com/jaharris87/crucible-astro/issues/4#issuecomment-6960154582), [milestone #1](https://github.com/jaharris87/crucible-astro/milestone/1) |
 | 1 — Qualification/benchmark | 0B; S01–S03 authority | D-025 accepted; actual [exit evidence](phase1/PHASE1_CLOSEOUT.md), [qualified data card](data-cards/genesis_datacard_ccsn_native_pointwise_qualified_v0_1.md), final closure in the live receipt |
 | 2 — Full-state baseline | D-029; qualified benchmark | 2A/2B integrated; negative 2B pointwise result preserved; 2C implementation, audits, repairs and merged checks accepted; 2D paused incomplete under D-043; [incremental sequence](PHASE_2_LAUNCH.md), milestone #3 |
-| 3 — Reduction | Accepted subphase scope/dependencies | [3A–3E subdivision](PHASE_3_LAUNCH.md) accepted; 3A integrated through PR #55; 3B reproduced under D-045 in draft PR #57, with final review and human interpretation/merge pending. |
+| 3 — Reduction | Accepted subphase scope/dependencies | [3A–3E subdivision](PHASE_3_LAUNCH.md) accepted; 3A integrated through PR #55; 3B reproduced under D-045 in draft PR #57, with focused repair review and human interpretation/merge pending. |
 | 4–5 — Comparison/prototype | Later accepted baselines/science/scope | Not started; no architecture or model selected |
 
 ## Active Phase 2 sequence

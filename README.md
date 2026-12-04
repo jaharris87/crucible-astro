@@ -30,8 +30,9 @@ assessment. [3A #54](https://github.com/jaharris87/crucible-astro/issues/54) is
 found that rank 16 retains most training variance but loses rare-species structure
 and positivity. [3B #56](https://github.com/jaharris87/crucible-astro/issues/56)
 has a [reproduced AE reconstruction experiment](docs/reports/2026-12-03-phase3b.md)
-under D-045, with substantial native-Y and inventory limitations. Final independent
-review, human interpretation and merge remain pending. No new producer execution is authorized.
+under D-045, with substantial native-Y and inventory limitations. A review finding
+has a candidate repair awaiting focused verification; human interpretation and merge
+remain pending. No new producer execution is authorized.
 Physical application, energy, rollout accuracy and speedup remain
 **not evaluated**.
 Use [Progress](docs/PROGRESS.md) and [Handoff](docs/HANDOFF.md) for current work and

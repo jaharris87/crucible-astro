@@ -43,13 +43,21 @@ class Autoencoder(torch.nn.Module):
 
     def encode(self, x):
         self._check(x, 160, "encoder input")
-        z = self.layers[2](torch.tanh(self.layers[1](torch.tanh(self.layers[0](x)))))
+        hidden = self.layers[0](x)
+        self._check(hidden, 64, "encoder first affine intermediate")
+        hidden = self.layers[1](torch.tanh(hidden))
+        self._check(hidden, 32, "encoder second affine intermediate")
+        z = self.layers[2](torch.tanh(hidden))
         self._check(z, 16, "latent state")
         return z
 
     def decode(self, z):
         self._check(z, 16, "latent state")
-        x = self.layers[5](torch.tanh(self.layers[4](torch.tanh(self.layers[3](z)))))
+        hidden = self.layers[3](z)
+        self._check(hidden, 32, "decoder first affine intermediate")
+        hidden = self.layers[4](torch.tanh(hidden))
+        self._check(hidden, 64, "decoder second affine intermediate")
+        x = self.layers[5](torch.tanh(hidden))
         self._check(x, 160, "decoder output")
         return x
 
