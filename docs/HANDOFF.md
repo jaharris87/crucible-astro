@@ -1,5 +1,17 @@
 # CRUCIBLE handoff
 
+**Composition follow-up, 2026-12-04.** [Issue #60](https://github.com/jaharris87/crucible-astro/issues/60)
+governs the [paired snapshot comparison](../experiments/composition_reconstruction/PROTOCOL.md)
+from the [integrated survey](https://github.com/jaharris87/crucible-astro/pull/59#issuecomment-7413920127).
+D-046's bounded campaign stopped after an interrupted B2 fit and a pre-fit
+replacement failure. The [partial report](reports/2026-12-04-composition-reconstruction.md)
+records five completed fits and reloads, six counted starts and three
+inconclusive two-seed screens. [PR #61](https://github.com/jaharris87/crucible-astro/pull/61)
+tracks exact-result review and the reserved human interpretation and merge.
+After a human merge, verify integration and record the closeout in #60.
+[PR #57](https://github.com/jaharris87/crucible-astro/pull/57)
+has merged since the 3B record below. Its closeout remains in #56.
+
 Updated **2026-12-03**. Phase 1, the documentation migration and 2A–2C are complete.
 [3A final closeout](https://github.com/jaharris87/crucible-astro/issues/54#issuecomment-7385190857)
 records PR #55 integrated at `c4661e2c04d1d1d2c7e8e809ae5d7fd66dbb01a8`,
