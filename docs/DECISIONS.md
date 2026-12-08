@@ -747,6 +747,21 @@ acceptance and a concrete human merge decision are separate later gates.
 
 **Accepted 2026-12-03**, [maintainer decision](https://github.com/jaharris87/crucible-astro/issues/56#issuecomment-7385509405): “Accept all three as specified (Recommended).” The combined decision accepts the exact [reviewed protocol](../experiments/ae_reconstruction/PROTOCOL.md) at `aff255381756cf8303a0d2e31d182f6bcf4514b5`, SHA256 `a1c06a8e209c3e7fd0db2a8ffad5ecb3797c8930424e7ebdb09256bd3382efb7`, its purpose-specific train/validation state use, and the representation-only exception ahead of incomplete 2D/2E. The [independent Sol High protocol review](https://github.com/jaharris87/crucible-astro/issues/56#issuecomment-7385493139) passed with no consequential findings. The alternatives were revision or deferral. No interpretation, merge, later-phase, final-test, producer, rollout or release authority follows. D-043 keeps 2D paused.
 
+### Decision D-046: Controlled composition reconstruction campaign
+
+**Accepted 2026-12-04.** The maintainer answered **“Yes, I approve”** to the
+combined decision in [issue #60](https://github.com/jaharris87/crucible-astro/issues/60#issuecomment-7414556672).
+This accepts the exact [reviewed protocol](https://github.com/jaharris87/crucible-astro/blob/aae658e20ace7a4818b045b8db5c26c7b5a24fef/experiments/composition_reconstruction/PROTOCOL.md)
+with SHA256 `7a73d07f0dc156d813a99a2e8df49c56df04668eada3c4e5655d2122924cd834`,
+the exact 17,659 training and 3,220 validation snapshots for this representation
+study, the representation-only exception ahead of incomplete 2D/2E, and the
+bounded campaign after exact executable review and required pre-fit checks.
+The [decision packet and independent review](https://github.com/jaharris87/crucible-astro/pull/61#issuecomment-7414309115)
+record the proposed alternatives of protocol revision or deferral and bind the
+scientific choices. The cap is ten fit starts, including failures. Final test
+stays sealed and 2D paused. Scientific interpretation and merge require later
+human decisions.
+
 ## Scientific decisions and current evidence gates
 
 The paragraph below preserves the initial ingestion decision; D-025 above is the
