@@ -88,8 +88,8 @@ relative to A and had higher p90 in the lower-density marginal.
 ## Conditioned near-neighbor disagreement
 
 Each basis chose one set of validation-to-training pairs for both decoders.
-The counts in the last four columns are pairs above the frozen disagreement
-threshold d>0.5.
+The Native F, Latent u, Affine H and Constrained H columns count pairs above
+the frozen disagreement threshold d>0.5.
 
 | Basis arms | Matches | Validation groups | Native F | Latent u | Affine H | Constrained H | Median abs ΔB₀ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
