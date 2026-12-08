@@ -12,19 +12,22 @@ Before resuming, read the issue, decision register, current handoff, candidate i
 
 ## Model selection and escalation
 
-Accepted D-012 on 2026-11-17, effective **after Phase 0B**, now complete.
+Accepted D-012 on 2026-11-17, effective **after Phase 0B**, now complete;
+D-049 succeeds its version-specific Sol default under D-015.
 Historical Phase 0B assignments remain unchanged in their records. This policy supersedes the earlier
 routine Astra High assignment for difficult scientific/design synthesis and
 independent critique. Executed launch prompts, archives and historical review
 assignments remain historical evidence; future briefs reference this section.
 
-1. `gpt-6.1-sol` is the default advanced model for orchestration, substantive
-   implementation, scientific reasoning and independent review; use high
-   reasoning effort by default.
+1. Use the current generally available Sol model with High reasoning for new
+   Sol assignments, including orchestration, substantive implementation,
+   scientific reasoning and independent review. Honor explicit maintainer model
+   selections.
 2. `gpt-6-luna` with high reasoning is suitable for narrow inventories,
    straightforward extraction and mechanical checks.
-3. Explicitly pin Sol to `gpt-6.1-sol`. Do not use GPT-5.6 Sol or silently
-   substitute. If unavailable, report available alternatives before substituting.
+3. Specify the exact model ID and reasoning effort in every assignment. If a
+   requested model is unavailable, report alternatives before substituting;
+   never substitute silently.
 4. Astra is exceptional and bounded. State a concrete substantial expected
    benefit, such as resolving a scientific inconsistency, difficult mathematics
    or a consequential architectural disagreement.
