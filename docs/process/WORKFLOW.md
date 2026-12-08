@@ -13,7 +13,7 @@ Before resuming, read the issue, decision register, current handoff, candidate i
 ## Model selection and escalation
 
 Accepted D-012 on 2026-11-17, effective **after Phase 0B**, now complete;
-D-049 succeeds its version-specific Sol default under D-015.
+D-050 succeeds its version-specific Sol default under D-015.
 Historical Phase 0B assignments remain unchanged in their records. This policy supersedes the earlier
 routine Astra High assignment for difficult scientific/design synthesis and
 independent critique. Executed launch prompts, archives and historical review

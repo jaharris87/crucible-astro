@@ -798,7 +798,7 @@ The final test stays sealed and 2D stays paused. [Focused prefit verification](h
 and [required fast-checks](https://github.com/jaharris87/crucible-astro/actions/runs/47976657615/job/147175584719)
 passed before execution.
 
-### Decision D-049: Version-independent Sol default
+### Decision D-050: Version-independent Sol default
 
 **Maintainer direction:** [issue #66](https://github.com/jaharris87/crucible-astro/issues/66)
 requests the current generally available Sol model with High reasoning for new Sol
