@@ -17,6 +17,10 @@ exact 3A `train` (17,659 rows, 274 histories, 66 groups) and `validation` (3,220
 51, 14). Bind shared qualification/payload/membership/order and each role's
 ordered record IDs and native Y bytes to the published [3A aggregate](../pca_reconstruction/results.json)
 with SHA-256 `562e1cbbdf2628a17b5ef4ee8e5d0e46e1ed876bbcd7f4ebc0bcb3af0d976200`.
+The immutable loader verifies the full bundle, including all role bindings, as
+in 3A and D-046. This experiment receives only train and validation outputs and
+ignores the returned RHS. It never requests, transforms, scores, or inspects
+the final-test split for performance.
 Use all 160 ordered native molar abundances Y. T9 and density are reporting strata
 only. One parent simulation limits what the validation evidence establishes.
 
