@@ -75,7 +75,29 @@ def physical_y(values):
 def fit_pca(values, *, timing=None):
     """Fit one pooled centered basis. No held-out argument or mutable fit state."""
     start = time.perf_counter()
-    y = physical_y(values)
+    return _fit_pca(physical_y(values), start, timing)
+
+
+def coordinate_matrix(values):
+    """Validate finite binary64 coordinates, which may be signed."""
+    coordinates = np.asarray(values)
+    need(
+        coordinates.dtype == np.float64
+        and coordinates.ndim == 2
+        and min(coordinates.shape) > 0
+        and np.isfinite(coordinates).all(),
+        "coordinates must be a nonempty finite binary64 matrix",
+    )
+    return coordinates
+
+
+def fit_coordinate_pca(values, *, timing=None):
+    """Fit the native PCA algorithm to coordinates already mapped from Y."""
+    start = time.perf_counter()
+    return _fit_pca(coordinate_matrix(values), start, timing)
+
+
+def _fit_pca(y, start, timing):
     need(y.shape[0] >= y.shape[1], "full basis requires rows >= features")
     mean = y.sum(axis=0) / len(y)
     centered = y - mean
@@ -140,7 +162,14 @@ def validate_basis(basis):
 
 
 def encode(values, basis, rank):
-    y = physical_y(values)
+    return _encode(physical_y(values), basis, rank)
+
+
+def encode_coordinates(values, basis, rank):
+    return _encode(coordinate_matrix(values), basis, rank)
+
+
+def _encode(y, basis, rank):
     need(type(rank) is int and 0 <= rank <= len(basis["mean"]), "rank")
     need(y.shape[1] == len(basis["mean"]), "species dimension")
     z = (y - basis["mean"]) @ basis["components"][:rank].T
@@ -334,6 +363,15 @@ def mass_fraction_errors(y, yhat, mass_numbers):
     )
 
 
+def reference_abundance_masks(y):
+    return (
+        ("zero", y == 0),
+        ("tiny", (y > 0) & (y < 1e-12)),
+        ("small", (y >= 1e-12) & (y < 1e-6)),
+        ("large", y >= 1e-6),
+    )
+
+
 def reconstruction_metrics(data, yhat, train_min, train_max):
     y = physical_y(data["Y"])
     need(
@@ -378,12 +416,7 @@ def reconstruction_metrics(data, yhat, train_min, train_max):
         at_or_below_floor=int((y <= 1e-12).sum()),
     )
     report["abundance_bins"] = {}
-    for name, mask in (
-        ("zero", y == 0),
-        ("tiny", (y > 0) & (y < 1e-12)),
-        ("small", (y >= 1e-12) & (y < 1e-6)),
-        ("large", y >= 1e-6),
-    ):
+    for name, mask in reference_abundance_masks(y):
         report["abundance_bins"][name] = dict(
             error=scalar_errors(error[mask]),
             absolute=quantiles(abs(error[mask])),

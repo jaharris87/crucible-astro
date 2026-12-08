@@ -762,6 +762,42 @@ scientific choices. The cap is ten fit starts, including failures. Final test
 stays sealed and 2D paused. Scientific interpretation and merge require later
 human decisions.
 
+### Decision D-047: Three PCA abundance transforms
+
+**Accepted 2026-12-07.** The maintainer selected **“Approve bounded run
+(Recommended)”** in the Codex decision interface. [Acceptance receipt](https://github.com/jaharris87/crucible-astro/issues/62#issuecomment-7504149294)
+
+The decision binds the [exact protocol](https://github.com/jaharris87/crucible-astro/blob/ea32ed9a82a06918cb1667ad5ae608af107766a2/experiments/pca_transforms/PROTOCOL.md)
+with SHA-256 `73bf3eaec51fafb3563dfe63d4e36dde77d88599b70779e49d85c1084f7aba37`,
+the exact 3A train and validation memberships (17,659 and 3,220 snapshots),
+and a representation-only exception while 2D/2E remain incomplete. It permits
+one training-only PCA fit per named transform (mass fraction, offset log, and
+floor log), ranks 16 and 32 from each, and one same-host fresh-process reload
+with zero additional fits. The maximum is three fit starts including failures,
+with no retry allowance. The alternatives were a specified revision or deferral.
+[Independent review and focused verification](https://github.com/jaharris87/crucible-astro/pull/63#issuecomment-7504129540)
+and [required fast-checks](https://github.com/jaharris87/crucible-astro/actions/runs/47974749847/job/147169277461)
+passed before execution. Final test stays sealed and 2D paused. The decision
+grants no new producer calls, AE fits, dynamics, release or merge. Interpretation
+and merge are separate human decisions. [Issue #62](https://github.com/jaharris87/crucible-astro/issues/62)
+
+### Decision D-048: Abundance-weighted offset-log extension
+
+**Accepted 2026-12-07.** The maintainer selected **“Approve bounded run
+(Recommended)”** in the Codex decision interface. [Acceptance receipt](https://github.com/jaharris87/crucible-astro/issues/62#issuecomment-7504428646)
+
+This decision accepts the [exact weighted protocol](https://github.com/jaharris87/crucible-astro/blob/5fbada3d110e22ab5563a3974585d4f13fc5a3ed/experiments/pca_transforms/WEIGHTED_PROTOCOL.md)
+with SHA-256 `0907c13b334be7aa271c1dd0fcf0a37953a78b288f418297077b06add82e5a4f`,
+the same purpose-specific 3A train and validation snapshot use, local reuse of
+the frozen D-047 offset-log basis, and the representation-only exception while
+2D/2E remain incomplete. The test weights squared log error by 100 for each
+entry with `Y >= 1e-6` and by 1 otherwise. The authority covers fixed ranks 16
+and 32, at most two fit starts including failures, and one no-fit fresh-process
+reload. It adds no retries, AE fitting, dynamics, release or merge authority.
+The final test stays sealed and 2D stays paused. [Focused prefit verification](https://github.com/jaharris87/crucible-astro/pull/63#issuecomment-7504419611)
+and [required fast-checks](https://github.com/jaharris87/crucible-astro/actions/runs/47976657615/job/147175584719)
+passed before execution.
+
 ## Scientific decisions and current evidence gates
 
 The paragraph below preserves the initial ingestion decision; D-025 above is the
