@@ -1,12 +1,12 @@
 # Agent instructions and reusable briefs
 
-Maintainer adopted the workflow and concise root guidance on 2026-11-17. These are reusable brief templates, not separate policy. [WORKFLOW](WORKFLOW.md) owns process rules and [DECISIONS](../DECISIONS.md) owns accepted choices. Phase 0B was separately authorized on 2026-11-17; publication and human merge gates remain. Sol workers/reviewers must explicitly use `gpt-6.1-sol` with high reasoning; report alternatives before any unavailable-model substitution.
+Maintainer adopted the workflow and concise root guidance on 2026-11-17. These are reusable brief templates, not separate policy. [WORKFLOW](WORKFLOW.md) owns process rules and [DECISIONS](../DECISIONS.md) owns accepted choices. Phase 0B was separately authorized on 2026-11-17; publication and human merge gates remain. Select models and handle unavailable requests according to the [canonical model policy](WORKFLOW.md#model-selection-and-escalation); record the exact model ID and reasoning effort for every assignment and review receipt.
 
 ## Active root guidance
 
 The reviewed draft was adopted and condensed into [root AGENTS.md](../../AGENTS.md) during the maintainer-directed transition (D-010). It is the active entry point; the original draft is retained in the [historical archive](../TRANSITION.md#historical-review-preservation), rather than duplicated as competing policy here. Verified environment/check commands are in [CONTRIBUTING](../../CONTRIBUTING.md).
 
-Phase 0B is complete. Current Phase 1 authority is recorded in [HANDOFF](../HANDOFF.md) and [the execution record](../PHASE_1_AUTHORITY.md). Use the canonical [model selection and escalation policy](WORKFLOW.md#model-selection-and-escalation), accepted D-012. Historical Phase 0B assignments remain unchanged in their records.
+Phase 0B is complete. Current Phase 1 authority is recorded in [HANDOFF](../HANDOFF.md) and [the execution record](../PHASE_1_AUTHORITY.md). Use the canonical [model selection and escalation policy](WORKFLOW.md#model-selection-and-escalation), D-012/D-015/D-050. Historical Phase 0B assignments remain unchanged in their records.
 
 D-013 removes resource caps, reservations and micro-command accounting. Record
 actual checks and limitations; scientific performance/resource observations
@@ -21,7 +21,7 @@ explicit; escalation details are conditional, as specified by D-015.
 ```text
 Task / governing issue / dependency state:
 Model / reasoning effort / availability or substitution:
-Model-policy reference: docs/process/WORKFLOW.md#model-selection-and-escalation (D-012)
+Model-policy reference: docs/process/WORKFLOW.md#model-selection-and-escalation (D-012/D-015/D-050)
 Only if escalating: question/insufficiency/benefit, deliverable/scope/effort/stop;
                    lead verification/integration, outcome/remaining uncertainty
 Objective and observable acceptance:
@@ -41,7 +41,7 @@ Do not: modify other workers' areas, change authority, launch work outside the a
 ```text
 Read-only review of governing issue [ID] and PR [URL].
 Model [explicit ID], reasoning effort [level], availability/substitution [record].
-Model policy: docs/process/WORKFLOW.md#model-selection-and-escalation (D-012, after Phase 0B).
+Model policy: docs/process/WORKFLOW.md#model-selection-and-escalation (D-012/D-015/D-050, after Phase 0B).
 Only if escalating: question/insufficiency/benefit, deliverable/scope/effort/stop;
                    lead verification/integration, outcome/remaining uncertainty.
 Candidate head [full SHA], base [full SHA]; playbook [revision].
@@ -76,7 +76,7 @@ For Phase 0A only, a local documentation checksum inventory replaces PR/SHA beca
 
 ```text
 Prior [SHA] → replacement [SHA]; originating findings [IDs].
-Model / reasoning effort / availability: [explicit]. Model policy: D-012 link above.
+Model / reasoning effort / availability: [explicit]. Model policy: canonical link above (D-012/D-015/D-050).
 Only if escalating: question/insufficiency/benefit, deliverable/scope/effort/stop;
                    lead verification/integration, outcome/remaining uncertainty.
 Independently verify the stated fixes, their tests and material repair risks.

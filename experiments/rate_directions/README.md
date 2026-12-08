@@ -32,7 +32,8 @@ and companion JSON, respectively. The paths below are placeholders.
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 export VECLIB_MAXIMUM_THREADS=1 BLIS_NUM_THREADS=1
 uv run --no-sync python -B -m crucible.rate_direction_campaign primary \
-  --source "$reviewed_head" --campaign "$local_campaign" --access "$local_access" \
+  --source "$reviewed_head" --base "$reviewed_base" \
+  --campaign "$local_campaign" --access "$local_access" \
   --pca "$local_pca" --ae "$local_ae"
 ```
 

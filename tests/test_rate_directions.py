@@ -406,12 +406,14 @@ def test_failed_primary_cannot_be_restarted_or_recomputed(tmp_path, monkeypatch)
     import json
     from types import SimpleNamespace
 
-    def fail(source):
+    def fail(source, base):
         raise ValueError("synthetic environment failure")
 
     monkeypatch.setattr(campaign, "_environment", fail)
     root = tmp_path / "campaign"
-    args = SimpleNamespace(campaign=root, role="primary", source="synthetic")
+    args = SimpleNamespace(
+        campaign=root, role="primary", source="synthetic", base="synthetic"
+    )
     with pytest.raises(ValueError, match="synthetic environment failure"):
         campaign.run(args)
     failure = json.loads((root / "primary" / "failure.json").read_text())

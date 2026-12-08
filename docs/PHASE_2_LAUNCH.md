@@ -55,9 +55,8 @@ tuning; later research must disclose test reuse and address confirmatory evaluat
 
 Follow [WORKFLOW](process/WORKFLOW.md): issue → implementation/checks → self-review
 → draft PR → fresh independent review → repair → concrete human merge → merged
-verification. Use `gpt-6.1-sol` High as advanced default, Luna for useful narrow work,
-and Astra only under the existing justified-escalation policy. Independent reviewers
-are fresh and separate from authors. Routine reversible engineering and steps in
+verification. Follow the canonical [model selection and escalation policy](process/WORKFLOW.md#model-selection-and-escalation).
+Independent reviewers are fresh and separate from authors. Routine reversible engineering and steps in
 an accepted experiment need no per-command approval; every merge remains human-owned.
 
 Keep private paths configurable, real data local and accepted raw/overlay/reference

@@ -26,7 +26,7 @@ from crucible.rate_directions import require
 
 PROTOCOL = Path("experiments/rate_directions/PROTOCOL.md")
 PROTOCOL_SHA256 = "674ae841ba4c47586b1a3d8e130d20b1f18224b8805eb1405df4cd45b454564e"
-BASE = "40752f2f265cf9a3f24eb7274dd485149ad31b39"
+APPROVED_BASE = "40752f2f265cf9a3f24eb7274dd485149ad31b39"
 APPROVED_HEAD = "3f437ac43fd187d75649367f762f0d891a455c3e"
 LOCK_SHA256 = "c60980e138177d0e964fdfab69977030fece08bd476534083467ccb1cf73f9b3"
 PCA_RESULTS_SHA256 = "562e1cbbdf2628a17b5ef4ee8e5d0e46e1ed876bbcd7f4ebc0bcb3af0d976200"
@@ -428,7 +428,7 @@ def _git(*args):
     return subprocess.check_output(["git", *args], text=True).strip()
 
 
-def _begin(campaign, role, source):
+def _begin(campaign, role, source, base):
     root = campaign.resolve()
     checkout = Path(_git("rev-parse", "--show-toplevel")).resolve()
     if root.is_relative_to(checkout):
@@ -449,6 +449,7 @@ def _begin(campaign, role, source):
         require(
             previous["status"] == "PASS"
             and previous["source"] == source
+            and previous["base"] == base
             and not (root / "primary" / "failure.json").exists(),
             "recomputation requires the same-source successful primary",
         )
@@ -461,7 +462,7 @@ def _begin(campaign, role, source):
             status="STARTED",
             pid=os.getpid(),
             source=source,
-            base=BASE,
+            base=base,
             protocol_sha256=PROTOCOL_SHA256,
             fits=0,
         ),
@@ -469,14 +470,15 @@ def _begin(campaign, role, source):
     return output
 
 
-def _environment(source):
+def _environment(source, base):
     require(
         _git("rev-parse", "HEAD") == source
         and not _git("status", "--porcelain", "--untracked-files=no"),
         "tracked checkout must be clean at the reviewed head",
     )
     require(
-        _git("merge-base", BASE, source) == BASE
+        _git("merge-base", base, source) == base
+        and _git("merge-base", APPROVED_BASE, base) == APPROVED_BASE
         and _git("merge-base", APPROVED_HEAD, source) == APPROVED_HEAD,
         "wrong candidate ancestry",
     )
@@ -511,7 +513,7 @@ def _environment(source):
     torch.use_deterministic_algorithms(True)
     return dict(
         source=source,
-        base=BASE,
+        base=base,
         protocol_sha256=PROTOCOL_SHA256,
         lock_sha256=LOCK_SHA256,
         platform=platform.platform(),
@@ -535,10 +537,10 @@ def _retained_files(output):
 
 def run(args):
     start = time.perf_counter()
-    output = _begin(args.campaign, args.role, args.source)
+    output = _begin(args.campaign, args.role, args.source, args.base)
     stage = "environment"
     try:
-        env = _environment(args.source)
+        env = _environment(args.source, args.base)
         pca.write_json(output / "environment.json", env)
         if args.role == "recompute":
             previous = output.parent / "primary"
@@ -608,7 +610,8 @@ def run(args):
         }
         report["bindings"] = dict(
             source=args.source,
-            base=BASE,
+            base=args.base,
+            approved_protocol_base=APPROVED_BASE,
             protocol_sha256=PROTOCOL_SHA256,
             lock_sha256=LOCK_SHA256,
             inputs=inputs,
@@ -638,6 +641,7 @@ def run(args):
             dict(
                 status="PASS",
                 source=args.source,
+                base=args.base,
                 role=args.role,
                 files=files,
                 fits=0,
@@ -655,6 +659,7 @@ def run(args):
                 message=str(error),
                 traceback=traceback.format_exc(),
                 source=args.source,
+                base=args.base,
                 role=args.role,
                 fits=0,
                 elapsed_seconds=time.perf_counter() - start,
@@ -668,6 +673,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("role", choices=("primary", "recompute"))
     parser.add_argument("--source", required=True)
+    parser.add_argument("--base", required=True)
     for name in ("campaign", "access", "pca", "ae"):
         parser.add_argument("--" + name, required=True, type=Path)
     args = parser.parse_args()
