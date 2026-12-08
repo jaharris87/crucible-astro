@@ -5,6 +5,11 @@ binds the [unchanged protocol](PROTOCOL.md). [Issue #68](https://github.com/jaha
 and [PR #69](https://github.com/jaharris87/crucible-astro/pull/69) track attempt
 accounting, review, evidence and the maintainer's decision.
 
+The [report](../../docs/reports/2026-12-08-phase3c-rate-informed-basis.md) explains
+the reproduced negative result. The [aggregates](results.json) and
+[execution record](execution.json) preserve the measurements, fingerprints and
+both spent starts. The private commands below document the executed procedure.
+
 ## Public controls
 
 Use the locked noneditable environment in [Contributing](../../CONTRIBUTING.md#installed-package-verification).
