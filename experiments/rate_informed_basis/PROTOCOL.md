@@ -93,7 +93,9 @@ then equal history weight within each group, then equal row weight within
 each history. Compute `s*` as the weighted median of strictly positive
 training `s_i` using the rate weights renormalized on that population. Take
 the smallest positive norm whose cumulative weight reaches half, with
-canonical membership order resolving ties.
+canonical membership order resolving ties. Compare twice the cumulative
+weight with the total positive weight using exact rational group/history
+weights for the median selection, including equality at half.
 
 Set `r_i = F_i / max(s*, s_i)` (exact zero for zero F). Small rates retain
 relative magnitude under the common scale s*, so tiny directions are never
@@ -134,10 +136,13 @@ inventory availability and evolution for rollout would need their own contract.
 With positive ordered a and `B0 > 0`, the unique minimizer is
 `y_i = max(y0_i − λ a_i, 0)`; solve the monotone mass equation by sorting
 the breakpoints `y0_i/a_i` and solving on the active interval. Handle ties
-together, use stable sums, and verify primal/dual stationarity, complementary
-slackness and mass to scaled numerical tolerance. A post-hoc renormalization
-is not part of the map. Negative or nonfinite inventories and invalid numeric
-results are mandatory failures.
+together and use stable sums. Require finite `λ,y`, literal nonnegative y,
+and `|aᵀy − B0| ≤ 1e−12 B0`. Independently evaluate the KKT residual
+`‖y − max(y0 − λa,0)‖∞`, which checks stationarity and complementary
+slackness together. Its limit is
+`1e−12 max(‖y0‖∞, |λ| ‖a‖∞, ‖y‖∞)`, with exact equality when the scale is
+zero. A post-hoc renormalization is not part of the map. Nonpositive or
+nonfinite inventories and invalid numeric results are mandatory failures.
 
 For every original saved (Y,F), evaluate `u = VF`, `v = Vᵀu`. For A/C set
 `H = v`. For B/D differentiate the actual composition map
@@ -163,8 +168,12 @@ floating-point ties, rather than silently merging near ties. Apply the same
 calculation along −F at a kink, report the conventional backward derivative
 as its negative, and count components where the two differ. Score only
 the forward derivative. A centered secant across a kink can average distinct
-derivatives. Verify `|aᵀH − β| ≤ 1e−12 (‖a‖₂ ‖H‖₂ + |β|)` for each
-constrained result, with exact equality when the scale is zero.
+derivatives. For each computed constrained tangent verify finite `λ',H`,
+exact H=0 on strictly inactive coordinates, H≥0 on tied coordinates, and
+`|aᵀH − β| ≤ 1e−12 (‖a‖₂ ‖H‖₂ + |β|)` using its signed path's β. Independently
+evaluate the infinity-norm residual of the three-case formula for H above,
+with limit `1e−12 max(‖v‖∞, |λ'| ‖a‖∞, ‖H‖∞)` using the signed v. Both
+residual checks require exact equality when their scale is zero.
 
 For both the saved reference (Y,F) and predicted (Yhat,H), compute
 `B = aᵀY`, `Q = ZᵀY`, `Ye = Q/B`,
@@ -187,30 +196,41 @@ Require independent exact-source review and passing required CI on a future
 implementation. Verify the actual loader and map paths with public controls for
 row or species permutation, sealed-role refusal, validation mutation leaving
 training fit inputs/scales unchanged, all-zero F, finite negatives in an affine
-arm, multiple projection ties, strict inactivity, entry and exit at a boundary,
-moving B0, inadmissible inventory, and a deliberately omitted β that must fail.
+arm, multiple projection ties, one-ULP perturbations on both sides of a tie,
+strict inactivity, entry and exit at a boundary, moving B0, inadmissible
+inventory, a deliberately omitted β and a mass-preserving wrong H. The two
+wrong-tangent controls must fail the applicable residual checks. Include the
+exact-half weighted-median fixture and reject a changed published PCA32
+neighbor count in the pre-fit reconciliation.
 Check closed-form and independent projection/KKT oracles. Compare directional
 derivatives at both signs for public smooth and kink fixtures against one-sided
 differences to scaled error ≤1e−7 on two consecutive decade steps, using a
 known local segment and a stable scaled tangent. Include a case where a centered
 difference fails the forward oracle. For private B/D rows require the KKT and
-directional checks on every row, audit both one-sided secants on all exact ties
-and the closest-to-breakpoint non-tie row per split and constrained arm
-(ascending membership index for ties). Choose the secant step within the local
-piecewise-affine segment, using the first positive breakpoint along the relevant
-direction and at most one quarter of its distance. Use a dimensionless
-parameter on the tangent scaled by `max(‖v‖₂, |β|/‖a‖₂)`; exact zero requires
-no secant. If necessary use higher precision to resolve the step and subtraction.
+directional checks on every row. Audit both one-sided secants on every row
+with an exact tie and one non-tie row per split and constrained arm where
+available. Select the latter by the smallest `min_i |q_i|/a_i` with
+ascending membership index breaking equal distances. For each sign σ, use
+the path in `(y0,B0)` with direction `σ(v,β)/d`, where
+`d = max(‖v‖₂, |β|/‖a‖₂)`; exact zero requires H=0 and skips the secant.
+Take steps h and h/10 with `h = min(1e−4, b/4, c/4)`, where b is the first
+strictly positive signed-slack zero along the outgoing affine branch for an
+initially nonzero slack, and c is the first positive step at B0=0. Use infinity
+when no such event exists. At both steps the forward quotient along the
+signed path must match `Hσ/d` in L2 error within
+`1e−7 max(1, ‖Hσ/d‖₂)`, where Hσ is the forward derivative along σF.
+Use higher precision if needed to resolve the step, signs or subtraction.
 A mandatory check that cannot be resolved makes the run inconclusive.
 Public controls also cover changed retained F, H, basis and receipt fields,
 and prove the fresh-process path makes zero fit calls.
 
 ## Separate measurements and frozen validation screens
 
-Report all four arms on each split, with full attempted-case accounting and the
+Report per-split measures for all four arms, with full attempted-case accounting and the
 [D-049 definitions](../rate_directions/PROTOCOL.md#measurements-and-fixed-development-screens)
 for shared metrics. Before fitting, reconcile A against the D-049 PCA32
-snapshot, physical, rate and original neighbor aggregates on both splits.
+snapshot, physical and rate aggregates on both splits, and against the single
+published neighbor aggregate with validation queries and training references.
 Match integer counts and undefined categories exactly, and comparable
 floating reductions within relative 1e−10 and absolute 1e−15 in their
 reported units. Benchmark mismatch stops the campaign. Report thresholds below
@@ -249,7 +269,8 @@ accuracy tolerances.
    signed bias, RMS and p99 absolute error, including the same marginals
    and zero-reference cases. Require D's equal-group RMS errors for Qdot
    and Yedot each ≤1.10 times B, with exact zero required if B's error is zero.
-4. **Near neighbors.** Reuse the D-049 cross-group/history search, fixed
+4. **Near neighbors.** Query validation against training references only.
+   Reuse the D-049 cross-group/history search, fixed
    condition windows, training-only latent standard deviations, tie rule,
    distance cutoff and native F versus latent u disagreement for both basis
    maps. Use the same 32-axis pairs for A/B and for C/D, so a decoder cannot

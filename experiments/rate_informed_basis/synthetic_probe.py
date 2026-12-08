@@ -1,26 +1,36 @@
 """Public deterministic math fixtures for the proposed rank-32 comparison."""
 
-from itertools import combinations
+from fractions import Fraction
+from itertools import accumulate, combinations
 
 import numpy as np
 from scipy.linalg import svd
 
 
 def fit_blocks(centered, rates, groups, histories):
-    weights = np.empty(len(rates))
+    exact_weights = [Fraction(0)] * len(rates)
     group_ids = np.unique(groups)
     for group in group_ids:
         in_group = groups == group
         group_histories = np.unique(histories[in_group])
         for history in group_histories:
             rows = in_group & (histories == history)
-            weights[rows] = 1 / (len(group_ids) * len(group_histories) * rows.sum())
+            indices = np.flatnonzero(rows)
+            weight = Fraction(1, len(group_ids) * len(group_histories) * len(indices))
+            for index in indices:
+                exact_weights[index] = weight
 
     norms = np.linalg.norm(rates, axis=1)
     order = np.argsort(norms, kind="stable")
     positive = order[norms[order] > 0]
-    cumulative = np.cumsum(weights[positive])
-    scale = norms[positive[np.searchsorted(cumulative, cumulative[-1] / 2)]]
+    positive_weights = [exact_weights[index] for index in positive]
+    total = sum(positive_weights)
+    scale = next(
+        norms[index]
+        for index, partial in zip(positive, accumulate(positive_weights), strict=True)
+        if 2 * partial >= total
+    )
+    weights = np.array(exact_weights, dtype=float)
     scaled_rates = rates / np.maximum(scale, norms)[:, None]
     state_block = centered / np.sqrt(2 * np.sum(centered**2))
     weighted_rates = np.sqrt(weights)[:, None] * scaled_rates
@@ -57,9 +67,18 @@ def probe_fit():
     np.testing.assert_allclose(basis @ basis.T, np.eye(32), atol=1e-12)
     expected = np.eye(160)[[*range(31), 32]]
     np.testing.assert_allclose(basis.T @ basis, expected.T @ expected, atol=1e-12)
+    group_ids = np.repeat([0, 1], [2, 6])
+    _, _, _, _, half_tie_scale = fit_blocks(
+        np.tile([[-1.0], [1.0]], (4, 1)),
+        np.arange(1.0, 9.0)[:, None],
+        group_ids,
+        group_ids,
+    )
+    assert half_tie_scale == 2
     print(
         "Fit: both block energies 0.5; decade-spanning clipping; expected rank-32 span"
     )
+    print("Weighted median: exact half-weight fixture selects 2")
 
 
 def mass_shift(values, mass, target, free, switchable):
