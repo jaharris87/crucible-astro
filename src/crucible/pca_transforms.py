@@ -272,7 +272,7 @@ def run_arm(data, arm, output, *, reference=None, expected=None):
     return record, reports
 
 
-def preflight(source, protocol_sha256):
+def preflight(source, protocol_sha256, *, protocol=PROTOCOL):
     pca.need(sys.version_info[:3] == (3, 12, 9), "expected Python 3.12.9")
     threads = {key: os.environ.get(key) for key in pca.THREAD_VARS}
     pca.need(all(value == "1" for value in threads.values()), "BLAS thread settings")
@@ -288,7 +288,7 @@ def preflight(source, protocol_sha256):
             == pca.file_binding(Path("src/crucible") / module.name),
             "installed source differs for " + module.name,
         )
-    pca.need(pca.file_binding(PROTOCOL)["sha256"] == protocol_sha256, "protocol digest")
+    pca.need(pca.file_binding(protocol)["sha256"] == protocol_sha256, "protocol digest")
     pca.need(pca.file_binding(BASELINE)["sha256"] == BASELINE_SHA256, "baseline digest")
     return dict(
         source=source,

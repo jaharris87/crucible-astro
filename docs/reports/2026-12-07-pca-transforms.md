@@ -43,8 +43,10 @@ decoded entries below `-1e-12`. No postprocessing was applied.
 - **Mass fraction.** Training RMS in X decreased at both ranks. Validation RMS
   in X fell by 13.2% at rank 16 and rose by 13.2% at rank 32. The abundant-Y
   error increased 15.0-fold and 2.14-fold, respectively. Rank 16's largest
-  species RMS was for free neutrons, at `1.64e-2` in Y. The X objective helps
-  explain why component errors can move in different directions.
+  species RMS was for free neutrons, at `1.64e-2` in Y. In the X objective, a
+  squared native-Y error is multiplied by the isotope's mass number squared,
+  `A_i²`. An isotope gets the same factor at every abundance. Explicit weights
+  that vary with the true abundance are a separate experiment in PR #63.
 - **Offset log.** Trace RMS fell by about 180,000-fold at rank 16 and 89,000-fold
   at rank 32 relative to native-Y PCA. Abundant-Y RMS grew by about 73-fold and
   219-fold. Both ranks still had at least one negative component in every
