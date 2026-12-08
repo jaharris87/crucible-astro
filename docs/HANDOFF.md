@@ -1,13 +1,12 @@
 # CRUCIBLE handoff
 
-**Phase 3C zero-fit diagnostic, 2026-12-07.** [Issue #64](https://github.com/jaharris87/crucible-astro/issues/64)
-tracks the accepted [D-049 protocol](../experiments/rate_directions/PROTOCOL.md) and
-[PR #65](https://github.com/jaharris87/crucible-astro/pull/65). The [maintainer approval](https://github.com/jaharris87/crucible-astro/issues/64#issuecomment-7504951979)
-authorizes frozen PCA16 and AE16 at matched dimension with PCA32 as the development
-reference. One primary and one same-host recomputation may use the exact 3A train and
-validation states and their paired D-019 rates after exact-source review and passing
-checks. The issue and PR track run receipts and human interpretation. D-043 keeps 2D
-paused and the final test stays sealed.
+**Phase 3C zero-fit diagnostic reproduced, 2026-12-07.** [Issue #64](https://github.com/jaharris87/crucible-astro/issues/64)
+tracks [D-049](DECISIONS.md#decision-d-049--frozen-rate-direction-diagnostic) and
+[PR #65](https://github.com/jaharris87/crucible-astro/pull/65). The [report](reports/2026-12-07-phase3c-rate-directions.md)
+records one primary, one exact fresh-process recomputation and zero fits. Neither
+PCA16 nor AE16 advances under the frozen physical, rate and neighbor screens. PCA32
+remains the development reference. Human interpretation, concrete merge and merged
+verification remain. The final test stays sealed and 2D stays paused under D-043.
 
 **PCA transform follow-up, 2026-12-07.** [Issue #62](https://github.com/jaharris87/crucible-astro/issues/62)
 governs [D-047](DECISIONS.md#decision-d-047-three-pca-abundance-transforms) and

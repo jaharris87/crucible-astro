@@ -3,8 +3,10 @@
 The [approval receipt](https://github.com/jaharris87/crucible-astro/issues/64#issuecomment-7504951979)
 accepts the exact [protocol](PROTOCOL.md). [Issue #64](https://github.com/jaharris87/crucible-astro/issues/64)
 and [PR #65](https://github.com/jaharris87/crucible-astro/pull/65) track the
-implementation, attempt inventory and human decision. Check both receipts before
-using an attempt role.
+implementation, attempt inventory and human decision. Both private roles completed
+and are spent. The [report](../../docs/reports/2026-12-07-phase3c-rate-directions.md)
+explains the [reproduced aggregates](results.json) and decision. The private commands
+record the procedure for audit.
 
 ## Public controls
 
