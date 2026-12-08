@@ -1,12 +1,21 @@
 # CRUCIBLE progress
 
+**PCA transform follow-up, 2026-12-07.** [Issue #62](https://github.com/jaharris87/crucible-astro/issues/62)
+and [PR #63](https://github.com/jaharris87/crucible-astro/pull/63) track
+[D-047](DECISIONS.md#decision-d-047-three-pca-abundance-transforms). Three fits
+and the fresh-process reload completed. The [report](reports/2026-12-07-pca-transforms.md)
+compares mass-fraction and log-space PCA with the frozen native-Y reference.
+Native-Y rank 32 remains the recommended development reference for abundant
+isotopes. Human interpretation, merge and merged-result verification remain.
+
 **Composition follow-up, 2026-12-04.** [Issue #60](https://github.com/jaharris87/crucible-astro/issues/60)
 tracks the [paired reconstruction protocol](../experiments/composition_reconstruction/PROTOCOL.md)
 accepted under [D-046](DECISIONS.md#decision-d-046-controlled-composition-reconstruction-campaign).
 The campaign stopped with [partial evidence](reports/2026-12-04-composition-reconstruction.md).
 Five fits and their reloads passed. The incomplete second seed and clean-refit
 roles leave all prespecified screens inconclusive. [PR #61](https://github.com/jaharris87/crucible-astro/pull/61)
-tracks exact-result review and human disposition. The [survey](https://github.com/jaharris87/crucible-astro/pull/59#issuecomment-7413920127)
+merged and [#60 closed](https://github.com/jaharris87/crucible-astro/issues/60#issuecomment-7502956113).
+The [survey](https://github.com/jaharris87/crucible-astro/pull/59#issuecomment-7413920127)
 is integrated. The 3B status below is the pre-merge record for [PR #57](https://github.com/jaharris87/crucible-astro/pull/57),
 whose separate closeout is tracked in #56.
 

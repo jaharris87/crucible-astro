@@ -1,5 +1,14 @@
 # CRUCIBLE handoff
 
+**PCA transform follow-up, 2026-12-07.** [Issue #62](https://github.com/jaharris87/crucible-astro/issues/62)
+governs the [D-047 comparison](DECISIONS.md#decision-d-047-three-pca-abundance-transforms).
+All three fits completed and the fresh-process reload used zero fits with exact
+fingerprint agreement. The [report](reports/2026-12-07-pca-transforms.md) retains
+the trace/bulk tradeoff, the narrower mass-fraction result, and measured cost.
+[PR #63](https://github.com/jaharris87/crucible-astro/pull/63) tracks exact-result
+review, human interpretation and merge, and post-merge verification. No new
+fit remains authorized. Final test stays sealed and 2D stays paused.
+
 **Composition follow-up, 2026-12-04.** [Issue #60](https://github.com/jaharris87/crucible-astro/issues/60)
 governs the [paired snapshot comparison](../experiments/composition_reconstruction/PROTOCOL.md)
 from the [integrated survey](https://github.com/jaharris87/crucible-astro/pull/59#issuecomment-7413920127).
@@ -7,8 +16,8 @@ D-046's bounded campaign stopped after an interrupted B2 fit and a pre-fit
 replacement failure. The [partial report](reports/2026-12-04-composition-reconstruction.md)
 records five completed fits and reloads, six counted starts and three
 inconclusive two-seed screens. [PR #61](https://github.com/jaharris87/crucible-astro/pull/61)
-tracks exact-result review and the reserved human interpretation and merge.
-After a human merge, verify integration and record the closeout in #60.
+merged at `f8ac9ea110022ce78c85e0d33f302fc5f02d1e25` and
+[#60 closed after merged verification](https://github.com/jaharris87/crucible-astro/issues/60#issuecomment-7502956113).
 [PR #57](https://github.com/jaharris87/crucible-astro/pull/57)
 has merged since the 3B record below. Its closeout remains in #56.
 

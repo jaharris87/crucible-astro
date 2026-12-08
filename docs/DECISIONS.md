@@ -762,6 +762,25 @@ scientific choices. The cap is ten fit starts, including failures. Final test
 stays sealed and 2D paused. Scientific interpretation and merge require later
 human decisions.
 
+### Decision D-047: Three PCA abundance transforms
+
+**Accepted 2026-12-07.** The maintainer selected **“Approve bounded run
+(Recommended)”** in the Codex decision interface. [Acceptance receipt](https://github.com/jaharris87/crucible-astro/issues/62#issuecomment-7504149294)
+
+The decision binds the [exact protocol](https://github.com/jaharris87/crucible-astro/blob/ea32ed9a82a06918cb1667ad5ae608af107766a2/experiments/pca_transforms/PROTOCOL.md)
+with SHA-256 `73bf3eaec51fafb3563dfe63d4e36dde77d88599b70779e49d85c1084f7aba37`,
+the exact 3A train and validation memberships (17,659 and 3,220 snapshots),
+and a representation-only exception while 2D/2E remain incomplete. It permits
+one training-only PCA fit per named transform (mass fraction, offset log, and
+floor log), ranks 16 and 32 from each, and one same-host fresh-process reload
+with zero additional fits. The maximum is three fit starts including failures,
+with no retry allowance. The alternatives were a specified revision or deferral.
+[Independent review and focused verification](https://github.com/jaharris87/crucible-astro/pull/63#issuecomment-7504129540)
+and [required fast-checks](https://github.com/jaharris87/crucible-astro/actions/runs/47974749847/job/147169277461)
+passed before execution. Final test stays sealed and 2D paused. The decision
+grants no new producer calls, AE fits, dynamics, release or merge. Interpretation
+and merge are separate human decisions. [Issue #62](https://github.com/jaharris87/crucible-astro/issues/62)
+
 ## Scientific decisions and current evidence gates
 
 The paragraph below preserves the initial ingestion decision; D-025 above is the
