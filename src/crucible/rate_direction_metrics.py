@@ -1,5 +1,9 @@
 """D-049 native rate and conditioned neighbor reductions."""
 
+from fractions import Fraction
+from math import fsum
+from statistics import mean
+
 import numpy as np
 
 from crucible.rate_directions import require
@@ -40,9 +44,12 @@ def _angle(left, right):
     )
 
 
-def _mean(values):
-    peak, scaled = _scaled(values)
-    return peak * scaled.mean(axis=-1)
+def _signed_mean(values):
+    try:
+        return fsum(values) / len(values)
+    except OverflowError:
+        # The sum can overflow even though the mean is always representable.
+        return mean(values.tolist())
 
 
 def _rms(values):
@@ -53,7 +60,8 @@ def _rms(values):
 def _nonnegative_mean(values):
     if np.isposinf(values).any():
         return np.inf
-    return float(_mean(np.asarray(values)))
+    peak, scaled = _scaled(np.asarray(values))
+    return float(peak * scaled.mean())
 
 
 def distribution(values):
@@ -73,10 +81,13 @@ def distribution(values):
         lo, hi = int(np.floor(index)), int(np.ceil(index))
         if hi >= len(finite):
             quantiles[name] = None
+        elif lo == hi or values[lo] == values[hi]:
+            quantiles[name] = float(values[lo])
         else:
-            # Convex weights avoid overflow when the endpoints have opposite signs.
-            w = index - lo
-            quantiles[name] = float((1 - w) * values[lo] + w * values[hi])
+            # Round once so interpolation preserves subnormal values and cannot
+            # overflow when finite endpoints have opposite signs.
+            left, right = Fraction(float(values[lo])), Fraction(float(values[hi]))
+            quantiles[name] = float(left + Fraction(index - lo) * (right - left))
     return dict(
         count=len(values),
         status="UNBOUNDED" if overflow else "OK",
@@ -118,8 +129,8 @@ def rate_measurements(rate, h):
     cosine = np.full(len(rate), np.nan)
     rel[nonzero] = norm_ratio(residual[nonzero], rate[nonzero])
     gain[nonzero] = norm_ratio(h[nonzero], rate[nonzero])
-    cosine[nonzero] = 0
     cosine[both] = _angle(h[both], rate[both])
+    gate_cosine = np.where(nonzero & ~h_nonzero, 0.0, cosine)
     return dict(
         residual=residual,
         nonzero=nonzero,
@@ -127,6 +138,7 @@ def rate_measurements(rate, h):
         L=rel,
         gain=gain,
         cosine=cosine,
+        gate_cosine=gate_cosine,
     )
 
 
@@ -140,7 +152,8 @@ def _native_rms(values, mask, weights=None):
 
 def _rate_population(mask, metrics, values):
     nz = mask & metrics["nonzero"]
-    cosine = metrics["cosine"][nz]
+    cosine = metrics["cosine"][nz & metrics["h_nonzero"]]
+    gate_cosine = metrics["gate_cosine"][nz]
     return dict(
         rows=int(mask.sum()),
         native_rms=_native_rms(values, mask) if mask.any() else None,
@@ -148,10 +161,12 @@ def _rate_population(mask, metrics, values):
         directional_eligible=int(nz.sum()),
         zero_F=int((mask & ~metrics["nonzero"]).sum()),
         complete_loss=int((nz & ~metrics["h_nonzero"]).sum()),
-        cosine_ge_0_8=int((cosine >= 0.8).sum()),
+        cosine_defined_rows=len(cosine),
+        cosine_ge_0_8=int((gate_cosine >= 0.8).sum()),
         L=distribution(metrics["L"][nz]),
         gain=distribution(metrics["gain"][nz]),
         cosine=distribution(cosine),
+        gate_cosine=distribution(gate_cosine),
         mean_L=_relative_mean(metrics["L"][nz]),
         status="OK" if mask.any() else "EMPTY_POPULATION",
     )
@@ -181,7 +196,7 @@ def rate_report(data, h, metrics, *, pca):
     values = peaks, np.mean(scaled * scaled, axis=1)
     all_rows = np.ones(len(f), dtype=bool)
     pooled = _rate_population(all_rows, metrics, values)
-    pooled["bias"] = float(_mean(error.ravel()))
+    pooled["bias"] = _signed_mean(error.ravel())
     pooled["maximum"] = float(peaks.max())
     if pca:
         nz = metrics["nonzero"]
@@ -239,7 +254,7 @@ def rate_report(data, h, metrics, *, pca):
             data["metadata"]["ordered_species"],
             _rms(f.T),
             _rms(error.T),
-            _mean(error.T),
+            map(_signed_mean, error.T),
             abs(error).max(axis=0),
             (((f < 0) & (h > 0)) | ((f > 0) & (h < 0))).sum(axis=0),
             ((f == 0) & (h != 0)).sum(axis=0),

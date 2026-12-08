@@ -342,7 +342,11 @@ def _screens(maps):
 def _save_arrays(path, arrays):
     with path.open("xb") as stream:
         np.savez(stream, **arrays)
-    return {key: pca.array_hash(array) for key, array in arrays.items()}
+    expected = {key: pca.array_hash(array) for key, array in arrays.items()}
+    with np.load(path, allow_pickle=False) as archive:
+        saved = {key: pca.array_hash(archive[key]) for key in archive.files}
+    require(saved == expected, "saved numerical arrays differ from evaluated arrays")
+    return saved
 
 
 def _evaluate(data, basis, model, fitted, pca_public, ae_public, output):
@@ -580,8 +584,9 @@ def run(args):
                 for role, d in data.items()
             },
         )
+        original_arrays = {}
         for role, d in data.items():
-            _save_arrays(
+            original_arrays[role] = _save_arrays(
                 output / f"{role}-original.npz",
                 {k: d[k] for k in ("Y", "fresh_rhs", *CONDITIONS)},
             )
@@ -621,16 +626,14 @@ def run(args):
             published_3B=AE_RESULTS_SHA256,
         )
         pca.write_json(output / "aggregates.json", report)
-        pca.write_json(output / "deterministic.json", arrays)
+        pca.write_json(
+            output / "deterministic.json", dict(original=original_arrays, maps=arrays)
+        )
         files = _retained_files(output)
         stage = "same-host exact reproduction"
         if args.role == "recompute":
             nondeterministic = {"environment.json", "attempt.json"}
-            fields = {
-                name
-                for name in files
-                if name.endswith(".json") and name not in nondeterministic
-            }
+            fields = files.keys() - nondeterministic
             require(
                 files.keys() == receipt["files"].keys()
                 and all(files[k] == receipt["files"][k] for k in fields),

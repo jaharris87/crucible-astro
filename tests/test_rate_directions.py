@@ -1,8 +1,11 @@
 """Public controls exercise the same derivative and measurement paths as D-049."""
 
 import copy
+import json
+import math
 import runpy
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -179,7 +182,8 @@ def test_scaled_rate_metrics_keep_subnormals_and_classify_overflow():
     got = metrics.rate_measurements(f, h)
     np.testing.assert_allclose(got["L"][[0, 3]], [1 / np.sqrt(2), 1.0])
     assert np.isposinf(got["L"][1]) and np.isnan(got["L"][2])
-    assert got["cosine"][3] == 0
+    assert np.isnan(got["cosine"][3])
+    assert got["gate_cosine"][3] == 0
     assert got["cosine"][0] == pytest.approx(1 / np.sqrt(2))
     dist = metrics.distribution(got["L"][got["nonzero"]])
     assert dist["status"] == "UNBOUNDED" and dist["quantiles"]["p90"] is None
@@ -357,7 +361,7 @@ def test_role_validation_detects_permuted_columns_and_record_joins(monkeypatch):
         campaign.verify_inputs(permuted, published)
 
 
-def test_public_end_to_end_measurements_reconcile_and_repeat(tmp_path):
+def _synthetic_case():
     data = _synthetic_data()
     basis = basis_at(np.zeros(160))
     _, _, model, fitted = ae_fixture()
@@ -380,11 +384,16 @@ def test_public_end_to_end_measurements_reconcile_and_repeat(tmp_path):
         ae_public["results"][role] = {
             "raw": pca.reconstruction_metrics(d, original, *envelope)
         }
+    return data, basis, model, fitted, pca_public, ae_public
+
+
+def test_public_end_to_end_measurements_reconcile_and_repeat(tmp_path):
+    args = _synthetic_case()
+    ae_public = args[-1]
     first = tmp_path / "first"
     second = tmp_path / "second"
     first.mkdir()
     second.mkdir()
-    args = data, basis, model, fitted, pca_public, ae_public
     primary = campaign._evaluate(*args, first)
     recompute = campaign._evaluate(*args, second)
     assert primary == recompute
@@ -403,9 +412,6 @@ def test_public_end_to_end_measurements_reconcile_and_repeat(tmp_path):
 
 
 def test_failed_primary_cannot_be_restarted_or_recomputed(tmp_path, monkeypatch):
-    import json
-    from types import SimpleNamespace
-
     def fail(source, base):
         raise ValueError("synthetic environment failure")
 
@@ -425,3 +431,119 @@ def test_failed_primary_cannot_be_restarted_or_recomputed(tmp_path, monkeypatch)
     with pytest.raises(FileNotFoundError):
         campaign.run(args)
     assert not (root / "recompute").exists()
+
+
+def test_binary64_tails_and_signed_bias_extremes():
+    tiny = np.nextafter(0.0, 1.0)
+    repeated = metrics.distribution(np.array([tiny, tiny]))["quantiles"]
+    assert repeated["p50"] == repeated["p90"] == tiny
+    mixed = metrics.distribution(np.array([tiny, 2 * tiny]))["quantiles"]
+    assert mixed["p50"] == 2 * tiny
+    assert metrics._signed_mean(np.array([1e308, 1e-16, -1e308])) == 1e-16 / 3
+    assert metrics._signed_mean(np.array([1e308, 1e308])) == 1e308
+    f = np.array([[1.0], [tiny], [1.0]])
+    h = np.array([[1e308], [1e-16], [-1e308]])
+    data = dict(
+        fresh_rhs=f,
+        particle0=np.array([1, 1, 2]),
+        group=np.array([3, 3, 3]),
+        T9=np.ones(3),
+        rho=np.ones(3),
+        metadata={"ordered_species": [{"id": "synthetic"}]},
+    )
+    report, _ = metrics.rate_report(data, h, metrics.rate_measurements(f, h), pca=False)
+    assert report["pooled"]["bias"] == report["species"][0]["bias"] == 1e-16 / 3
+
+
+def test_runner_ae_preserves_smooth_derivative_at_rounded_tanh_saturation():
+    model = ae.Autoencoder().eval()
+    y = np.zeros((1, 160))
+    f = np.zeros_like(y)
+    f[0, 0] = ae.EPSILON
+    fitted = {"mean": np.zeros(160), "std": np.ones(160), "scale": np.ones(160)}
+    with torch.no_grad():
+        for layer in model.layers:
+            layer.weight.zero_()
+            layer.bias.zero_()
+            layer.weight[0, 0] = 1
+        model.layers[0].bias[0] = 20
+        model.layers[5].weight[0, 0] = 3e17
+        model.layers[5].bias[0] = -model(torch.from_numpy(y))[0, 0]
+    assert torch.tanh(torch.tensor(20.0, dtype=torch.float64)).item() == 1
+    a1 = math.tanh(20)
+    a3 = math.tanh(a1)
+    a4 = math.tanh(a3)
+    u = 1 / math.cosh(20) ** 2 / math.cosh(a1) ** 2
+    actual = runner.ae_direction(y, f, model, fitted)
+    assert actual.Yhat[0, 0] == 0
+    np.testing.assert_allclose(actual.u[0, 0], u, rtol=1e-13)
+    h = ae.EPSILON * 3e17 * u / math.cosh(a3) ** 2 / math.cosh(a4) ** 2
+    np.testing.assert_allclose(actual.H[0, 0], h, rtol=1e-13)
+    measured = metrics.rate_measurements(f, actual.H)
+    assert measured["L"][0] < 0.5 and measured["cosine"][0] == 1
+
+
+@pytest.mark.parametrize("changed", [False, True])
+def test_recomputation_checks_persisted_rate_arrays(tmp_path, monkeypatch, changed):
+    data, basis, model, fitted, pca_public, ae_public = _synthetic_case()
+    basis["n_train"] = np.array(len(data["train"]["Y"]))
+    pca_public["inputs"] = {}
+    ae_public.update(input_contract={}, fit={"best_epoch": 292})
+    published = {
+        campaign.PCA_RESULTS_SHA256: pca_public,
+        campaign.AE_RESULTS_SHA256: ae_public,
+    }
+    monkeypatch.setattr(campaign, "_environment", lambda *_: {"host": "public"})
+    monkeypatch.setattr(
+        campaign,
+        "_checked_bytes",
+        lambda path, digest: pca.json_bytes(published[digest]),
+    )
+    monkeypatch.setattr(campaign, "load_role", lambda role, access: data[role])
+    monkeypatch.setattr(campaign, "verify_inputs", lambda *_: ({}, {}))
+    monkeypatch.setattr(
+        campaign,
+        "_load_frozen",
+        lambda path, bindings, *_: (
+            basis if bindings is campaign.PCA_FILES else (model, fitted)
+        ),
+    )
+    root = tmp_path / "campaign"
+    args = SimpleNamespace(
+        campaign=root,
+        role="primary",
+        source="synthetic",
+        base="synthetic",
+        access=None,
+        pca=None,
+        ae=None,
+    )
+    campaign.run(args)
+    real_save = campaign._save_arrays
+
+    def corrupt_after_save(path, arrays):
+        verified = real_save(path, arrays)
+        if changed and path.name == "train-original.npz":
+            np.savez(
+                path, **{**arrays, "fresh_rhs": np.zeros_like(arrays["fresh_rhs"])}
+            )
+        return verified
+
+    monkeypatch.setattr(campaign, "_save_arrays", corrupt_after_save)
+    with monkeypatch.context() as measured:
+        measured.setattr(campaign.os, "getpid", lambda: -1)
+        args.role = "recompute"
+        if changed:
+            with pytest.raises(
+                ValueError, match="deterministic reports or array fingerprints differ"
+            ):
+                campaign.run(args)
+        else:
+            campaign.run(args)
+    if changed:
+        failure = json.loads((root / "recompute" / "failure.json").read_text())
+        assert failure["stage"] == "same-host exact reproduction"
+        assert not (root / "recompute" / "result.json").exists()
+    else:
+        result = json.loads((root / "recompute" / "result.json").read_text())
+        assert result["status"] == "PASS"

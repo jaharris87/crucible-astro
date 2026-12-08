@@ -49,8 +49,12 @@ def _network_direction(layers, point, direction, name):
             f"nonfinite {name} affine JVP {index}",
         )
         if index < len(layers) - 1:
+            # sech(a)^2 is the derivative of tanh(a). Splitting its two
+            # factors also avoids underflowing the slope before multiplying u.
+            decay = torch.exp(-point.abs())
+            sech = 2 * decay / (1 + decay.square())
+            direction = (direction * sech) * sech
             point = torch.tanh(point)
-            direction = direction * (1 - point.square())
             require(
                 torch.isfinite(direction).all().item(), f"nonfinite {name} tanh JVP"
             )
