@@ -2,11 +2,13 @@
 
 **PCA transform follow-up, 2026-12-07.** [Issue #62](https://github.com/jaharris87/crucible-astro/issues/62)
 and [PR #63](https://github.com/jaharris87/crucible-astro/pull/63) track
-[D-047](DECISIONS.md#decision-d-047-three-pca-abundance-transforms). Three fits
-and the fresh-process reload completed. The [report](reports/2026-12-07-pca-transforms.md)
-compares mass-fraction and log-space PCA with the frozen native-Y reference.
-Native-Y rank 32 remains the recommended development reference for abundant
-isotopes. Human interpretation, merge and merged-result verification remain.
+[D-047](DECISIONS.md#decision-d-047-three-pca-abundance-transforms) and
+[D-048](DECISIONS.md#decision-d-048-abundance-weighted-offset-log-extension).
+All five planned fits completed and both fresh-process reloads matched without
+fitting. The [transforms](reports/2026-12-07-pca-transforms.md) and
+[weighted fit](reports/2026-12-07-abundance-weighted-log-reconstruction.md)
+show the bulk/trace tradeoff. Native-Y rank 32 remains the recommended bulk
+development reference. Human interpretation, merge and merged verification remain.
 
 **Composition follow-up, 2026-12-04.** [Issue #60](https://github.com/jaharris87/crucible-astro/issues/60)
 tracks the [paired reconstruction protocol](../experiments/composition_reconstruction/PROTOCOL.md)

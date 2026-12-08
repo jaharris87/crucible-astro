@@ -1,10 +1,13 @@
 # CRUCIBLE handoff
 
 **PCA transform follow-up, 2026-12-07.** [Issue #62](https://github.com/jaharris87/crucible-astro/issues/62)
-governs the [D-047 comparison](DECISIONS.md#decision-d-047-three-pca-abundance-transforms).
-All three fits completed and the fresh-process reload used zero fits with exact
-fingerprint agreement. The [report](reports/2026-12-07-pca-transforms.md) retains
-the trace/bulk tradeoff, the narrower mass-fraction result, and measured cost.
+governs [D-047](DECISIONS.md#decision-d-047-three-pca-abundance-transforms) and
+[D-048](DECISIONS.md#decision-d-048-abundance-weighted-offset-log-extension).
+The [three-transform comparison](reports/2026-12-07-pca-transforms.md) and the
+[abundance-weighted extension](reports/2026-12-07-abundance-weighted-log-reconstruction.md)
+completed with three and two fits respectively. Each fresh-process reload used
+zero fits and matched all fingerprints. Weighting improved the offset-log
+bulk result, while rank-32 native-Y PCA retained lower bulk errors.
 [PR #63](https://github.com/jaharris87/crucible-astro/pull/63) tracks exact-result
 review, human interpretation and merge, and post-merge verification. No new
 fit remains authorized. Final test stays sealed and 2D stays paused.
