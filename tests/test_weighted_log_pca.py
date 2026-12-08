@@ -86,3 +86,48 @@ def test_rank_storage_reload_and_distinct_validation(monkeypatch, tmp_path):
         weighted.save_or_reload_rank(
             train, w[:16], ordinary["components"], rank, reload, (record, primary)
         )
+
+
+def test_public_receipt_keeps_only_scalar_optimization_summary():
+    private = dict(
+        status="PASS",
+        mode="primary",
+        environment={},
+        fit_starts=1,
+        seconds_loading=0.01,
+        seconds_mapping=0.01,
+        seconds_total=0.1,
+        peak_rss_bytes=1024,
+        ranks={
+            "16": dict(
+                basis_file={},
+                basis_array="digest",
+                basis_seconds=0.1,
+                verified={},
+                seconds={},
+                trace=dict(
+                    objective=[3.0, 2.5, 1.5], final_projection=1.4, status="SWEEP_CAP"
+                ),
+                local_input="private fixture path",
+            )
+        },
+    )
+    summary = weighted.public_receipt(private)["ranks"]["16"]
+    assert set(summary) == {
+        "basis_file",
+        "basis_array",
+        "basis_seconds",
+        "verified",
+        "seconds",
+        "optimization",
+    }
+    trace = private["ranks"]["16"]["trace"]
+    assert trace["objective"] == [3.0, 2.5, 1.5]
+    assert summary["optimization"] == dict(
+        initial_weighted_mse=3.0,
+        terminal_weighted_mse=1.5,
+        projected_weighted_mse=1.4,
+        sweeps=2,
+        status="SWEEP_CAP",
+        trace_sha256=pca.digest(pca.json_bytes(trace)),
+    )

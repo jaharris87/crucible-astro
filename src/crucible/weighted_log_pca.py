@@ -220,6 +220,47 @@ def save_or_reload_rank(centered, weights, initial, rank, output, original):
     )
 
 
+def public_receipt(receipt):
+    """Keep internal convergence traces out of the publication artifact."""
+    public = {
+        name: receipt[name]
+        for name in (
+            "status",
+            "mode",
+            "environment",
+            "fit_starts",
+            "seconds_loading",
+            "seconds_mapping",
+            "seconds_total",
+            "peak_rss_bytes",
+        )
+    }
+    public["ranks"] = {}
+    for rank, record in receipt["ranks"].items():
+        trace = record["trace"]
+        objectives = trace["objective"]
+        scalar_summary = dict(
+            initial_weighted_mse=objectives[0],
+            terminal_weighted_mse=objectives[-1],
+            projected_weighted_mse=trace["final_projection"],
+            sweeps=len(objectives) - 1,
+            status=trace["status"],
+            trace_sha256=pca.digest(pca.json_bytes(trace)),
+        )
+        public["ranks"][rank] = {
+            name: record[name]
+            for name in (
+                "basis_file",
+                "basis_array",
+                "basis_seconds",
+                "verified",
+                "seconds",
+            )
+        }
+        public["ranks"][rank]["optimization"] = scalar_summary
+    return public
+
+
 def run(args):
     environment = frozen.preflight(args.source, args.protocol_sha256, protocol=PROTOCOL)
     pca.need(
@@ -310,7 +351,11 @@ def run(args):
         if prior is not None:
             pca.write_json(
                 output / "public-summary.json",
-                dict(primary=prior, reload=receipt, aggregates=public),
+                dict(
+                    primary=public_receipt(prior),
+                    reload=public_receipt(receipt),
+                    aggregates=public,
+                ),
             )
         pca.write_json(output / "receipt.json", receipt)
     except BaseException as error:
