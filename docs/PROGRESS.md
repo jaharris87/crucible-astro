@@ -1,5 +1,14 @@
 # CRUCIBLE progress
 
+**Phase 3C planning, 2026-12-07.** [Issue #64](https://github.com/jaharris87/crucible-astro/issues/64)
+governs the proposed [zero-fit rate-direction diagnostic](../experiments/rate_directions/PROTOCOL.md).
+The [#62 closeout](https://github.com/jaharris87/crucible-astro/issues/62#issuecomment-7504706678)
+records PR #63 merged at `40752f2`, identical reviewed and merged trees, and passing merged checks.
+Rank-32 native-Y PCA is the bulk development reference. The protocol compares rank-16 PCA
+and the reproduced 3B AE at matched dimension. D-049 needs human approval for this specific
+snapshot and rate use, the pointwise-only exception ahead of 2D/2E, and one bounded diagnostic.
+Rate results are unevaluated. The 2D pause and final-test seal continue.
+
 **PCA transform follow-up, 2026-12-07.** [Issue #62](https://github.com/jaharris87/crucible-astro/issues/62)
 and [PR #63](https://github.com/jaharris87/crucible-astro/pull/63) track
 [D-047](DECISIONS.md#decision-d-047-three-pca-abundance-transforms) and

@@ -798,6 +798,15 @@ The final test stays sealed and 2D stays paused. [Focused prefit verification](h
 and [required fast-checks](https://github.com/jaharris87/crucible-astro/actions/runs/47976657615/job/147175584719)
 passed before execution.
 
+### Decision D-049 proposed · frozen rate-direction diagnostic
+
+[Issue #64](https://github.com/jaharris87/crucible-astro/issues/64) requests one
+decision on the [3C protocol](../experiments/rate_directions/PROTOCOL.md),
+the exact 3A train/validation states with their D-019 rates, a pointwise-only
+dependency exception ahead of unfinished 2D/2E, and one zero-fit diagnostic
+plus its fresh-process check. Planning and public probes are authorized.
+The governing issue tracks the exact review and pending human decision.
+
 ## Scientific decisions and current evidence gates
 
 The paragraph below preserves the initial ingestion decision; D-025 above is the
