@@ -798,6 +798,21 @@ The final test stays sealed and 2D stays paused. [Focused prefit verification](h
 and [required fast-checks](https://github.com/jaharris87/crucible-astro/actions/runs/47976657615/job/147175584719)
 passed before execution.
 
+### Decision D-050: Version-independent Sol default
+
+**Maintainer direction:** [issue #66](https://github.com/jaharris87/crucible-astro/issues/66)
+requests the current generally available Sol model with High reasoning for new Sol
+assignments, while honoring explicit maintainer selections. Under D-015 the
+[canonical workflow](process/WORKFLOW.md#model-selection-and-escalation) defines
+this default. Record each assignment and review's exact model ID and reasoning
+effort; report alternatives before substituting an unavailable requested model.
+
+This succeeds only the version-specific Sol default in D-012. Its remaining
+escalation, independent-review and human-authority safeguards continue. Historical
+decisions and executed assignments retain their original model identities. This
+policy change grants no scientific execution or merge authority; its integration
+requires the maintainer's concrete merge decision.
+
 ## Scientific decisions and current evidence gates
 
 The paragraph below preserves the initial ingestion decision; D-025 above is the
