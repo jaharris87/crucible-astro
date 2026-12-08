@@ -321,6 +321,51 @@ def test_validation_only_mutation_leaves_runner_fit_inputs_unchanged(
     assert len(seen) == 2 and seen[0] == seen[1]
 
 
+@pytest.mark.parametrize("local_view", ["wide"], indirect=True)
+def test_mandatory_row_stop_retains_completed_arms_and_attempted_case(
+    public_campaign, monkeypatch
+):
+    root, data, pins = public_campaign
+    synthetic_pins(pins, monkeypatch)
+    checked = maps._tangent_residuals
+    calls = 0
+
+    def wrong_forward_tangent(values, mass, beta, signs, shift, tangent):
+        nonlocal calls
+        calls += 1
+        if calls == 3:
+            tangent = tangent.copy()
+            tangent[np.flatnonzero(signs > 0)[0]] += 1e8
+        return checked(values, mass, beta, signs, shift, tangent)
+
+    monkeypatch.setattr(maps, "_tangent_residuals", wrong_forward_tangent)
+    destination = root / "stopped-at-row"
+    with pytest.raises(ValueError, match="B/train: tangent inventory residual"):
+        campaign.run(SimpleNamespace(**arguments(pins, "primary", destination)))
+    primary = destination / "primary"
+    for role in campaign.ROLES:
+        with np.load(primary / f"A-{role}.npz", allow_pickle=False) as archive:
+            assert archive["H"].shape == data[role]["fresh_rhs"].shape
+    failure = json.loads((primary / "failure.json").read_bytes())
+    assert failure["fits"] == 1 and failure["status"] == "STOPPED"
+    assert failure["attempted_case"] == dict(
+        arm="B",
+        split="train",
+        planned_rows=len(data["train"]["Y"]),
+        membership_index=1,
+        check="projection and directional KKT",
+        attempted_rows=2,
+        completed_rows=1,
+    )
+    assert not (primary / "B-train.npz").exists()
+    assert not (primary / campaign.RECEIPT).exists()
+    with pytest.raises(ValueError, match="primary is incomplete"):
+        campaign.run(
+            SimpleNamespace(**arguments(pins, "verify", destination, "unused"))
+        )
+    assert not (destination / "verify").exists()
+
+
 if __name__ == "__main__":
     _, pins, role, destination, digest = sys.argv
     child_run(Path(pins), role, Path(destination), digest)

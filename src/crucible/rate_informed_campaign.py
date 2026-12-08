@@ -228,27 +228,44 @@ def _measure(output, data, arms, audit, basis, reconciled, bindings):
             ),
         ),
     )
-    fingerprints = {}
-    for arm, directions in arms.items():
-        fingerprints[arm] = {
-            role: d049._save_arrays(
-                output / f"{arm}-{role}.npz",
-                dict(z=d.z, Yhat=d.Yhat, u=d.u, H=d.H, **audit[arm][role]),
-            )
-            for role, d in directions.items()
-        }
     pca.write_json(output / "measurements-detail.json", detail)
     pca.write_json(output / "aggregates.json", report)
-    return fingerprints
 
 
-def _evaluate_arm(data, center, vectors, *, constrained):
-    values, audit = {}, {}
+class ArmCheckError(ValueError):
+    """Carry private attempted-case accounting into the terminal receipt."""
+
+    def __init__(self, error, case):
+        super().__init__(f"{case['arm']}/{case['split']}: {error}")
+        self.case = case
+
+
+def _evaluate_arm(output, arm, data, center, vectors, *, constrained):
+    values, audit, fingerprints = {}, {}, {}
     for role in ROLES:
-        values[role], audit[role] = maps.direction(
-            data[role], center, vectors, constrained=constrained
+        stem = f"{arm}-{role}"
+        case = dict(arm=arm, split=role, planned_rows=len(data[role]["Y"]))
+        pca.write_json(output / f"{stem}-started.json", case)
+        try:
+            direction, arrays = maps.direction(
+                data[role], center, vectors, constrained=constrained
+            )
+        except maps.RowCheckError as error:
+            raise ArmCheckError(error, {**case, **error.progress}) from error
+        except (ArithmeticError, ValueError) as error:
+            raise ArmCheckError(error, {**case, "check": "whole-split map"}) from error
+        values[role], audit[role] = direction, arrays
+        fingerprints[role] = d049._save_arrays(
+            output / f"{stem}.npz",
+            dict(
+                z=direction.z,
+                Yhat=direction.Yhat,
+                u=direction.u,
+                H=direction.H,
+                **arrays,
+            ),
         )
-    return values, audit
+    return values, audit, fingerprints
 
 
 def _reproduce(files, earlier):
@@ -301,8 +318,10 @@ def run(args):
             "PCA archive dimensions or training count",
         )
         center, pca32 = pca_basis["mean"], pca_basis["components"][:32]
-        arms, audit = {}, {}
-        arms["A"], audit["A"] = _evaluate_arm(data, center, pca32, constrained=False)
+        arms, audit, outputs = {}, {}, {}
+        arms["A"], audit["A"], outputs["A"] = _evaluate_arm(
+            output, "A", data, center, pca32, constrained=False
+        )
         reconciled = metrics.reconcile_baseline(
             data, arms["A"], published_3a, published_d049, basis=pca_basis
         )
@@ -327,9 +346,15 @@ def run(args):
 
         stage = "four-arm measurements and mandatory derivative checks"
         vectors = basis["components"]
-        arms["B"], audit["B"] = _evaluate_arm(data, center, pca32, constrained=True)
-        arms["C"], audit["C"] = _evaluate_arm(data, center, vectors, constrained=False)
-        arms["D"], audit["D"] = _evaluate_arm(data, center, vectors, constrained=True)
+        arms["B"], audit["B"], outputs["B"] = _evaluate_arm(
+            output, "B", data, center, pca32, constrained=True
+        )
+        arms["C"], audit["C"], outputs["C"] = _evaluate_arm(
+            output, "C", data, center, vectors, constrained=False
+        )
+        arms["D"], audit["D"], outputs["D"] = _evaluate_arm(
+            output, "D", data, center, vectors, constrained=True
+        )
         bindings = dict(
             source=args.source,
             base=args.base,
@@ -341,7 +366,7 @@ def run(args):
             frozen_PCA=d049.PCA_FILES,
             original_inputs=inputs,
         )
-        outputs = _measure(output, data, arms, audit, basis, reconciled, bindings)
+        _measure(output, data, arms, audit, basis, reconciled, bindings)
         pca.write_json(
             output / "deterministic.json",
             dict(original=original, basis=basis_arrays, maps=outputs),
@@ -380,6 +405,7 @@ def run(args):
                 fits=fits,
                 elapsed_seconds=time.perf_counter() - start,
                 message=str(error),
+                attempted_case=error.case if isinstance(error, ArmCheckError) else None,
                 traceback=traceback.format_exc(),
             ),
         )

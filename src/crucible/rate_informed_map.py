@@ -330,6 +330,19 @@ def _audit_secants(values, mass, inventory, slack, v, beta, signed_tangents):
     return steps, logs, errors, statuses
 
 
+class RowCheckError(ValueError):
+    """Identify the checked membership row without exposing its record key."""
+
+    def __init__(self, error, index, check, attempted, completed):
+        super().__init__(str(error))
+        self.progress = dict(
+            membership_index=index,
+            check=check,
+            attempted_rows=attempted,
+            completed_rows=completed,
+        )
+
+
 def _constrain(y0, v, mass, inventory, beta):
     rows, species = y0.shape
     require(
@@ -359,68 +372,82 @@ def _constrain(y0, v, mass, inventory, beta):
     }
     exact_mass = _fraction_vector(mass)
     nearest = None
-    for i in range(rows):
-        values = _fraction_vector(y0[i])
-        target = Fraction(float(inventory[i]))
-        shift, slack = _exact_projection(values, exact_mass, target)
-        signs = np.array([(q > 0) - (q < 0) for q in slack], dtype=np.int8)
-        log["slack_sign"][i] = signs
-        log["slack"][i] = [_binary64(q) for q in slack]
-        log["lambda"][i] = _binary64(shift)
-        y[i] = np.maximum(log["slack"][i], 0)
-        log["projection_mass_residual"][i], log["projection_kkt_residual"][i] = (
-            _projection_residuals(y0[i], mass, inventory[i], log["lambda"][i], y[i])
-        )
-
-        exact_v = _fraction_vector(v[i])
-        exact_beta = Fraction(float(beta[i]))
-        free, ties = np.flatnonzero(signs > 0), np.flatnonzero(signs == 0)
-        forward_shift, forward = _exact_tangent(
-            exact_v, exact_mass, exact_beta, free, ties
-        )
-        if len(ties):
-            minus_shift, minus = _exact_tangent(
-                tuple(-dv for dv in exact_v), exact_mass, -exact_beta, free, ties
+    attempted = completed = 0
+    try:
+        for i in range(rows):
+            attempted = i + 1
+            check = "projection and directional KKT"
+            values = _fraction_vector(y0[i])
+            target = Fraction(float(inventory[i]))
+            shift, slack = _exact_projection(values, exact_mass, target)
+            signs = np.array([(q > 0) - (q < 0) for q in slack], dtype=np.int8)
+            log["slack_sign"][i] = signs
+            log["slack"][i] = [_binary64(q) for q in slack]
+            log["lambda"][i] = _binary64(shift)
+            y[i] = np.maximum(log["slack"][i], 0)
+            log["projection_mass_residual"][i], log["projection_kkt_residual"][i] = (
+                _projection_residuals(y0[i], mass, inventory[i], log["lambda"][i], y[i])
             )
-            log["kink_mask"][i] = [a != -b for a, b in zip(forward, minus, strict=True)]
-        else:
-            minus_shift, minus = -forward_shift, tuple(-dh for dh in forward)
 
-        h[i] = [_binary64(dh) for dh in forward]
-        backward = np.array([_binary64(-dh) for dh in minus])
-        log["H_backward"][i] = backward
-        log["lambda_forward"][i] = _binary64(forward_shift)
-        log["lambda_backward"][i] = _binary64(-minus_shift)
-        log["forward_mass_residual"][i], log["forward_kkt_residual"][i] = (
-            _tangent_residuals(
-                v[i], mass, beta[i], signs, log["lambda_forward"][i], h[i]
+            exact_v = _fraction_vector(v[i])
+            exact_beta = Fraction(float(beta[i]))
+            free, ties = np.flatnonzero(signs > 0), np.flatnonzero(signs == 0)
+            forward_shift, forward = _exact_tangent(
+                exact_v, exact_mass, exact_beta, free, ties
             )
-        )
-        log["backward_mass_residual"][i], log["backward_kkt_residual"][i] = (
-            _tangent_residuals(
-                -v[i], mass, -beta[i], signs, -log["lambda_backward"][i], -backward
-            )
-        )
+            if len(ties):
+                minus_shift, minus = _exact_tangent(
+                    tuple(-dv for dv in exact_v), exact_mass, -exact_beta, free, ties
+                )
+                log["kink_mask"][i] = [
+                    a != -b for a, b in zip(forward, minus, strict=True)
+                ]
+            else:
+                minus_shift, minus = -forward_shift, tuple(-dh for dh in forward)
 
-        arguments = (
-            values,
-            exact_mass,
-            target,
-            slack,
-            exact_v,
-            exact_beta,
-            ((forward_shift, h[i]), (minus_shift, -backward)),
-        )
-        if len(ties):
+            h[i] = [_binary64(dh) for dh in forward]
+            backward = np.array([_binary64(-dh) for dh in minus])
+            log["H_backward"][i] = backward
+            log["lambda_forward"][i] = _binary64(forward_shift)
+            log["lambda_backward"][i] = _binary64(-minus_shift)
+            log["forward_mass_residual"][i], log["forward_kkt_residual"][i] = (
+                _tangent_residuals(
+                    v[i], mass, beta[i], signs, log["lambda_forward"][i], h[i]
+                )
+            )
+            log["backward_mass_residual"][i], log["backward_kkt_residual"][i] = (
+                _tangent_residuals(
+                    -v[i], mass, -beta[i], signs, -log["lambda_backward"][i], -backward
+                )
+            )
+
+            arguments = (
+                values,
+                exact_mass,
+                target,
+                slack,
+                exact_v,
+                exact_beta,
+                ((forward_shift, h[i]), (minus_shift, -backward)),
+            )
+            if len(ties):
+                check = "one-sided secants at a tie"
+                _record_secants(i, log, arguments)
+            else:
+                distance = min(
+                    abs(q) / a for q, a in zip(slack, exact_mass, strict=True)
+                )
+                if nearest is None or distance < nearest[0]:
+                    nearest = distance, i, arguments
+            completed = i + 1
+
+        if nearest is not None:
+            _, i, arguments = nearest
+            check = "one-sided secants nearest a tie"
+            completed -= 1
             _record_secants(i, log, arguments)
-        else:
-            distance = min(abs(q) / a for q, a in zip(slack, exact_mass, strict=True))
-            if nearest is None or distance < nearest[0]:
-                nearest = distance, i, arguments
-
-    if nearest is not None:
-        _, i, arguments = nearest
-        _record_secants(i, log, arguments)
+    except (ArithmeticError, ValueError) as error:
+        raise RowCheckError(error, i, check, attempted, completed) from error
     return y, h, log
 
 

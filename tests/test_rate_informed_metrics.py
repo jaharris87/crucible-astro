@@ -9,6 +9,7 @@ import pytest
 
 from crucible import pca_reconstruction as pca
 from crucible import rate_direction_metrics as d049
+from crucible import rate_informed_map as maps
 from crucible import rate_informed_metrics as metrics
 from crucible.rate_direction_campaign import _snapshot as original_snapshot
 from crucible.rate_directions import Direction
@@ -122,6 +123,47 @@ def test_prefit_reconciliation_checks_the_published_pca32_neighbor_count():
     neighbors["matched"] += 1
     with pytest.raises(ValueError, match=r"PCA32\.neighbors\.matched"):
         metrics.reconcile_baseline(data, a, pca_public, d049_public, basis=basis)
+
+
+def test_snapshot_gate_preserves_representable_rms_when_squares_underflow():
+    y = np.zeros((1, 160))
+    y[0, [0, 32, 33]] = [1 / 64, 1e-170, 2e-170]
+    za = np.ones((160, 2), dtype=int)
+    za[[0, 32, 33], 1] = [64, 33, 34]
+    data = dict(
+        Y=y,
+        fresh_rhs=np.zeros_like(y),
+        species_Z_A=za,
+        particle0=np.array([0]),
+        group=np.array([0]),
+        metadata={"ordered_species": [{"id": str(i)} for i in range(160)]},
+    )
+    axes = np.eye(160)
+    center = np.zeros(160)
+    snapshots = {}
+    for name, components in (
+        ("B", axes[[0, 32, 33, *range(1, 30)]]),
+        ("D", axes[:32]),
+    ):
+        decoded, _ = maps.direction(data, center, components, constrained=True)
+        residual = decoded.Yhat - y
+        expected = np.sqrt(np.mean((residual / 1e-170) ** 2)) * 1e-170
+        assert expected > 0
+        snapshot = snapshots[name] = metrics._snapshot(data, decoded)
+        for key in ("pooled", "equal_history", "equal_group"):
+            assert snapshot["weighted"][key]["rms"] / expected == pytest.approx(1)
+        assert any(
+            value["rms"] and value["rms"] > 0
+            for value in snapshot["abundance_bins"].values()
+        )
+
+    public_data = _data()
+    arms, audit = _arms(public_data)
+    reports, _ = metrics.evaluate(public_data, arms, audit=audit)
+    for name in ("B", "D"):
+        reports["arms"][name]["validation"]["snapshot"] = snapshots[name]
+    screen = metrics._screens(reports["arms"], reports["neighbors"]["CD"])["snapshot"]
+    assert screen == dict(passed=False, checks=dict(pooled=False, equal_group=False))
 
 
 @pytest.mark.parametrize(

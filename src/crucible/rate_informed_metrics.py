@@ -107,8 +107,29 @@ def _snapshot(data, out):
     y = data["Y"]
     error = out.Yhat - y
     require(np.isfinite(error).all(), "nonfinite native-Y reconstruction residual")
+    peak = float(abs(error).max())
+    weighted = pca.weighted_errors(
+        error / (peak or 1), data["particle0"], data["group"]
+    )
+    weighted["maximum"] = peak
+    for name in ("pooled", "equal_history", "equal_group"):
+        summary = weighted[name]
+        del summary["mse"]
+        for field in ("bias", "mae", "rms"):
+            summary[field] *= peak
+
+    def stratum(values):
+        absolute = abs(values)
+        scale = float(absolute.max(initial=0))
+        result = pca.scalar_errors(values / (scale or 1))
+        for field in ("bias", "mae", "rms"):
+            if result[field] is not None:
+                result[field] *= scale
+        result["absolute"] = pca.quantiles(absolute)
+        return result
+
     return dict(
-        weighted=pca.weighted_errors(error, data["particle0"], data["group"]),
+        weighted=weighted,
         species=[
             dict(id=species["id"], rms=float(rms))
             for species, rms in zip(
@@ -116,7 +137,7 @@ def _snapshot(data, out):
             )
         ],
         abundance_bins={
-            name: pca.scalar_errors(error[mask])
+            name: stratum(error[mask])
             for name, mask in pca.reference_abundance_masks(y)
         },
     )
