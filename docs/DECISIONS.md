@@ -798,14 +798,21 @@ The final test stays sealed and 2D stays paused. [Focused prefit verification](h
 and [required fast-checks](https://github.com/jaharris87/crucible-astro/actions/runs/47976657615/job/147175584719)
 passed before execution.
 
-### Decision D-049 proposed · frozen rate-direction diagnostic
+### Decision D-049 · frozen rate-direction diagnostic
 
-[Issue #64](https://github.com/jaharris87/crucible-astro/issues/64) requests one
-decision on the [3C protocol](../experiments/rate_directions/PROTOCOL.md),
-the exact 3A train/validation states with their D-019 rates, a pointwise-only
-dependency exception ahead of unfinished 2D/2E, and one zero-fit diagnostic
-plus its fresh-process check. Planning and public probes are authorized.
-The governing issue tracks the exact review and pending human decision.
+**Accepted 2026-12-07.** The maintainer selected “Approve D-049 as written” for
+[issue #64](https://github.com/jaharris87/crucible-astro/issues/64), binding the
+[3C protocol](../experiments/rate_directions/PROTOCOL.md) at head
+`3f437ac43fd187d75649367f762f0d891a455c3e`, base
+`40752f2f265cf9a3f24eb7274dd485149ad31b39` and protocol SHA-256
+`674ae841ba4c47586b1a3d8e130d20b1f18224b8805eb1405df4cd45b454564e`.
+The approval covers the frozen maps, exact 3A train/validation states and paired
+D-019 rates, and the pointwise-only dependency exception ahead of 2D/2E. It permits
+one zero-fit primary and one same-host fresh-process recomputation after exact-source
+review and passing checks. The final test stays sealed and 2D stays paused. Scientific
+interpretation and merge remain human decisions.
+[Approval](https://github.com/jaharris87/crucible-astro/issues/64#issuecomment-7504951979) ·
+[Task-specific implementation and reviewer assignment](https://github.com/jaharris87/crucible-astro/pull/65#issuecomment-7505056135)
 
 ## Scientific decisions and current evidence gates
 
