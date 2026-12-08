@@ -33,8 +33,8 @@ def encoded(value):
 
 
 @pytest.fixture
-def local_view(tmp_path, monkeypatch):
-    """An independent literal 16-history population with all 160 species.
+def local_view(tmp_path, monkeypatch, request):
+    """An independent synthetic population with all 160 species.
 
     The private test pin replaces only the production overlay trust root. There
     is no API allowing arbitrary user-supplied hashes to qualify new data.
@@ -71,14 +71,26 @@ def local_view(tmp_path, monkeypatch):
         "n_species": 160,
         "measured_time_window_s": [1.0, 2.0],
     }
-    groups = [[2 * i, 2 * i + 1] for i in range(8)]
-    roles = ["train"] * 6 + ["validation", "test"]
-    histories, records, vectors, conditions, ye = [], [], [], [], []
-    for p in range(16):
+    wide = getattr(request, "param", None) == "wide"
+    count = 240 if wide else 16
+    groups = [[2 * i, 2 * i + 1] for i in range(count // 2)]
+    rng = np.random.default_rng(51)
+    histories, records, vectors, conditions, ye, rates = [], [], [], [], [], []
+    for p in range(count):
         value = 1.0 if p == 0 else 10.0 if p == 1 else 5.0
         y0 = 0.01 if p == 0 else 0.1 if p == 1 else 0.03 + p * 0.001
         y = [y0, 0.75, -0.0] + [0.0] * 157
-        native = 0.75 / (y0 + 0.75)
+        rate = [p, -p, -0.0] + [0.0] * 157
+        if wide:
+            y[2:] = rng.uniform(0, 1e-4, 158).tolist()
+            if p:
+                rate = rng.normal(size=160).tolist()
+            native = sum(z * yi for (z, _), yi in zip(za, y, strict=True)) / sum(
+                a * yi for (_, a), yi in zip(za, y, strict=True)
+            )
+        else:
+            native = 0.75 / (y0 + 0.75)
+        rates.append(rate)
         histories.append(
             {
                 "particle0": p,
@@ -119,15 +131,34 @@ def local_view(tmp_path, monkeypatch):
         "records": records,
         "source_exclusions": [],
     }
+    if wide:
+        # The single category uses one ranked holdout assignment after the
+        # synthetic hot/cold, electron-fraction and stored-row anchors.
+        anchors = {0, int(np.argmin(ye)) // 2, int(np.argmax(ye)) // 2}
+
+        def rank(index):
+            return part.digest([part.NAMESPACE, groups[index], part.TAG])
+
+        if not anchors & {1, 2}:
+            anchors.add(min((1, 2), key=rank))
+        available = sorted(set(range(len(groups))) - anchors, key=rank)
+        roles = ["train"] * len(groups)
+        quota = 15 * len(groups) // 100
+        for index in available[:quota]:
+            roles[index] = "validation"
+        for index in available[quota : 2 * quota]:
+            roles[index] = "test"
+    else:
+        roles = ["train"] * 6 + ["validation", "test"]
     contract = {
         "metadata": copy.deepcopy(meta),
         "pool_sha256": part.pool_digest(pool),
         "counts": {
-            "histories": 16,
-            "ordinary_records": 16,
-            "candidate_records": 16,
+            "histories": count,
+            "ordinary_records": count,
+            "candidate_records": count,
             "excluded_records": 0,
-            "groups": 8,
+            "groups": len(groups),
         },
         "accepted_groups": [
             {"members": g, "role": r} for g, r in zip(groups, roles, strict=True)
@@ -144,32 +175,34 @@ def local_view(tmp_path, monkeypatch):
     with h5py.File(payload, "x") as h:
         h.create_dataset("species_Z_A", data=za, dtype="<i4")
         for field, values in {
-            "time": [1.5] * 16,
+            "time": [1.5] * count,
             "T9": conditions,
             "rho": conditions,
-            "internal_dt": [0.01] * 16,
+            "internal_dt": [0.01] * count,
             "native_EOS_Ye": ye,
-            "stored_energy_unqualified": [-0.0] * 16,
+            "stored_energy_unqualified": [-0.0] * count,
             "Y": vectors,
-            "fresh_rhs": [[p, -p, -0.0] + [0.0] * 157 for p in range(16)],
+            "fresh_rhs": rates,
         }.items():
             h.create_dataset(field, data=values, dtype="<f8").attrs["units"] = (
                 wire.UNITS[field]
             )
         for field, values in {
-            "sequence": range(1, 17),
-            "particle0": range(16),
-            "raw_ordinal": [1] * 16,
-            "row_id": [1] * 16,
-            "tracer_id": range(16),
-            "step": [10] * 16,
-            "source/call_sequence": range(16, 0, -1),
+            "sequence": range(1, count + 1),
+            "particle0": range(count),
+            "raw_ordinal": [1] * count,
+            "row_id": [1] * count,
+            "tracer_id": range(count),
+            "step": [10] * count,
+            "source/call_sequence": range(count, 0, -1),
         }.items():
             h.create_dataset(
                 field, data=list(values), dtype="<i8" if field == "particle0" else "<i4"
             )
         h.create_dataset(
-            "raw_provenance/record_id", data=[f"r{p}" for p in range(16)], dtype=strings
+            "raw_provenance/record_id",
+            data=[f"r{p}" for p in range(count)],
+            dtype=strings,
         )
         h.create_dataset(
             "raw_provenance/input_state_sha256",
@@ -177,7 +210,7 @@ def local_view(tmp_path, monkeypatch):
                 sha(
                     struct.pack(
                         "<5i5d",
-                        16 - p,
+                        count - p,
                         1,
                         p,
                         1,
@@ -190,11 +223,11 @@ def local_view(tmp_path, monkeypatch):
                     )
                     + struct.pack("<160d", *vectors[p])
                 )
-                for p in range(16)
+                for p in range(count)
             ],
             dtype=strings,
         )
-        names = ["pilot" if p % 2 == 0 else "primary" for p in range(16)]
+        names = ["pilot" if p % 2 == 0 else "primary" for p in range(count)]
         h.create_dataset("source/packet", data=names, dtype=strings)
         h.create_dataset(
             "source/execution_sha256",
@@ -202,7 +235,7 @@ def local_view(tmp_path, monkeypatch):
             dtype=strings,
         )
         for use in TEST_USES:
-            h.create_dataset("eligibility/" + use, data=[False] * 16, dtype="?")
+            h.create_dataset("eligibility/" + use, data=[False] * count, dtype="?")
 
     scope = {
         "benchmark_id": bm.NAME,
@@ -299,7 +332,7 @@ def local_view(tmp_path, monkeypatch):
         )
         manifest = {
             "output": {"sha256": overlay["payload"]["sha256"]},
-            "count": 16,
+            "count": count,
             "new_label_provenance": references,
             "units": wire.UNITS,
             "species_Z_A": za,
