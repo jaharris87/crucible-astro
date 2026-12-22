@@ -103,3 +103,36 @@ def test_pack_resequences_and_binds_entire_control(tmp_path):
             io.BytesIO(b"a" * 2576 + orig_out[:-1] + b"o"),
             b"z" * 2560,
         )
+
+
+def test_prepare_refuses_unignored_destination_before_reading_sources(tmp_path):
+    destination = tmp_path / "public-bundle"
+    missing = tmp_path / "missing-input"
+    with pytest.raises(ValueError, match="Require a new private"):
+        supp.prepare(destination, missing, missing, missing, missing)
+    assert not destination.exists()
+
+
+def test_prepare_refuses_ignored_alias_that_resolves_outside(tmp_path):
+    outside = tmp_path / "unignored"
+    outside.mkdir()
+    alias = tmp_path / ".local"
+    alias.symlink_to(outside, target_is_directory=True)
+    with pytest.raises(ValueError, match="Require a new private"):
+        supp.prepare(alias / "bundle", alias, alias, alias, alias)
+    assert not (outside / "bundle").exists()
+
+
+def test_runtime_preflight_rejects_changed_library(tmp_path, monkeypatch):
+    first = tmp_path / "libfirst.so"
+    first.write_bytes(b"historical content")
+    expected = {str(first): hashlib.sha256(b"historical content").hexdigest()}
+    receipt = supp.map_bytes(expected)
+    (tmp_path / "runtime.json").write_bytes(receipt)
+    monkeypatch.setattr(supp, "RUNTIME_SHA", hashlib.sha256(receipt).hexdigest())
+    supp.verify_runtime(tmp_path)
+    first.write_bytes(b"patched content")
+    with pytest.raises(
+        ValueError, match="Historical runtime library bytes differ at 1 paths"
+    ):
+        supp.verify_runtime(tmp_path)

@@ -42,5 +42,6 @@ check_tool h5pfc 53f0766e233f32add26d151043f05665cb20016489e7695122d289062e5761d
 check_tool ftn 59dcb81e235e1c34522071ca42afe945007ca1b5507e728680d85c2ee7b21d01
 check_tool ifx e4df8fb0bcbbb8f71cc37b5f2d0ccfdc8d7a9ca3c98457137c8e71152122e540
 python3 supplement.py verify .
+python3 supplement.py verify-runtime .
 /usr/bin/time -v -o build-time.txt bash build.sh
 /usr/bin/time -v -o run-time.txt python3 supplement.py run . "$approved_bundle_sha"

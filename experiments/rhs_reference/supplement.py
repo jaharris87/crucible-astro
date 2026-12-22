@@ -107,6 +107,11 @@ def write_stream(path, assigned, payloads, old_states, old_fresh, species):
 
 def prepare(destination, manifest, raw, original, evidence):
     """Rebuild the two immutable input streams without loading held-out records."""
+    destination = destination.resolve()
+    ref.require(
+        ".local" in destination.parts and not destination.exists(),
+        "Require a new private .local supplement destination",
+    )
     check_hash(manifest, MANIFEST_SHA)
     calls = ref.load(manifest)
     leading, primary = roles(calls["calls"])
@@ -133,7 +138,7 @@ def prepare(destination, manifest, raw, original, evidence):
         ),
         "Changed selected payload",
     )
-    destination.mkdir()
+    destination.mkdir(mode=0o700)
     for name in closure:
         target = destination / name
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -239,6 +244,20 @@ def library_hashes(maps):
     return libraries
 
 
+def verify_runtime(root):
+    path = root / "runtime.json"
+    check_hash(path, RUNTIME_SHA)
+    expected = ref.load(path)
+    changed = [
+        name
+        for name, recorded in expected.items()
+        if not Path(name).is_file() or file_hash(Path(name)) != recorded
+    ]
+    ref.require(
+        not changed, f"Historical runtime library bytes differ at {len(changed)} paths"
+    )
+
+
 def compare(root, role):
     stage = root / role
     count = STREAMS[role][0]
@@ -291,7 +310,15 @@ def compare(root, role):
                 result["Y"], coeff, result["fresh_dY"], terms, a
             )
             report.write(
-                json.dumps({"sequence": seq, **result}, allow_nan=False) + "\n"
+                json.dumps(
+                    {
+                        "sequence": seq,
+                        "allocation_sequence": seq + (4 if role == "primary" else 0),
+                        **result,
+                    },
+                    allow_nan=False,
+                )
+                + "\n"
             )
         ref.require(
             set(seen) == set(controls) and not inp.read(1) and not fresh.read(1),
@@ -357,6 +384,7 @@ def main():
     for name in ("destination", "manifest", "raw", "original", "evidence"):
         prep.add_argument(name, type=Path)
     actions.add_parser("verify").add_argument("root", type=Path)
+    actions.add_parser("verify-runtime").add_argument("root", type=Path)
     execute = actions.add_parser("run")
     execute.add_argument("root", type=Path)
     execute.add_argument("approved_receipt")
@@ -365,6 +393,8 @@ def main():
         prepare(args.destination, args.manifest, args.raw, args.original, args.evidence)
     elif args.action == "verify":
         verify(args.root)
+    elif args.action == "verify-runtime":
+        verify_runtime(args.root)
     else:
         run(args.root.resolve(), args.approved_receipt)
 
