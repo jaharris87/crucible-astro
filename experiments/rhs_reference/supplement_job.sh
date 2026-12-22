@@ -21,6 +21,8 @@ trap 'status=$?; printf "%s\n" "$status" > job-exit.txt; date -u > job-end.txt' 
 date -u > job-start.txt
 scontrol show job "$SLURM_JOB_ID" > job-allocation.txt
 lscpu > job-hardware.txt
+grep -Eq '^Architecture:[[:space:]]+x86_64$' job-hardware.txt
+grep -Eq '^Model name:[[:space:]]+AMD EPYC 7763 64-Core Processor$' job-hardware.txt
 uname -a > job-uname.txt
 module load cpu
 module load intel/2025.3

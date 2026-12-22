@@ -14,7 +14,7 @@ from arithmetic import assemble_check, mapping_terms
 
 HERE = Path(__file__).resolve().parent
 MANIFEST_SHA = "8efdf018fed3135518c5ca96526ba71f3efbd05daa835dd08b80ba23d59d77d2"
-RUNTIME_SHA = "9e935deb82cdb3c92d417e5a0b41dab5e40940e57711f13e26430fbd9bec2127"
+RUNTIME_SHA = "eca67607ef55731a3dd11bebef533f0baa196e17c9b11ccc3ffada8eb2390c10"
 MAPS_SHA = "3957d6dddb1649da4c601f7468883f84d4f6a8af63533c8d0a63cc9de0107653"
 STREAMS = {
     "leading": (4, "c9bcf93d54b87e54029cecf9ee9fb0d03de5d34f035b735ad60cd049d862655d"),
@@ -46,10 +46,6 @@ def file_hash(path):
 
 def check_hash(path, expected):
     ref.require(file_hash(path) == expected, f"Changed input hash for {path.name}")
-
-
-def map_bytes(value):
-    return (json.dumps(value, sort_keys=True, indent=2) + "\n").encode()
 
 
 def retained_record(stream, seq, size):
@@ -105,7 +101,7 @@ def write_stream(path, assigned, payloads, old_states, old_fresh, species):
     return expected
 
 
-def prepare(destination, manifest, raw, original, evidence):
+def prepare(destination, manifest, raw, original, evidence, qualified_runtime):
     """Rebuild the two immutable input streams without loading held-out records."""
     destination = destination.resolve()
     ref.require(
@@ -115,10 +111,8 @@ def prepare(destination, manifest, raw, original, evidence):
     check_hash(manifest, MANIFEST_SHA)
     calls = ref.load(manifest)
     leading, primary = roles(calls["calls"])
-    runtime = ref.load(evidence / "comparison.json")["runtime_shared_libraries_sha256"]
-    ref.require(
-        ref.digest(map_bytes(runtime)) == RUNTIME_SHA, "Wrong D-023 runtime receipt"
-    )
+    runtime = qualified_runtime.read_bytes()
+    ref.require(ref.digest(runtime) == RUNTIME_SHA, "Wrong qualified runtime receipt")
     maps = original / "expected-maps.bin"
     check_hash(maps, MAPS_SHA)
     closure = ref.load(HERE / "bindings.json")["files"]
@@ -147,7 +141,7 @@ def prepare(destination, manifest, raw, original, evidence):
         shutil.copyfile(HERE / name, destination / name)
     shutil.copyfile(maps, destination / "expected-maps.bin")
     shutil.copyfile(manifest, destination / "call-manifest.json")
-    (destination / "runtime.json").write_bytes(map_bytes(runtime))
+    (destination / "runtime.json").write_bytes(runtime)
     with (
         (original / "states.bin").open("rb") as old_states,
         (evidence / "fresh.bin").open("rb") as old_fresh,
@@ -254,7 +248,7 @@ def verify_runtime(root):
         if not Path(name).is_file() or file_hash(Path(name)) != recorded
     ]
     ref.require(
-        not changed, f"Historical runtime library bytes differ at {len(changed)} paths"
+        not changed, f"Qualified runtime library bytes differ at {len(changed)} paths"
     )
 
 
@@ -381,7 +375,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
     prep = actions.add_parser("prepare")
-    for name in ("destination", "manifest", "raw", "original", "evidence"):
+    for name in (
+        "destination",
+        "manifest",
+        "raw",
+        "original",
+        "evidence",
+        "qualified_runtime",
+    ):
         prep.add_argument(name, type=Path)
     actions.add_parser("verify").add_argument("root", type=Path)
     actions.add_parser("verify-runtime").add_argument("root", type=Path)
@@ -390,7 +391,14 @@ def main():
     execute.add_argument("approved_receipt")
     args = parser.parse_args()
     if args.action == "prepare":
-        prepare(args.destination, args.manifest, args.raw, args.original, args.evidence)
+        prepare(
+            args.destination,
+            args.manifest,
+            args.raw,
+            args.original,
+            args.evidence,
+            args.qualified_runtime,
+        )
     elif args.action == "verify":
         verify(args.root)
     elif args.action == "verify-runtime":

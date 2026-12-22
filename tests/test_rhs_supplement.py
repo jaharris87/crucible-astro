@@ -2,6 +2,7 @@
 
 import hashlib
 import importlib
+import json
 import struct
 import sys
 from pathlib import Path
@@ -109,7 +110,7 @@ def test_prepare_refuses_unignored_destination_before_reading_sources(tmp_path):
     destination = tmp_path / "public-bundle"
     missing = tmp_path / "missing-input"
     with pytest.raises(ValueError, match="Require a new private"):
-        supp.prepare(destination, missing, missing, missing, missing)
+        supp.prepare(destination, missing, missing, missing, missing, missing)
     assert not destination.exists()
 
 
@@ -119,7 +120,7 @@ def test_prepare_refuses_ignored_alias_that_resolves_outside(tmp_path):
     alias = tmp_path / ".local"
     alias.symlink_to(outside, target_is_directory=True)
     with pytest.raises(ValueError, match="Require a new private"):
-        supp.prepare(alias / "bundle", alias, alias, alias, alias)
+        supp.prepare(alias / "bundle", alias, alias, alias, alias, alias)
     assert not (outside / "bundle").exists()
 
 
@@ -127,12 +128,21 @@ def test_runtime_preflight_rejects_changed_library(tmp_path, monkeypatch):
     first = tmp_path / "libfirst.so"
     first.write_bytes(b"historical content")
     expected = {str(first): hashlib.sha256(b"historical content").hexdigest()}
-    receipt = supp.map_bytes(expected)
+    receipt = (json.dumps(expected, sort_keys=True, indent=2) + "\n").encode()
     (tmp_path / "runtime.json").write_bytes(receipt)
     monkeypatch.setattr(supp, "RUNTIME_SHA", hashlib.sha256(receipt).hexdigest())
     supp.verify_runtime(tmp_path)
     first.write_bytes(b"patched content")
     with pytest.raises(
-        ValueError, match="Historical runtime library bytes differ at 1 paths"
+        ValueError, match="Qualified runtime library bytes differ at 1 paths"
     ):
+        supp.verify_runtime(tmp_path)
+
+
+def test_runtime_preflight_rejects_historical_receipt(tmp_path, monkeypatch):
+    (tmp_path / "runtime.json").write_bytes(b"historical receipt")
+    monkeypatch.setattr(
+        supp, "RUNTIME_SHA", hashlib.sha256(b"qualified receipt").hexdigest()
+    )
+    with pytest.raises(ValueError, match="Changed input hash for runtime.json"):
         supp.verify_runtime(tmp_path)
