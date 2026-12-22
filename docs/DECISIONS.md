@@ -829,6 +829,31 @@ decisions and executed assignments retain their original model identities. This
 policy change grants no scientific execution or merge authority; its integration
 requires the maintainer's concrete merge decision.
 
+### Decision D-051 · rate-informed rank-32 representation
+
+**Accepted 2026-12-08.** The maintainer selected “Approve D-051 as written”
+for [issue #68](https://github.com/jaharris87/crucible-astro/issues/68).
+The [acceptance receipt](https://github.com/jaharris87/crucible-astro/issues/68#issuecomment-7521396455)
+binds the [approved protocol](../experiments/rate_informed_basis/PROTOCOL.md)
+at head `073b2c08217ce5c0a5f0eadf0f81d536ea7d4a7a`, base
+`c1f0d256844b4e289f099b40f120e46bba8b8f73`, and protocol SHA-256
+`bf185dad8b824247876c1aad104b035e13db77287fb4df0737212e3298db442f`.
+
+Compare the frozen native-Y PCA32 and one rate-informed rank-32 basis, each
+with both affine and baryon-constrained decoding. Use the exact 3A training
+and validation memberships, all 160 ordered native-Y species and paired D-019
+instantaneous rates at the original saved states. This pointwise-only exception
+applies ahead of incomplete 2D and 2E. The final test stays sealed and 2D stays
+paused.
+
+After public implementation controls, exact-source independent review and
+passing required checks, the decision permits one primary start with at most
+one new basis fit and, after a complete primary, one same-host fresh-process
+verification with zero fits. Failed and interrupted starts count. Scientific
+interpretation and merge remain human decisions. Learned latent RHS, new
+producer calls, integration, rollout and release require separate authority.
+[Protocol review](https://github.com/jaharris87/crucible-astro/pull/69#issuecomment-7521258118)
+
 ## Scientific decisions and current evidence gates
 
 The paragraph below preserves the initial ingestion decision; D-025 above is the

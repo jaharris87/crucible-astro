@@ -1,0 +1,66 @@
+{
+  "attempts": [
+    {
+      "elapsed_seconds": 67.54008970793802,
+      "fits": 1,
+      "peak_rss": 1538686976,
+      "peak_rss_units": "bytes",
+      "receipt_sha256": "2de9e42be69fe5ba2cd9a82ed88e3118965fae01c0c63a4a8a183a95b9dfd3d6",
+      "role": "primary",
+      "started_unix_utc": 1796743944.82436,
+      "status": "COMPLETE"
+    },
+    {
+      "elapsed_seconds": 67.63727104198188,
+      "fits": 0,
+      "peak_rss": 1313259520,
+      "peak_rss_units": "bytes",
+      "receipt_sha256": "eb24278501b2291fa530d0a9a0007afa45901200f56012dbba5e604b22d7b4b0",
+      "role": "verify",
+      "started_unix_utc": 1796744018.866706,
+      "status": "COMPLETE"
+    }
+  ],
+  "environment": {
+    "batch_policy": "whole split in membership order, CPU binary64",
+    "machine": "arm64",
+    "numpy_blas": {
+      "name": "accelerate",
+      "version": "unknown"
+    },
+    "packages": {
+      "h5py": "3.15.1",
+      "numpy": "2.5.5",
+      "python": "3.12.9",
+      "scipy": "1.18.1"
+    },
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "scipy_blas": {
+      "name": "Accelerate",
+      "version": "unknown"
+    },
+    "threads": {
+      "BLIS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "reproduction": {
+    "aggregate_sha256": "2dd5b40934e357502b9c1b61c177fbdd19712b7c9423bb8fb196906cc639b820",
+    "complete_primary_receipt_authenticated": true,
+    "deterministic_array_manifest_sha256": "d58c791e1f7d8940441b9da1280236c4e78db92a2fe15a9be65c62f095465032",
+    "deterministic_files_match": true,
+    "fresh_process_pids_differ": true,
+    "private_basis_archive_sha256": "45304c2f0819c57b6c70f8abc27f8e5b04a995c05c2672ebf805385b1ac01878",
+    "same_host_and_environment": true
+  },
+  "source": {
+    "base": "c1f0d256844b4e289f099b40f120e46bba8b8f73",
+    "lock_sha256": "c60980e138177d0e964fdfab69977030fece08bd476534083467ccb1cf73f9b3",
+    "protocol_sha256": "bf185dad8b824247876c1aad104b035e13db77287fb4df0737212e3298db442f",
+    "source": "2b1a083a2e019bf05122344fdb358b75dcc4cb69",
+    "tree": "d234e74371a2881fa42f7a473273a139d7da3ba7"
+  }
+}

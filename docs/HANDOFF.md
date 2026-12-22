@@ -1,12 +1,24 @@
 # CRUCIBLE handoff
 
-**Phase 3C zero-fit diagnostic reproduced, 2026-12-07.** [Issue #64](https://github.com/jaharris87/crucible-astro/issues/64)
+**D-051 reproduced, 2026-12-08.** [Issue #68](https://github.com/jaharris87/crucible-astro/issues/68)
+and [PR #69](https://github.com/jaharris87/crucible-astro/pull/69) track the
+[four-arm rate-informed rank-32 diagnostic](reports/2026-12-08-phase3c-rate-informed-basis.md).
+One primary with one fit and one fresh-process verification with zero fits
+completed at `2b1a083a2e019bf05122344fdb358b75dcc4cb69`. Deterministic files
+and array fingerprints matched. D missed the snapshot, physical, rate and
+neighbor screens. The [execution record](../experiments/rate_informed_basis/execution.json)
+binds the retained private artifacts and both spent attempts. The next decision
+is human interpretation and merge of the exact evidence candidate after its
+review and checks. Keep final test sealed and 2D paused.
+
+**D-049 closed, 2026-12-08.** [Issue #64](https://github.com/jaharris87/crucible-astro/issues/64)
 tracks [D-049](DECISIONS.md#decision-d-049--frozen-rate-direction-diagnostic) and
 [PR #65](https://github.com/jaharris87/crucible-astro/pull/65). The [report](reports/2026-12-07-phase3c-rate-directions.md)
 records one primary, one exact fresh-process recomputation and zero fits. Neither
 PCA16 nor AE16 advances under the frozen physical, rate and neighbor screens. PCA32
-remains the development reference. Human interpretation, concrete merge and merged
-verification remain. The final test stays sealed and 2D stays paused under D-043.
+remains the development reference. The
+[final integration receipt](https://github.com/jaharris87/crucible-astro/issues/64#issuecomment-7520690898)
+records human acceptance, merge and passing merged checks at `c1f0d256844b4e289f099b40f120e46bba8b8f73`.
 
 **PCA transform follow-up, 2026-12-07.** [Issue #62](https://github.com/jaharris87/crucible-astro/issues/62)
 governs [D-047](DECISIONS.md#decision-d-047-three-pca-abundance-transforms) and
