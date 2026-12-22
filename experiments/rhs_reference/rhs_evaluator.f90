@@ -29,8 +29,27 @@ program rhs_evaluator
   real(dp) :: scalar_after(3), scalar_before(3), y_before(160)
   character(80) :: data_desc
   character(4096) :: map_line
+  character(80) :: run_role
+  integer :: expected_count
+  real(dp) :: baryon, charge, density_coordinate
+  logical :: supplement
   logical :: active(1)
 
+  supplement = command_argument_count() /= 0
+  expected_count = 0
+  if (supplement) then
+    if (command_argument_count() /= 1) error stop 'Exactly one supplement role required'
+    call get_command_argument(1, run_role, status=ios)
+    if (ios /= 0) error stop 'Invalid supplement role argument'
+    select case (run_role)
+    case ('supplement-leading')
+      expected_count = 4
+    case ('supplement-primary')
+      expected_count = 48597
+    case default
+      error stop 'Unknown supplement role'
+    end select
+  end if
   if (storage_size(1) /= 32 .or. storage_size(1.0) /= 64 .or. dp /= real64) &
     error stop 'Required int32/default-real64/dp-real64 precision not active'
   magic = int(z'01020304', int32)
@@ -85,11 +104,37 @@ program rhs_evaluator
 
   open(newunit=inp, file='states.bin', access='stream', form='unformatted', status='old', action='read')
   read(inp) magic, version, nstate, nspecies
-  if (magic /= int(z'43525543',int32) .or. version /= 2 .or. &
-      (nstate /= 5157 .and. nstate /= 19159) .or. nspecies /= 160) &
+  if (magic /= int(z'43525543',int32) .or. version /= 2 .or. nspecies /= 160) &
     error stop 'Invalid bounded state input'
+  if (supplement) then
+    if (nstate /= expected_count) error stop 'Wrong supplement stream count'
+  else
+    if (nstate /= 5157 .and. nstate /= 19159) error stop 'Wrong historical stream count'
+  end if
   read(inp) input_z, input_a
   if (.not. same_bits(input_z,zz) .or. .not. same_bits(input_a,aa)) error stop 'Species mismatch'
+  if (supplement) then
+    ! Check every stored state with native arithmetic before the first physical call.
+    inquire(unit=inp,size=file_size)
+    if (file_size /= 2576_int64 + int(nstate,int64)*2620_int64) error stop 'Wrong supplement stream length'
+    do k = 1, nstate
+      read(inp) sequence, row_id, zone, ordinal, step, scalars, input_y, stored
+      if (sequence /= k .or. min(row_id,zone,ordinal,step) <= 0) error stop 'Invalid supplement identity'
+      if (.not. all(ieee_is_finite(scalars)) .or. .not. all(ieee_is_finite(input_y)) .or. &
+          .not. all(ieee_is_finite(stored))) error stop 'Nonfinite supplement state'
+      if (any(input_y < 0.0_dp .or. input_y > 1.0_dp)) error stop 'Invalid supplement abundance'
+      if (scalars(2) < 0.01_dp .or. scalars(2) > 100.0_dp .or. scalars(3) <= 0.0_dp) &
+        error stop 'Outside supplement temperature/density domain'
+      baryon = sum(aa * input_y)
+      charge = sum(zz * input_y)
+      if (.not. ieee_is_finite(baryon) .or. baryon <= 0.0_dp .or. charge <= 0.0_dp) &
+        error stop 'Invalid supplement moments'
+      density_coordinate = log10(scalars(3) * (charge/baryon))
+      if (.not. ieee_is_finite(density_coordinate) .or. density_coordinate < 1.0_dp .or. &
+          density_coordinate >= 11.0_dp) error stop 'Outside supplement density table domain'
+    end do
+    read(inp,pos=2577)
+  end if
   open(newunit=out, file='fresh.bin', access='stream', form='unformatted', status='new', action='write')
   write(out) magic, version, nstate, nspecies, input_z, input_a
   call write_maps('used-maps.bin')
