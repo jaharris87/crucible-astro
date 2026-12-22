@@ -2,7 +2,11 @@
 # Run only after exact-candidate independent source review has passed.
 set -euo pipefail
 cd "$(dirname "$0")"
-python3 reference.py verify .
+if test -e supplement-manifest.json; then
+  python3 supplement.py verify .
+else
+  python3 reference.py verify .
+fi
 # No preserved object/module is accepted; preparation does not create this directory.
 test ! -e build.log
 test ! -e rhs_evaluator
@@ -43,7 +47,11 @@ done
 h5pfc "${flags[@]}" -o ../rhs_evaluator "${objects[@]}" -qmkl=sequential -lpthread -lm -ldl
 cd ..
 sha256sum rhs_evaluator > executable.sha256
-sha256sum manifest.json
+if test -e supplement-manifest.json; then
+  sha256sum supplement-manifest.json
+else
+  sha256sum manifest.json
+fi
 cat executable.sha256
 ldd rhs_evaluator
 printf 'UTC end: '; date -u
